@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Leaderboard } from "@/components/leaderboard/Leaderboard";
+import { PageEvent } from "@/components/analytics/PageEvent";
 
 export const metadata: Metadata = {
   title: "排行榜 - 最佳 Hooper 构建",
@@ -24,5 +25,10 @@ export const metadata: Metadata = {
 };
 
 export default function LeaderboardPage() {
-  return <Suspense fallback={<div className="text-center py-20"><div className="inline-block w-8 h-8 border-2 border-[#F2CA50]/30 border-t-[#F2CA50] rounded-full animate-spin" /></div>}><Leaderboard lang="zh-CN" /></Suspense>;
+  return (
+    <>
+      <PageEvent event="leaderboard_view" data={{ lang: "zh-CN" }} />
+      <Suspense fallback={<div className="text-center py-20"><div className="inline-block w-8 h-8 border-2 border-[#F2CA50]/30 border-t-[#F2CA50] rounded-full animate-spin" /></div>}><Leaderboard lang="zh-CN" /></Suspense>
+    </>
+  );
 }

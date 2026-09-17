@@ -8,6 +8,8 @@ import { FeaturedHoopers } from "@/components/leaderboard/FeaturedHoopers";
 import { HeroFeaturedHooper } from "@/components/leaderboard/HeroFeaturedHooper";
 import { TopHoopersToday } from "@/components/leaderboard/TopHoopersToday";
 import { ChooseGame } from "@/components/home/ChooseGame";
+import { PageEvent } from "@/components/analytics/PageEvent";
+import { HeroCta } from "@/components/analytics/HeroCta";
 import { HomeChallenge } from "@/components/challenge/HomeChallenge";
 import { LazySection } from "@/components/ui/LazySection";
 import {
@@ -41,6 +43,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <PageEvent event="homepage_view" data={{ lang: "zh-CN" }} />
       <JsonLd data={buildBreadcrumbList([{ name: "首页", href: "/zh-CN" }])} />
       <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32">
         <div className="stadium-glow" />
@@ -54,16 +57,12 @@ export default function HomePage() {
                 偷师传奇技能。打造你的自定义篮球球员。模拟你的赛季。
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
-                <Button asChild href="/zh-CN/build/mode" variant="secondary" size="xl">
-                  <span className="flex items-center gap-2">
-                    打造你的 Hooper <ChevronRight className="h-5 w-5" />
-                  </span>
-                </Button>
-                <Button asChild href="/zh-CN/leaderboard" variant="outline" size="xl">
-                  <span className="flex items-center gap-2">
-                    探索 Hoopers <Users className="h-5 w-5" />
-                  </span>
-                </Button>
+                <HeroCta href="/zh-CN/build/mode" variant="secondary" cta="start_building" lang="zh-CN">
+                  打造你的 Hooper <ChevronRight className="h-5 w-5" />
+                </HeroCta>
+                <HeroCta href="/zh-CN/leaderboard" variant="outline" cta="explore_hoopers" lang="zh-CN">
+                  探索 Hoopers <Users className="h-5 w-5" />
+                </HeroCta>
               </div>
               <TopHoopersToday lang="zh-CN" />
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 pt-4 text-sm text-[#A8A8B3]">

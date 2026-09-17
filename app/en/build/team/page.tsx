@@ -404,6 +404,7 @@ function TeamPageInner() {
   };
 
   const handlePlayAgain = () => {
+    trackEvent("rebuild_start", { mode, source: "draft_complete" });
     setHistory([]);
     setRound(0);
     setTeamResetsLeft(3);

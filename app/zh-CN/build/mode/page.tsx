@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { ModeCards } from "@/components/build/ModeCards";
+import { PageEvent } from "@/components/analytics/PageEvent";
 
 export const metadata: Metadata = {
   title: "Build a Hooper – NBA 球员生成器",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 export default function ModePage() {
   return (
     <>
+      <PageEvent event="mode_view" data={{ lang: "zh-CN" }} />
       <div className="relative overflow-hidden border-b border-white/8 bg-[#111317] pt-16 pb-8">
         <div className="stadium-glow" />
         <Container>

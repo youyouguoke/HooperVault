@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Trophy } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 type HeroHooper = {
   slug: string;
@@ -156,6 +157,7 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
       href={`/${lang}/hooper?slug=${hooper.slug}`}
       className={`${wrapperClasses} block group`}
       aria-label={isZh ? `查看 ${displayName(hooper)} 的传奇生涯` : `View ${displayName(hooper)}'s legacy`}
+      onClick={() => trackEvent("featured_hooper_click", { slug: hooper.slug, overall: hooper.overall, lang })}
     >
       <div className="relative h-80 rounded-lg overflow-hidden mb-4 border border-white/10 bg-gradient-to-br from-[#333539] to-[#1a1c20]">
         <img

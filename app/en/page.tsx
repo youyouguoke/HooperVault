@@ -8,6 +8,8 @@ import { FeaturedHoopers } from "@/components/leaderboard/FeaturedHoopers";
 import { HeroFeaturedHooper } from "@/components/leaderboard/HeroFeaturedHooper";
 import { TopHoopersToday } from "@/components/leaderboard/TopHoopersToday";
 import { ChooseGame } from "@/components/home/ChooseGame";
+import { PageEvent } from "@/components/analytics/PageEvent";
+import { HeroCta } from "@/components/analytics/HeroCta";
 import { HomeChallenge } from "@/components/challenge/HomeChallenge";
 import { LazySection } from "@/components/ui/LazySection";
 import {
@@ -61,6 +63,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <PageEvent event="homepage_view" data={{ lang: "en" }} />
       <JsonLd data={buildBreadcrumbList([{ name: "Home", href: "/en" }])} />
       <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32">
         <div className="stadium-glow" />
@@ -74,16 +77,12 @@ export default function HomePage() {
                 Steal legendary skills. Build your custom basketball player. Simulate your season.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
-                <Button asChild href="/en/build/mode" variant="secondary" size="xl">
-                  <span className="flex items-center gap-2">
-                    Build Your Hooper <ChevronRight className="h-5 w-5" />
-                  </span>
-                </Button>
-                <Button asChild href="/en/leaderboard" variant="outline" size="xl">
-                  <span className="flex items-center gap-2">
-                    Explore Hoopers <Users className="h-5 w-5" />
-                  </span>
-                </Button>
+                <HeroCta href="/en/build/mode" variant="secondary" cta="start_building" lang="en">
+                  Build Your Hooper <ChevronRight className="h-5 w-5" />
+                </HeroCta>
+                <HeroCta href="/en/leaderboard" variant="outline" cta="explore_hoopers" lang="en">
+                  Explore Hoopers <Users className="h-5 w-5" />
+                </HeroCta>
               </div>
               <TopHoopersToday lang="en" />
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 pt-4 text-sm text-[#A8A8B3]">

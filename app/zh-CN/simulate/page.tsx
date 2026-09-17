@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useCallback, useRef, Suspense } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -483,6 +484,7 @@ function SimulatePageInner() {
   }, [overall, wins, ppgValue, apgValue, rpgValue, qualifiedForPlayoffs, playoffSeries, champion]);
 
   const handlePlayAgain = () => {
+    trackEvent("rebuild_start", { mode, source: "simulate_result" });
     setPhase("intro");
     setGameIndex(0);
     setWins(0);
@@ -505,6 +507,19 @@ function SimulatePageInner() {
     setChallengeError(null);
     statsSavedRef.current = false;
   };
+
+  // Analytics: simulation funnel
+  const simEventsFiredRef = useRef<{ start: boolean; complete: boolean }>({ start: false, complete: false });
+  useEffect(() => {
+    if (phase === "regular_season" && !simEventsFiredRef.current.start) {
+      simEventsFiredRef.current.start = true;
+      trackEvent("simulation_start", { mode, lang: "zh-CN" });
+    }
+    if (phase === "result" && !simEventsFiredRef.current.complete) {
+      simEventsFiredRef.current.complete = true;
+      trackEvent("simulation_complete", { mode, lang: "zh-CN", champion: champion ? "yes" : "no" });
+    }
+  }, [phase, mode, champion]);
 
   // Auto-save stats to API when simulation reaches result phase
   const statsSavedRef = useRef(false);
@@ -543,6 +558,7 @@ function SimulatePageInner() {
 
     // Auto-submit to daily challenge if challengeId is present
     if (challengeId) {
+      trackEvent("challenge_submit", { challengeId, mode, overall });
       const archetypes = [
         { name: "Two-Way Superstar", check: (a: Record<string, number>) => (a.perimeter_defense >= 80 || a.interior_defense >= 80 || a.block >= 80) && (a.shooting >= 80 || a.finishing >= 80 || a.mid_range >= 80) },
         { name: "Legendary Slasher", check: (a: Record<string, number>) => a.finishing >= 85 && a.dunk >= 80 && a.speed >= 75 },
@@ -1052,7 +1068,7 @@ function SimulatePageInner() {
                   ) : (
                     <div className="flex flex-wrap justify-center gap-3">
                       <Button variant="outline" size="lg" onClick={handlePlayAgain}>Play Again</Button>
-                      <Button variant="secondary" size="lg" onClick={() => { saveAndGoLegacy(); window.location.href = `/en/hooper?slug=${hooperData?.slug || slug || "sample"}&position=${position}&mode=${mode}&seed=${seed}`; }}>
+                      <Button variant="secondary" size="lg" onClick={() => { trackEvent("legacy_view", { mode, source: "simulate_cta" }); saveAndGoLegacy(); window.location.href = `/en/hooper?slug=${hooperData?.slug || slug || "sample"}&position=${position}&mode=${mode}&seed=${seed}`; }}>
                         <span className="flex items-center gap-2">View Legacy Card <ChevronRight className="h-5 w-5" /></span>
                       </Button>
                     </div>
@@ -1365,7 +1381,7 @@ function SimulatePageInner() {
                     <Button
                       variant="secondary"
                       size="xl"
-                      onClick={() => { saveAndGoLegacy(); window.location.href = `/en/hooper?slug=${hooperData?.slug || slug || "sample"}&position=${position}&mode=${mode}&seed=${seed}`; }}
+                      onClick={() => { trackEvent("legacy_view", { mode, source: "simulate_cta" }); saveAndGoLegacy(); window.location.href = `/en/hooper?slug=${hooperData?.slug || slug || "sample"}&position=${position}&mode=${mode}&seed=${seed}`; }}
                     >
                       <span className="flex items-center justify-center gap-2">
                         View Legacy Card <ChevronRight className="h-5 w-5" />

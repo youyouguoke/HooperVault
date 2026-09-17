@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Flame, Trophy, Crown, Medal, Award, Clock, Users, Swords, TrendingUp, Target } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { trackEvent } from "@/lib/analytics";
 
 type Challenge = {
   id: string;
@@ -292,6 +293,7 @@ export function Challenge({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
 
                   <Link
                     href={buildHref}
+                    onClick={() => trackEvent("challenge_start", { challenge: challenge.id, seed: challenge.seed, lang })}
                     className="inline-flex items-center gap-2 rounded-xl bg-[#F2CA50] px-8 py-3 text-base font-bold text-[#0B0B12] hover:bg-[#F2CA50]/90 transition-all hover:scale-[1.02]"
                   >
                     <Flame className="w-4 h-4" />

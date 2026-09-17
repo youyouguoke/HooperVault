@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Leaderboard } from "@/components/leaderboard/Leaderboard";
+import { PageEvent } from "@/components/analytics/PageEvent";
 import { JsonLd, buildBreadcrumbList } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
 export default function LeaderboardPage() {
   return (
     <>
+      <PageEvent event="leaderboard_view" data={{ lang: "en" }} />
       <JsonLd data={buildBreadcrumbList([{ name: "Home", href: "/en" }, { name: "Leaderboard", href: "/en/leaderboard" }])} />
       <Suspense fallback={<div className="text-center py-20"><div className="inline-block w-8 h-8 border-2 border-[#F2CA50]/30 border-t-[#F2CA50] rounded-full animate-spin" /></div>}>
         <Leaderboard lang="en" />

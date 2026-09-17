@@ -461,11 +461,12 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
     if (!hasSim) return;
     trackEvent("result_view", {
       slug,
+      mode,
       overall,
       archetype: archetypeName,
       champion: isChampion ? "yes" : "no",
     });
-  }, [hasSim, slug, overall, archetypeName, isChampion]);
+  }, [hasSim, slug, mode, overall, archetypeName, isChampion]);
 
   const [isShareOpen, setIsShareOpen] = useState(false);
 
@@ -502,6 +503,31 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
       : "legendary skills";
     return `${name} ${t("emergedAs", lang)} ${archetypeLabel}, ${t("blending", lang)} ${legendPhrase} ${t("ofGreatest", lang)} ${overall} ${t("statusMark", lang)} ${archetypeLabel} ${t("permanentMark", lang)}`;
   }, [hasSim, playerName, archetypeName, skills, overall, lang]);
+
+  // Analytics: track legacy story section visibility (Legacy engagement)
+  const legacyStoryRef = useRef<HTMLDivElement | null>(null);
+  const legacyViewedRef = useRef(false);
+  useEffect(() => {
+    const el = legacyStoryRef.current;
+    if (!el || legacyViewedRef.current) return;
+    if (typeof IntersectionObserver === "undefined") {
+      legacyViewedRef.current = true;
+      trackEvent("legacy_view", { slug, mode, source: "story_section" });
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !legacyViewedRef.current) {
+          legacyViewedRef.current = true;
+          trackEvent("legacy_view", { slug, mode, source: "story_section" });
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [story, slug, mode]);
 
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
@@ -689,7 +715,7 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
 
             {/* Story */}
             {story && (
-              <div className="legendary-card rounded-2xl p-5 md:p-6">
+              <div ref={legacyStoryRef} className="legendary-card rounded-2xl p-5 md:p-6">
                 <h2 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase mb-3 flex items-center gap-2">
                   <Flame className="w-4 h-4 text-[#F2CA50]" />
                   {t("legacyStory", lang)}

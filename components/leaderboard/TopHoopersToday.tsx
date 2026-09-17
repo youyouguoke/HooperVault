@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Trophy, ChevronRight } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 type HooperLite = {
   slug: string;
@@ -82,6 +83,7 @@ export function TopHoopersToday({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
             key={h.slug}
             href={`/${lang}/hooper?slug=${h.slug}`}
             className="flex items-center gap-3 rounded-lg border border-white/8 bg-white/[0.03] hover:bg-white/[0.07] hover:border-[#F2CA50]/30 transition-all px-3 py-2 group"
+            onClick={() => trackEvent("top_hooper_click", { rank: i + 1, overall: h.overall, lang })}
           >
             <span
               className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold w-6 text-center"

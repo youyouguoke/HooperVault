@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { ChevronRight, Hammer, Target } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 type Step = { label: string };
 
@@ -114,6 +117,7 @@ export function ChooseGame({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
               <div className="mt-auto">
                 <Link
                   href={game.href}
+                  onClick={() => trackEvent("game_choice_click", { game: game.id, lang })}
                   className="inline-flex items-center justify-center gap-2 w-full rounded-xl border px-6 py-3 text-sm font-bold uppercase tracking-wider transition-colors"
                   style={{ borderColor: `${game.accent}40`, color: game.accent, backgroundColor: `${game.accent}08` }}
                 >
