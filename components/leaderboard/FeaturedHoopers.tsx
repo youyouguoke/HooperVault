@@ -45,6 +45,8 @@ function getAvatar(hooper: Hooper): string {
 
 function getDisplayName(h: Hooper): string {
   if (h.first_name && h.last_name) return `${h.first_name} ${h.last_name}`;
+  if (h.first_name) return h.first_name;
+  if (h.last_name) return h.last_name;
   return h.slug.split("-")[0].toUpperCase() + " Builder";
 }
 
@@ -59,7 +61,7 @@ export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const [hoopers, setHoopers] = useState<Hooper[]>([]);
 
   useEffect(() => {
-    fetch("/api/hoopers?limit=20")
+    fetch("/api/hoopers?limit=16")
       .then((res) => res.json())
       .then((data) => setHoopers(data.hoopers || []))
       .catch(() => {});

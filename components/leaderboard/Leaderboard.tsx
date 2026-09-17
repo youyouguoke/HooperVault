@@ -102,6 +102,8 @@ function getAvatar(hooper: Hooper): string {
 
 function getDisplayName(h: Hooper): string {
   if (h.first_name && h.last_name) return `${h.first_name} ${h.last_name}`;
+  if (h.first_name) return h.first_name;
+  if (h.last_name) return h.last_name;
   const hash = hashSlug(h.slug);
   const first = FIRST_NAMES[hash % FIRST_NAMES.length];
   const last = LAST_NAMES[(hash >> 8) % LAST_NAMES.length];
@@ -353,6 +355,7 @@ export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
 
   // Fetch paginated data (all entries in one list, max100)
   const fetchData = useCallback(async (modeFilter: string, currentPage: number) => {
+    setTableData(null);
     setLoading(true);
     setError(null);
     try {

@@ -45,7 +45,10 @@ function deterministicIndex(seed: number, position: string, length: number, salt
   hash ^= hash >>> 13;
   hash = (hash * 0xc2b2ae35) & 0xffffffff;
   hash ^= hash >>> 16;
-  return hash % length;
+  // JS % keeps the sign of the dividend, so a negative hash would index
+  // arrays with a negative offset and yield `undefined`. Abs keeps all
+  // previously positive results identical.
+  return Math.abs(hash) % length;
 }
 
 function generateBaseAttributes(seed: number): Record<Attribute, number> {
@@ -160,7 +163,8 @@ function TeamPageInner() {
   const seedParam = parseInt(searchParams.get("seed") || "0", 10);
   const challengeId = searchParams.get("challenge"); // Challenge ID from URL
   const seed = seedParam || DAILY_SEED;
-  const showNames = mode !== "blind";
+  const isChaos = mode === "chaos";
+  const [chaosRules, setChaosRules] = useState<{ locked: Attribute[]; blindRound: number } | null>(null);
   const startedRef = useRef(false);
 
   const pool = useMemo(() => HISTORIC_TEAMS, []);
@@ -180,6 +184,22 @@ function TeamPageInner() {
   const stealingRef = useRef(false);
 
   const skillKey = (skill: PlayerSkill) => skill.attribute;
+
+  // Chaos mode: two random attributes locked for the whole draft, plus one
+  // random "gamble" round where names & values are hidden (blind pick).
+  useEffect(() => {
+    if (!isChaos) return;
+    const shuffled = [...ATTRIBUTES].sort(() => Math.random() - 0.5);
+    setChaosRules({
+      locked: shuffled.slice(0, 2),
+      blindRound: Math.floor(Math.random() * (TOTAL_ROUNDS - 2)),
+    });
+  }, [isChaos]);
+
+  const chaosLockedAttrs = useMemo(() => new Set<Attribute>(chaosRules?.locked ?? []), [chaosRules]);
+  const totalRounds = TOTAL_ROUNDS - (isChaos ? chaosLockedAttrs.size : 0);
+  const isGambleRound = isChaos && chaosRules !== null && history.length === chaosRules.blindRound;
+  const showNames = mode !== "blind" && !isGambleRound;
 
   const lastDrawnRef = useRef<string>("");
 
@@ -262,9 +282,13 @@ function TeamPageInner() {
     return attrs;
   }, [history, seed]);
 
+  // Chaos drafts steal 11 skills (2 attributes locked), so normalize
+  // the OVR ceiling by draft length to keep cross-mode balance.
+  const ovrDenominator = (mode === "chaos" ? 11 : 13) * 12;
+
   const overall = useMemo(() => {
     const totalBonus = history.reduce((sum, s) => sum + s.bonus, 0);
-    return Math.max(0, Math.min(99, Math.round(totalBonus / 156 * 99)));
+    return Math.max(0, Math.min(99, Math.round(totalBonus / ovrDenominator * 99)));
   }, [history]);
 
   // Track which attributes have been stolen
@@ -339,6 +363,7 @@ function TeamPageInner() {
   const handleStealSkill = (skill: PlayerSkill) => {
     if (!selectedTeam || !selectedPlayer || isSpinning || stealingRef.current) return;
     if (stolenSkillKeys.has(skillKey(skill))) return;
+    if (chaosLockedAttrs.has(skill.attribute as Attribute)) return;
     stealingRef.current = true;
     const key = skillKey(skill);
     const stolen: StolenSkill = { ...skill, player: selectedPlayer, team: selectedTeam };
@@ -357,7 +382,7 @@ function TeamPageInner() {
     setTimeout(() => {
       setHistory((currentHistory) => {
         const nextLength = currentHistory.length;
-        if (nextLength < TOTAL_ROUNDS) {
+        if (nextLength < totalRounds) {
           setRound((r) => r + 1);
           setTeamLocked(false);
           setSelectedTeam(null);
@@ -371,7 +396,7 @@ function TeamPageInner() {
         } else {
           stealingRef.current = false;
           setState("completed");
-          trackEvent("draft_complete", { mode, team: selectedTeam?.teamName || "", rounds: TOTAL_ROUNDS });
+          trackEvent("draft_complete", { mode, team: selectedTeam?.teamName || "", rounds: totalRounds });
         }
         return currentHistory;
       });
@@ -409,7 +434,7 @@ function TeamPageInner() {
   const team = selectedTeam || pool[displayIndex];
   const isDrawDone = selectedTeam && !isSpinning && state === "draw";
 
-  const draftBoard = Array.from({ length: TOTAL_ROUNDS }).map((_, i) => {
+  const draftBoard = Array.from({ length: totalRounds }).map((_, i) => {
     const skill = history[i];
     if (skill) {
       return { filled: true, rarity: skill.rarity, attribute: skill.attribute } as const;
@@ -422,8 +447,9 @@ function TeamPageInner() {
     <main className="bg-[#0B0B12] h-dvh text-white font-sans selection:bg-[#F2CA50]/30 flex flex-col">
       <header className="h-14 border-b border-white/8 bg-[#0B0B12] flex items-center justify-between px-6 lg:px-10 shrink-0">
         <div className="font-[family-name:var(--font-anton)] text-lg uppercase tracking-wider text-white">HooperVault</div>
-        <div className="text-[10px] uppercase tracking-widest text-[#F2CA50] font-bold">
-          Round {Math.min(round, TOTAL_ROUNDS)} / {TOTAL_ROUNDS}
+        <div className="text-[10px] uppercase tracking-widest font-bold text-right leading-tight">
+          <div className="text-[#F2CA50]">Round {Math.min(round, totalRounds)} / {totalRounds}</div>
+          <h1 className="text-[#A8A8B3] font-bold">Build a Hooper: Steal Skills From NBA Legends</h1>
         </div>
         <div className="text-xs text-[#A8A8B3] uppercase tracking-wider">
           {challengeId ? (
@@ -433,10 +459,22 @@ function TeamPageInner() {
               <span className="text-[#A8A8B3]">Seed #{seed}</span>
             </div>
           ) : (
-            mode === "blind" ? "Blind Draft" : "Classic Draft"
+            mode === "chaos" ? "Chaos Draft" : mode === "blind" ? "Blind Draft" : "Classic Draft"
           )}
         </div>
       </header>
+
+      {/* Chaos Rules Banner */}
+      {isChaos && chaosRules && (
+        <div className="bg-[#FF5E07]/10 border-b border-[#FF5E07]/20 px-4 lg:px-6 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
+          <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#FF5E07]">
+            <Zap className="h-3.5 w-3.5" /> Chaos Rules
+          </span>
+          <span className="text-white/70">
+            {chaosRules.locked.map((a) => ATTRIBUTE_LABELS[a]).join(" & ")} locked for the whole draft · Round {chaosRules.blindRound + 1} is a Gamble Round (pick blind)
+          </span>
+        </div>
+      )}
 
       {/* Challenge Banner */}
       {challengeId && (
@@ -461,7 +499,7 @@ function TeamPageInner() {
                 <div className="font-[family-name:var(--font-space-grotesk)] text-7xl font-bold text-[#F2CA50]">{overall}</div>
               </div>
               <div className="text-left text-[#A8A8B3] text-sm">
-                <div>13 skills stolen</div>
+                <div>{totalRounds} skills stolen</div>
                 <div>from {history.length} legends</div>
                 {challengeId && (
                   <div className="mt-2 text-[#FF5E07] font-bold">
@@ -488,8 +526,8 @@ function TeamPageInner() {
           {state === "draw" && (
             <div className="h-full flex flex-col">
               <div className="mb-3 lg:mb-6">
-                <div className="text-[10px] uppercase tracking-widest text-[#F2CA50] font-bold mb-1 lg:mb-2">Round {Math.min(round, TOTAL_ROUNDS)} / {TOTAL_ROUNDS}</div>
-                <h1 className="font-[family-name:var(--font-anton)] text-2xl lg:text-5xl uppercase tracking-wide">Draw Your Legendary Team</h1>
+                <div className="text-[10px] uppercase tracking-widest text-[#F2CA50] font-bold mb-1 lg:mb-2">Round {Math.min(round, totalRounds)} / {totalRounds}</div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl lg:text-5xl uppercase tracking-wide">Draw Your Legendary Team</h2>
                 <p className="text-[#A8A8B3] text-xs lg:text-sm mt-1">
                   {challengeId 
                     ? "Your journey starts with a legendary basketball era. Same seed, same pool."
@@ -553,13 +591,13 @@ function TeamPageInner() {
             <div className="h-full flex flex-col">
               <div className="mb-5">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] uppercase tracking-widest text-[#F2CA50] font-bold">Round {Math.min(round, TOTAL_ROUNDS)} / {TOTAL_ROUNDS}</span>
+                  <span className="text-[10px] uppercase tracking-widest text-[#F2CA50] font-bold">Round {Math.min(round, totalRounds)} / {totalRounds}</span>
                   <Button variant="outline" size="sm" onClick={handleResetTeam} disabled={teamResetsLeft === 0 || isSpinning}>
                     <RefreshCw className="h-3.5 w-3.5 mr-2" /> Reset Team · {teamResetsLeft} Left
                   </Button>
                 </div>
                 <div className="text-[#F2CA50] text-sm font-bold uppercase tracking-widest mb-1">{selectedTeam.season}</div>
-                <h1 className="font-[family-name:var(--font-anton)] text-3xl lg:text-4xl uppercase tracking-wide">Choose a Legend From {selectedTeam.teamName}</h1>
+                <h2 className="font-[family-name:var(--font-anton)] text-3xl lg:text-4xl uppercase tracking-wide">Choose a Legend From {selectedTeam.teamName}</h2>
                 <p className="text-[#A8A8B3] text-sm mt-1">Choose one legendary player to inherit a skill from.</p>
               </div>
 
@@ -609,9 +647,9 @@ function TeamPageInner() {
           {state === "skill" && selectedTeam && selectedPlayer && (
             <div className="flex flex-col">
               <div className="mb-4">
-                <div className="text-[10px] uppercase tracking-widest text-[#F2CA50] font-bold mb-2">Round {Math.min(round, TOTAL_ROUNDS)} / {TOTAL_ROUNDS}</div>
-                <h1 className="font-[family-name:var(--font-anton)] text-3xl lg:text-4xl uppercase tracking-wide">Steal a Skill From {showNames ? selectedPlayer.fullName : "???"}</h1>
-                <p className="text-[#A8A8B3] text-sm mt-1">Click a skill to steal it. Already-used skills are locked.</p>
+                <div className="text-[10px] uppercase tracking-widest text-[#F2CA50] font-bold mb-2">Round {Math.min(round, totalRounds)} / {totalRounds}</div>
+                <h2 className="font-[family-name:var(--font-anton)] text-3xl lg:text-4xl uppercase tracking-wide">Steal a Skill From {showNames ? selectedPlayer.fullName : "???"}</h2>
+                <p className="text-[#A8A8B3] text-sm mt-1">One skill per attribute. Stolen attributes stay locked.</p>
               </div>
 
               <div className="flex items-center gap-3 mb-4 p-3 bg-[#111317] rounded-xl border border-white/10">
@@ -639,8 +677,10 @@ function TeamPageInner() {
 {/* MOBILE: 2-column compact skill grid */}
               <div className="lg:hidden grid grid-cols-2 gap-2">
                 {selectedPlayer.skills.map((skill) => {
-                  const isUsed = stolenSkillKeys.has(skillKey(skill));
+                  const isChaosLocked = chaosLockedAttrs.has(skill.attribute as Attribute);
+                  const isUsed = stolenSkillKeys.has(skillKey(skill)) || isChaosLocked;
                   const isAcquired = acquiredSkill?.id === skill.id;
+                  const stolenIdx = history.findIndex((s) => s.attribute === skill.attribute);
                   return (
                     <button
                       key={skill.id}
@@ -659,7 +699,9 @@ function TeamPageInner() {
                           <span className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">{ATTRIBUTE_LABELS[skill.attribute as Attribute]}</span>
                           <span className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold text-white">+{skill.bonus}</span>
                         </div>
-                        <div className="text-[10px] text-[#A8A8B3] truncate">{skill.name}</div>
+                        <div className={`text-[10px] truncate ${isUsed ? "text-[#FF5E07]" : "text-[#A8A8B3]"}`}>
+                          {isUsed && stolenIdx >= 0 ? `Stolen · R${stolenIdx + 1}` : isChaosLocked ? "Chaos Locked" : skill.name}
+                        </div>
                       </div>
                       <span className={`text-[8px] px-1 py-0.5 rounded shrink-0 ${
                         skill.rarity === "legendary" ? "bg-[#F2CA50]/15 text-[#F2CA50]" :
@@ -683,7 +725,7 @@ function TeamPageInner() {
                 </div>
                 <div className="text-center shrink-0">
                   <div className="text-[8px] uppercase tracking-widest text-white/30">Skills</div>
-                  <div className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-white/80">{history.length}/13</div>
+                  <div className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-white/80">{history.length}/{totalRounds}</div>
                 </div>
               </div>
               {history.length > 0 && (
@@ -701,8 +743,10 @@ function TeamPageInner() {
               {/* DESKTOP: card grid (original) */}
               <div className="hidden lg:grid grid-cols-3 gap-3">
                 {selectedPlayer.skills.map((skill) => {
-                  const isUsed = stolenSkillKeys.has(skillKey(skill));
+                  const isChaosLocked = chaosLockedAttrs.has(skill.attribute as Attribute);
+                  const isUsed = stolenSkillKeys.has(skillKey(skill)) || isChaosLocked;
                   const isAcquired = acquiredSkill?.id === skill.id;
+                  const stolenIdx = history.findIndex((s) => s.attribute === skill.attribute);
                   return (
                     <button
                       key={skill.id}
@@ -721,7 +765,9 @@ function TeamPageInner() {
                         {isUsed && <Lock className="h-3 w-3 text-[#A8A8B3]" />}
                       </div>
                       <div className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-white">+{skill.bonus}</div>
-                      <div className="text-[10px] text-[#A8A8B3] mt-1">{skill.name}</div>
+                      <div className={`text-[10px] mt-1 ${isUsed ? "text-[#FF5E07]" : "text-[#A8A8B3]"}`}>
+                        {isUsed && stolenIdx >= 0 ? `Stolen · R${stolenIdx + 1}` : isChaosLocked ? "Chaos Locked" : skill.name}
+                      </div>
                       <div className="text-[9px] text-[#A8A8B3] mt-1 capitalize">{skill.rarity}</div>
                     </button>
                   );
@@ -752,7 +798,7 @@ function TeamPageInner() {
           {/* DRAFT BOARD - Minimal */}
           {history.length > 0 && (
             <div className="mt-2">
-              <div className="text-[9px] uppercase tracking-widest text-white/30 mb-2">Stolen Skills ({history.length}/13)</div>
+              <div className="text-[9px] uppercase tracking-widest text-white/30 mb-2">Stolen Skills ({history.length}/{totalRounds})</div>
               <div className="flex flex-wrap gap-1">
                 {history.map((skill, i) => (
                   <span

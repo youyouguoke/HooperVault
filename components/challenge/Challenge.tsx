@@ -68,6 +68,8 @@ function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
 
 function getDisplayName(h: Entry): string {
   if (h.first_name && h.last_name) return `${h.first_name} ${h.last_name}`;
+  if (h.first_name) return h.first_name;
+  if (h.last_name) return h.last_name;
   return h.hooper_slug.split("-")[0].toUpperCase() + " Builder";
 }
 

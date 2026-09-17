@@ -7,7 +7,9 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
   try {
     const hooper = await env.DB
-      .prepare("SELECT slug, position, mode, seed, history, overall, archetype, first_name, last_name, custom_image, created_at FROM hoopers WHERE slug = ?")
+      .prepare(`SELECT slug, position, mode, seed, history, overall, archetype, first_name, last_name, custom_image,
+                season_wins, season_losses, ppg, rpg, apg, championship, playoffs_json,
+                created_at FROM hoopers WHERE slug = ?`)
       .bind(slug)
       .first<{
         slug: string;
@@ -20,6 +22,13 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         first_name: string | null;
         last_name: string | null;
         custom_image: string | null;
+        season_wins: number | null;
+        season_losses: number | null;
+        ppg: number | null;
+        rpg: number | null;
+        apg: number | null;
+        championship: number | null;
+        playoffs_json: string | null;
         created_at: string;
       }>();
 
@@ -30,8 +39,20 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       );
     }
 
+    let playoffs = null;
+    if (hooper.playoffs_json) {
+      try {
+        playoffs = JSON.parse(hooper.playoffs_json);
+      } catch {
+        playoffs = null;
+      }
+    }
+
     return new Response(
-      JSON.stringify(hooper),
+      JSON.stringify({
+        ...hooper,
+        playoffs,
+      }),
       { status: 200, headers: { "Content-Type": "application/json" } }
     );
   } catch (error) {

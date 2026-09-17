@@ -5,6 +5,9 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { FeaturedHoopers } from "@/components/leaderboard/FeaturedHoopers";
+import { HeroFeaturedHooper } from "@/components/leaderboard/HeroFeaturedHooper";
+import { TopHoopersToday } from "@/components/leaderboard/TopHoopersToday";
+import { ChooseGame } from "@/components/home/ChooseGame";
 import { HomeChallenge } from "@/components/challenge/HomeChallenge";
 import { LazySection } from "@/components/ui/LazySection";
 import {
@@ -16,13 +19,15 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Build Your Legacy",
+  title: "Build a Hooper From NBA Legends",
   description:
-    "Combine legendary basketball skills, build your dream Hooper, simulate an entire career, and share your unique legacy with the world.",
+    "Build a Hooper from legendary NBA players. Steal iconic skills, create your custom basketball player, and see how your Hooper performs in a full-season simulation.",
   keywords: [
-    "hooper vault",
+    "build a hooper",
     "basketball player builder",
-    "NBA build game",
+    "NBA player builder",
+    "custom basketball player",
+    "build a basketball player",
     "basketball season simulator",
   ],
   alternates: {
@@ -36,66 +41,22 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "HooperVault",
-    title: "HooperVault - Build Your Ultimate Hooper",
+    title: "Build a Hooper From NBA Legends | HooperVault",
     description:
-      "Combine legendary basketball skills, build your dream Hooper, simulate an entire career, and share your unique legacy with the world.",
+      "Steal legendary skills. Build your custom basketball player. Simulate your season.",
     url: "/en",
-    images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "HooperVault - Build your dream basketball player with legendary skills" }],
+    images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Build a Hooper from legendary NBA skills in HooperVault" }],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     site: "@hoopervault",
-    title: "HooperVault - Build Your Ultimate Hooper",
+    title: "Build a Hooper From NBA Legends | HooperVault",
     description:
-      "Combine legendary basketball skills, build your dream Hooper, simulate an entire career, and share your unique legacy with the world.",
+      "Steal legendary skills. Build your custom basketball player. Simulate your season.",
     images: ["https://hoopervault.com/images/og-default.jpg"],
   },
 };
-
-function FeaturedPlayerCard() {
-  return (
-    <div className="legendary-card rounded-xl p-4 w-full max-w-md transform rotate-y-[-10deg] hover:rotate-y-0 transition-transform duration-500 hover:scale-105 cursor-pointer perspective-1000 mx-auto">
-      <div className="relative h-80 rounded-lg overflow-hidden mb-4 border border-white/10 bg-gradient-to-br from-[#333539] to-[#1a1c20]">
-        <picture>
-          <source srcSet="/images/hero-card.webp" type="image/webp" />
-          <img
-            src="/images/hero-card.jpg"
-            alt="Basketball player mid-dunk with dramatic stadium lighting"
-            className="w-full h-full object-cover opacity-90 mix-blend-luminosity"
-            fetchPriority="high"
-            width={512}
-            height={640}
-          />
-        </picture>
-        <div className="absolute top-4 right-4 bg-[#333539]/90 backdrop-blur border border-[#F2CA50]/50 text-[#F2CA50] font-[family-name:var(--font-space-grotesk)] text-2xl font-bold px-3 py-1 rounded">
-          98
-        </div>
-      </div>
-      <div className="space-y-4">
-        <div>
-          <h3 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide">Orion Steele</h3>
-          <div className="flex items-center gap-2 mt-1 flex-wrap">
-            <span className="bg-[#333539] text-[#D0C5AF] font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded">Playmaker</span>
-            <span className="bg-[#F2CA50]/20 text-[#F2CA50] font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded border border-[#F2CA50]/30">Legendary Tier</span>
-          </div>
-        </div>
-        <div className="grid grid-cols-3 gap-2 pt-4 border-t border-white/10">
-          {[
-            { label: "Scoring", value: 95 },
-            { label: "Defense", value: 88 },
-            { label: "Speed", value: 92 },
-          ].map((stat) => (
-            <div key={stat.label} className="bg-[#1a1c20] p-2 rounded flex flex-col items-center">
-              <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-wider text-[#A8A8B3]">{stat.label}</span>
-              <span className={`font-[family-name:var(--font-space-grotesk)] text-2xl font-bold ${stat.label === "Defense" ? "text-[#6CB9FF]" : "text-[#F2CA50]"}`}>{stat.value}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -107,15 +68,15 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-12 min-h-[600px]">
             <div className="flex-1 space-y-6 md:space-y-8 z-10 text-center md:text-left">
               <h1 className="font-[family-name:var(--font-anton)] text-5xl sm:text-6xl lg:text-7xl text-white uppercase leading-none tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#F2CA50] to-[#FF5E07]">
-                Build Your Legacy
+                Build a Hooper From NBA Legends
               </h1>
               <p className="font-[family-name:var(--font-hanken-grotesk)] text-lg md:text-xl text-[#A8A8B3] max-w-xl mx-auto md:mx-0 leading-relaxed">
-                Combine legendary basketball skills, create your dream Hooper, simulate an entire career, and share your unique legacy with the world.
+                Steal legendary skills. Build your custom basketball player. Simulate your season.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
                 <Button asChild href="/en/build/mode" variant="secondary" size="xl">
                   <span className="flex items-center gap-2">
-                    Start Building <ChevronRight className="h-5 w-5" />
+                    Build Your Hooper <ChevronRight className="h-5 w-5" />
                   </span>
                 </Button>
                 <Button asChild href="/en/leaderboard" variant="outline" size="xl">
@@ -124,6 +85,7 @@ export default function HomePage() {
                   </span>
                 </Button>
               </div>
+              <TopHoopersToday lang="en" />
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 pt-4 text-sm text-[#A8A8B3]">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-[#F2CA50]" />
@@ -140,11 +102,12 @@ export default function HomePage() {
               </div>
             </div>
             <div className="flex-1 flex justify-center z-10 w-full">
-              <FeaturedPlayerCard />
+              <HeroFeaturedHooper lang="en" />
             </div>
           </div>
         </Container>
       </section>
+      <ChooseGame lang="en" />
 
       <Section className="border-t border-white/8 bg-[#111317]">
         <Container>

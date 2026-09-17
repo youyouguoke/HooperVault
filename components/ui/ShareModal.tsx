@@ -52,6 +52,8 @@ function WechatIcon({ className }: { className?: string }) {
 type ShareChannel = "copy" | "twitter" | "discord" | "image";
 
 type ShareModalProps = {
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   playerName: string;
   overall: number;
   archetype: string;
@@ -160,6 +162,8 @@ function drawBadge(ctx: CanvasRenderingContext2D, text: string, x: number, y: nu
 // --- Main component ---
 
 export function ShareModal({
+  open: openProp,
+  onOpenChange,
   playerName,
   overall,
   archetype,
@@ -176,7 +180,13 @@ export function ShareModal({
   lang = "en",
   cardRef,
 }: ShareModalProps) {
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isControlled = openProp !== undefined;
+  const open = isControlled ? openProp : internalOpen;
+  const setOpen = useCallback((next: boolean) => {
+    if (!isControlled) setInternalOpen(next);
+    onOpenChange?.(next);
+  }, [isControlled, onOpenChange]);
   const [copied, setCopied] = useState(false);
   const [copiedDiscord, setCopiedDiscord] = useState(false);
   const [copiedWechat, setCopiedWechat] = useState(false);
@@ -753,13 +763,7 @@ export function ShareModal({
     window.open(redditUrl, "_blank", "width=700,height=700");
   }, [url, redditTitle, redditBody, generateShareImage]);
 
-  if (!open) {
-    return (
-      <Button variant="secondary" fullWidth size="xl" onClick={() => setOpen(true)}>
-        <Share2 className="h-5 w-5 mr-2" /> {t("title", lang)}
-      </Button>
-    );
-  }
+  if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setOpen(false)}>

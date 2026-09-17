@@ -201,7 +201,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     let query = "SELECT slug, position, mode, overall, archetype, first_name, last_name, username, season_wins, season_losses, ppg, rpg, apg, championship, custom_image, playoffs_json, created_at FROM hoopers WHERE published = 1";
     const bindings: (string | number)[] = [];
 
-    if (mode && (mode === "classic" || mode === "blind")) {
+    if (mode && (mode === "classic" || mode === "blind" || mode === "chaos")) {
       query += " AND mode = ?";
       bindings.push(mode);
     }
@@ -233,7 +233,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     // Get total count for pagination
     let countQuery = "SELECT COUNT(*) as total FROM hoopers WHERE published = 1";
     const countBindings: string[] = [];
-    if (mode && (mode === "classic" || mode === "blind")) {
+    if (mode && (mode === "classic" || mode === "blind" || mode === "chaos")) {
       countQuery += " AND mode = ?";
       countBindings.push(mode);
     }

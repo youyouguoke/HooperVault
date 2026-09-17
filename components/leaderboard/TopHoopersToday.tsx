@@ -1,0 +1,112 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Trophy, ChevronRight } from "lucide-react";
+
+type HooperLite = {
+  slug: string;
+  overall: number;
+  archetype: string;
+  first_name: string | null;
+  last_name: string | null;
+  custom_image: string | null;
+};
+
+const CARTOON_AVATARS = [
+  "/images/cartoon-avatars/avatar-01.jpg",
+  "/images/cartoon-avatars/avatar-02.jpg",
+  "/images/cartoon-avatars/avatar-03.jpg",
+  "/images/cartoon-avatars/avatar-04.jpg",
+  "/images/cartoon-avatars/avatar-05.jpg",
+  "/images/cartoon-avatars/avatar-06.jpg",
+  "/images/cartoon-avatars/avatar-07.jpg",
+  "/images/cartoon-avatars/avatar-08.jpg",
+  "/images/cartoon-avatars/avatar-09.jpg",
+  "/images/cartoon-avatars/avatar-10.jpg",
+];
+
+function hashSlug(slug: string): number {
+  let hash = 0;
+  for (let i = 0; i < slug.length; i++) {
+    hash = ((hash << 5) - hash + slug.charCodeAt(i)) & 0xffffffff;
+  }
+  hash ^= hash >>> 16;
+  hash = (hash * 0x85ebca6b) & 0xffffffff;
+  hash ^= hash >>> 13;
+  hash = (hash * 0xc2b2ae35) & 0xffffffff;
+  hash ^= hash >>> 16;
+  return Math.abs(hash);
+}
+
+function getAvatar(h: HooperLite): string {
+  return h.custom_image || CARTOON_AVATARS[hashSlug(h.slug) % CARTOON_AVATARS.length];
+}
+
+function displayName(h: HooperLite): string {
+  if (h.first_name && h.last_name) return `${h.first_name} ${h.last_name}`;
+  if (h.first_name) return h.first_name;
+  if (h.last_name) return h.last_name;
+  return h.slug.split("-")[0].toUpperCase() + " Builder";
+}
+
+const RANK_COLORS = ["#F2CA50", "#C0C0C8", "#CD7F32"];
+
+export function TopHoopersToday({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
+  const isZh = lang === "zh-CN";
+  const [hoopers, setHoopers] = useState<HooperLite[]>([]);
+
+  useEffect(() => {
+    fetch("/api/hoopers?limit=3")
+      .then((res) => res.json())
+      .then((data) => setHoopers((data.hoopers || []).slice(0, 3)))
+      .catch(() => {});
+  }, []);
+
+  if (hoopers.length === 0) return null;
+
+  return (
+    <div className="w-full max-w-md mx-auto md:mx-0 mt-4">
+      <div className="flex items-center gap-2 mb-2 px-1">
+        <Trophy className="h-4 w-4 text-[#F2CA50]" />
+        <span className="font-[family-name:var(--font-anton)] text-sm uppercase tracking-widest text-[#F2CA50]">
+          {isZh ? "今日最佳球员" : "Today's Top Hoopers"}
+        </span>
+        <span className="text-[10px] uppercase tracking-wider text-white/40">
+          {isZh ? "· 实时数据" : "· Live"}
+        </span>
+      </div>
+      <div className="space-y-1">
+        {hoopers.map((h, i) => (
+          <Link
+            key={h.slug}
+            href={`/${lang}/hooper?slug=${h.slug}`}
+            className="flex items-center gap-3 rounded-lg border border-white/8 bg-white/[0.03] hover:bg-white/[0.07] hover:border-[#F2CA50]/30 transition-all px-3 py-2 group"
+          >
+            <span
+              className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold w-6 text-center"
+              style={{ color: RANK_COLORS[i] || "#A8A8B3" }}
+            >
+              {i + 1}
+            </span>
+            <img
+              src={getAvatar(h)}
+              alt={displayName(h)}
+              className="w-8 h-8 rounded-full object-cover border border-white/10 flex-shrink-0"
+            />
+            <div className="min-w-0 flex-1 text-left">
+              <div className="font-[family-name:var(--font-anton)] text-sm text-white uppercase tracking-wide truncate group-hover:text-[#F2CA50] transition-colors">
+                {displayName(h)}
+              </div>
+              <div className="text-[10px] text-[#A8A8B3] truncate">{h.archetype}</div>
+            </div>
+            <span className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold text-[#F2CA50]">
+              {h.overall} OVR
+            </span>
+            <ChevronRight className="h-4 w-4 text-white/30 group-hover:text-[#F2CA50] transition-colors" />
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

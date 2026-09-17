@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import {
   Radar,
-  RadarChart,
+  RadarChart as ReRadarChart,
   PolarGrid,
   PolarAngleAxis,
   ResponsiveContainer,
@@ -15,9 +15,13 @@ import {
   ATTRIBUTES,
   type Attribute,
   POSITION_MODIFIERS,
-  getSkillById,
-  type Skill,
 } from "@/data/legends";
+import {
+  getSkillById,
+  type PlayerSkill,
+  type LegendaryPlayer,
+  type HistoricTeam,
+} from "@/data/teams";
 import {
   Trophy,
   Share2,
@@ -30,6 +34,7 @@ import {
   Flame,
   Medal,
   Crown,
+  Radar as RadarChartIcon,
 } from "lucide-react";
 import { ShareModal } from "@/components/ui/ShareModal";
 import { trackEvent } from "@/lib/analytics";
@@ -103,8 +108,7 @@ const ARCHETYPES = [
       const vals = Object.values(attrs);
       return vals.every((v) => v >= 70) && vals.reduce((a, b) => a + b, 0) / vals.length >= 78;
     },
-  },
-];
+  }];
 
 // 10 cartoon basketball avatars — picked by slug hash for consistency
 const CARTOON_AVATARS = [
@@ -117,8 +121,7 @@ const CARTOON_AVATARS = [
   "/images/cartoon-avatars/avatar-07.jpg",
   "/images/cartoon-avatars/avatar-08.jpg",
   "/images/cartoon-avatars/avatar-09.jpg",
-  "/images/cartoon-avatars/avatar-10.jpg",
-];
+  "/images/cartoon-avatars/avatar-10.jpg"];
 
 function hashSlug(s: string): number {
   let hash = 0;
@@ -138,15 +141,13 @@ const FIRST_NAMES = [
   "Ryder", "Knox", "Zane", "Crew", "Jett", "Rhett", "Kash", "Slate", "Vance", "Dray",
   "Tate", "Miles", "Leo", "Finn", "Kobe", "Kyrie", "Giannis", "Luka", "Jalen", "Zion",
   "Asher", "Beck", "Dash", "Enzo", "Felix", "Grey", "Huck", "Ira", "Jude", "Koa",
-  "Lennox", "Milo", "Nico", "Otto", "Pax", "Quinn", "Remy", "Sage", "Tobe", "Wolf",
-];
+  "Lennox", "Milo", "Nico", "Otto", "Pax", "Quinn", "Remy", "Sage", "Tobe", "Wolf"];
 const LAST_NAMES = [
   "Steele", "Vale", "Cross", "Knight", "Storm", "Frost", "Holt", "Reign", "Brooks", "Prime",
   "Blaze", "King", "Ward", "Dane", "Cruz", "Hale", "Stone", "Fox", "Graves", "Mercer",
   "Wright", "Young", "Carter", "Davis", "Evans", "Green", "Hall", "Lewis", "Morgan", "Parker",
   "Adams", "Baker", "Cooper", "Fisher", "Gray", "Hayes", "Ingram", "Jennings", "Kemp", "Lane",
-  "Mason", "Newton", "Owens", "Perry", "Reed", "Sloan", "Tate", "Underwood", "Vaughn", "Wells",
-];
+  "Mason", "Newton", "Owens", "Perry", "Reed", "Sloan", "Tate", "Underwood", "Vaughn", "Wells"];
 
 function deterministicIndex(seed: number, position: string, length: number, salt = ""): number {
   const combined = `${salt}${seed}:${position.toUpperCase()}`;
@@ -159,7 +160,10 @@ function deterministicIndex(seed: number, position: string, length: number, salt
   hash ^= hash >>> 13;
   hash = (hash * 0xc2b2ae35) & 0xffffffff;
   hash ^= hash >>> 16;
-  return hash % length;
+  // JS % keeps the sign of the dividend, so a negative hash would index
+  // arrays with a negative offset and yield `undefined`. Abs keeps all
+  // previously positive results identical.
+  return Math.abs(hash) % length;
 }
 
 function generatePlayerName(seed: number, position: string): string {
@@ -180,6 +184,13 @@ type HooperApiData = {
   first_name: string | null;
   last_name: string | null;
   custom_image: string | null;
+  season_wins: number | null;
+  season_losses: number | null;
+  ppg: number | null;
+  rpg: number | null;
+  apg: number | null;
+  championship: number | null;
+  playoffs: SimResult["playoffs"] | null;
   created_at: string;
 };
 
@@ -204,17 +215,19 @@ type SimResult = {
   timestamp: number;
 };
 
-function parseHistory(history: string): (Skill & { legendName: string; legendCategory: string })[] {
+function parseHistory(history: string): (PlayerSkill & { player: LegendaryPlayer; team: HistoricTeam })[] {
   return history
     .split(",")
     .map((id) => getSkillById(id))
-    .filter(Boolean) as (Skill & { legendName: string; legendCategory: string })[];
+    .filter(Boolean) as (PlayerSkill & { player: LegendaryPlayer; team: HistoricTeam })[];
 }
 
 const UI = {
   legendSecured: { en: "Legend Secured", "zh-CN": "传奇已锁定" },
   yourHooperLegacy: { en: "Your Hooper Legacy", "zh-CN": "你的 Hooper 传奇" },
   loading: { en: "Loading Hooper legacy...", "zh-CN": "正在加载 Hooper 传奇..." },
+  noBuild: { en: "Build a Hooper", "zh-CN": "Build a Hooper" },
+  noBuildDesc: { en: "No Hooper build found here yet. Build your Hooper first, and your legacy card will appear on this page.", "zh-CN": "这里还没有找到 Hooper 构建。先打造你的 Hooper，传奇卡会显示在此页面。" },
   notFound: { en: "Hooper Not Found", "zh-CN": "未找到 Hooper" },
   notFoundDesc: { en: "We couldn't find a build with that slug in the vault.", "zh-CN": "在 Vault 中找不到该编号的构建。" },
   buildAnother: { en: "Build Another", "zh-CN": "重新构建" },
@@ -236,10 +249,51 @@ const UI = {
   ofGreatest: { en: "of the greatest to ever play. With a", "zh-CN": "等伟大球员的特质。总评" },
   statusMark: { en: "OVR rating and", "zh-CN": "分，" },
   permanentMark: { en: "status, this build leaves a permanent mark on the HooperVault archives.", "zh-CN": "级别，这一构建将在 HooperVault 档案中留下永久印记。" },
+  seoSubtitle: { en: "Your custom basketball player built from legendary NBA skills.", "zh-CN": "你的自定义篮球球员，由传奇 NBA 技能打造而成。" },
+  seoBlockTitle: { en: "Build a Hooper", "zh-CN": "Build a Hooper" },
+  seoBlockP1: { en: "Build a Hooper by combining legendary basketball skills from iconic NBA players. Choose your position, draft legendary players, and steal the skills that define your custom basketball player.", "zh-CN": "通过组合 NBA 标志性传奇球员的篮球技能来 Build a Hooper。选择你的位置，选秀传奇球员，偷师定义你自定义篮球球员的技能。" },
+  seoBlockP2: { en: "Every choice changes your Hooper's 13-skill profile. Build a dominant scorer, elite playmaker, defensive specialist, or create a completely unique combination of skills.", "zh-CN": "每个选择都会改变 Hooper 的 13 项技能画像。打造得分霸主、精英组织者、防守专家，或创造完全独特的技能组合。" },
+  seoBlockP3: { en: "Once your Hooper is complete, simulate a full NBA season and see how your custom player performs.", "zh-CN": "完成你的 Hooper 后，模拟完整 NBA 赛季，看看你的自定义球员表现如何。" },
+  buildAnotherTitle: { en: "Build Another Hooper", "zh-CN": "再打造一个 Hooper" },
+  buildAnotherDesc: { en: "Want to build another Hooper?", "zh-CN": "想再打造一个 Hooper？" },
+  buildAnotherCta: { en: "Build a Hooper", "zh-CN": "Build a Hooper" },
+  moreHoopers: { en: "More Hoopers to Build", "zh-CN": "更多可打造的 Hooper" },
+  linkScoring: { en: "Build a Scoring Hooper", "zh-CN": "打造得分型 Hooper" },
+  linkDefensive: { en: "Build a Defensive Hooper", "zh-CN": "打造防守型 Hooper" },
+  linkPlaymaking: { en: "Build a Playmaking Hooper", "zh-CN": "打造组织型 Hooper" },
+  linkThreePt: { en: "Build a 3PT Hooper", "zh-CN": "打造三分型 Hooper" },
 } as const;
 
 function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
   return UI[key][lang];
+}
+
+// Deterministically rebuild attributes from the build parameters stored in DB.
+// This matches the simulate/build pages so the radar chart always reflects the
+// actual build result, even for older records saved before attributes were stored.
+function buildAttributesFromHistory(
+  seed: number,
+  position: string,
+  history: string
+): Record<Attribute, number> {
+  const attrs: Record<Attribute, number> = {
+    shooting: 75, mid_range: 75, finishing: 75, dunk: 75, passing: 75,
+    ball_handle: 75, perimeter_defense: 75, interior_defense: 75, block: 75,
+    rebound: 75, speed: 75, strength: 75, clutch: 75,
+  };
+  (Object.keys(attrs) as Attribute[]).forEach((attr) => {
+    const offset = deterministicIndex(seed, attr, 20, "base");
+    attrs[attr] = 65 + offset;
+  });
+  const modifiers = POSITION_MODIFIERS[(position || "SG").toUpperCase()] || {};
+  Object.entries(modifiers).forEach(([key, value]) => {
+    attrs[key as Attribute] += value;
+  });
+  const skills = parseHistory(history);
+  skills.forEach((skill) => {
+    attrs[skill.attribute as Attribute] = Math.min(99, attrs[skill.attribute as Attribute] + skill.bonus);
+  });
+  return attrs;
 }
 
 export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" | "zh-CN" }) {
@@ -287,610 +341,490 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
     return () => { cancelled = true; };
   }, [slug]);
 
-  const hasSim = simResult !== null;
+  // Build a synthetic SimResult from DB data so shared slugs render season/playoffs.
+  const dbSimResult: SimResult | null = useMemo(() => {
+    if (!data) return null;
+    if (
+      data.season_wins == null ||
+      data.season_losses == null ||
+      data.ppg == null ||
+      data.rpg == null ||
+      data.apg == null
+    ) {
+      return null;
+    }
+    return {
+      customName: data.first_name && data.last_name ? `${data.first_name} ${data.last_name}` : "",
+      customImage: data.custom_image,
+      overall: data.overall,
+      position: data.position,
+      mode: data.mode,
+      seed: data.seed,
+      history: data.history,
+      archetype: data.archetype,
+      attributes: buildAttributesFromHistory(data.seed, data.position, data.history),
+      season: {
+        wins: data.season_wins,
+        losses: data.season_losses,
+        ppg: data.ppg,
+        rpg: data.rpg,
+        apg: data.apg,
+      },
+      playoffs: data.playoffs || { qualified: false, seed: 0, champion: false, series: [] },
+      awards: data.championship ? ["NBA Champion"] : [],
+      timestamp: new Date(data.created_at).getTime(),
+    };
+  }, [data]);
 
-  const position = (simResult?.position || data?.position || "SG") as keyof typeof POSITION_MODIFIERS;
-  const mode = simResult?.mode || data?.mode || "classic";
-  const seed = simResult?.seed ?? data?.seed ?? 1;
-  const historyStr = simResult?.history || data?.history || "";
+  const effectiveSimResult = simResult || dbSimResult;
+  const hasSim = effectiveSimResult !== null;
+  const isChampion = hasSim && effectiveSimResult?.playoffs?.champion === true;
+
+  const position = (effectiveSimResult?.position || data?.position || "SG") as keyof typeof POSITION_MODIFIERS;
+  const mode = effectiveSimResult?.mode || data?.mode || "classic";
+  const seed = effectiveSimResult?.seed ?? data?.seed ?? 1;
+  const historyStr = effectiveSimResult?.history || data?.history || "";
   const skills = useMemo(() => parseHistory(historyStr), [historyStr]);
 
   const attributes: Record<Attribute, number> = useMemo(() => {
-    if (hasSim && simResult.attributes) {
-      return simResult.attributes as Record<Attribute, number>;
+    if (hasSim && effectiveSimResult?.attributes && Object.keys(effectiveSimResult.attributes).length > 0) {
+      return effectiveSimResult!.attributes as Record<Attribute, number>;
     }
-    // Use same seed-varied base as preview page for consistency
-    const attrs: Record<Attribute, number> = {
-      shooting: 75, mid_range: 75, finishing: 75, dunk: 75, passing: 75,
-      ball_handle: 75, perimeter_defense: 75, interior_defense: 75, block: 75,
-      rebound: 75, speed: 75, strength: 75, clutch: 75,
-    };
-    (Object.keys(attrs) as Attribute[]).forEach((attr) => {
-      const offset = deterministicIndex(seed, attr, 20, "base");
-      attrs[attr] = 65 + offset;
-    });
-    const modifiers = POSITION_MODIFIERS[position] || {};
-    Object.entries(modifiers).forEach(([key, value]) => {
-      attrs[key as Attribute] += value;
-    });
-    skills.forEach((skill) => {
-      attrs[skill.attribute as Attribute] = Math.min(99, attrs[skill.attribute as Attribute] + skill.bonus);
-    });
-    return attrs;
-  }, [hasSim, simResult, position, skills, seed]);
+    // Fallback: rebuild deterministically from stored build parameters.
+    return buildAttributesFromHistory(seed, position, historyStr);
+  }, [hasSim, effectiveSimResult, position, historyStr, seed]);
 
   const computedOverall = useMemo(() => {
     return data?.overall ?? 0;
   }, [data?.overall]);
-  const overall = simResult?.overall ?? computedOverall;
+  const overall = effectiveSimResult?.overall ?? computedOverall;
 
   const computedArchetypeName = useMemo(() => {
     return ARCHETYPES.find((a) => a.conditions(attributes))?.name || "Rising Prospect";
   }, [attributes]);
-  const archetypeName = simResult?.archetype || computedArchetypeName;
+  const archetypeName = effectiveSimResult?.archetype || computedArchetypeName;
 
   const archetype = ARCHETYPES.find(a => a.name === archetypeName) || { name: archetypeName, icon: Dices, desc: "A solid foundation with room to grow." };
 
-  // Fallback: read name/image from localStorage for all builds
+  // Fallback: read name/image from localStorage only for own builds (no slug or "sample")
   const [fallbackName, setFallbackName] = useState<string | null>(null);
   const [fallbackImage, setFallbackImage] = useState<string | null>(null);
+  const isOwnBuild = !slug || slug === "sample";
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (!isOwnBuild) return;
     try {
       const n = localStorage.getItem("hoopervault_hooper_name");
-      if (n && !simResult?.customName) setFallbackName(n);
+      if (n && !effectiveSimResult?.customName) setFallbackName(n);
       const img = localStorage.getItem("hoopervault_hooper_image");
-      if (img && !simResult?.customImage) setFallbackImage(img);
+      if (img && !effectiveSimResult?.customImage) setFallbackImage(img);
     } catch {}
-  }, [simResult, slug]);
+  }, [effectiveSimResult, slug, isOwnBuild]);
 
-  const playerName = simResult?.customName || (data?.first_name && data?.last_name ? `${data.first_name} ${data.last_name}` : null) || fallbackName || generatePlayerName(seed, position);
+  // last_name = NULL is legitimate: a logged-in user's single-word Google
+  // name, or a single-word name typed in the input. Per spec, no auto-assign
+  // — display the first name only.
+  const dbFullName = data?.first_name
+    ? [data.first_name, data.last_name || null].filter(v => v && v !== "undefined").join(" ")
+    : null;
+  const playerName = effectiveSimResult?.customName || dbFullName || fallbackName || generatePlayerName(seed, position);
 
   // Dynamically update OG meta tags when simulation data is available
   useEffect(() => {
     if (typeof document === "undefined") return;
-    if (!playerName || !overall) return;
+    if (!effectiveSimResult) return;
 
-    const ogTitle = `${playerName} - ${overall} OVR ${archetypeName} | HooperVault`;
-    const ogDesc = lang === "zh-CN"
-      ? `${playerName}，${overall} OVR ${archetypeName}。${hasSim && simResult.season ? `场均${simResult.season.ppg}分。` : ""}来 HooperVault 打造你的传奇球员。`
-      : `${playerName}, ${overall} OVR ${archetypeName}. ${hasSim && simResult.season ? `${simResult.season.ppg} PPG. ` : ""}Build your own legendary Hooper at HooperVault.`;
+    const title = `Build a Hooper: ${playerName} — ${overall} OVR ${archetypeName} | HooperVault`;
+    const desc = `Check out this ${overall} OVR ${archetypeName} build in HooperVault. Build a Hooper from legendary NBA skills and simulate a full season.`;
+    const url = typeof window !== "undefined" ? window.location.href : "";
 
-    // Update og:title
-    let ogTitleEl = document.querySelector('meta[property="og:title"]');
-    if (!ogTitleEl) {
-      ogTitleEl = document.createElement("meta");
-      ogTitleEl.setAttribute("property", "og:title");
-      document.head.appendChild(ogTitleEl);
-    }
-    ogTitleEl.setAttribute("content", ogTitle);
-
-    // Update og:description
-    let ogDescEl = document.querySelector('meta[property="og:description"]');
-    if (!ogDescEl) {
-      ogDescEl = document.createElement("meta");
-      ogDescEl.setAttribute("property", "og:description");
-      document.head.appendChild(ogDescEl);
-    }
-    ogDescEl.setAttribute("content", ogDesc);
-
-    // Update og:image to dynamic OG endpoint
-    const ogImageUrl = `/api/og/${slug || "sample"}`;
-    let ogImageEl = document.querySelector('meta[property="og:image"]');
-    if (!ogImageEl) {
-      ogImageEl = document.createElement("meta");
-      ogImageEl.setAttribute("property", "og:image");
-      document.head.appendChild(ogImageEl);
-    }
-    ogImageEl.setAttribute("content", ogImageUrl);
-
-    // Update twitter:title
-    let twTitleEl = document.querySelector('meta[name="twitter:title"]');
-    if (!twTitleEl) {
-      twTitleEl = document.createElement("meta");
-      twTitleEl.setAttribute("name", "twitter:title");
-      document.head.appendChild(twTitleEl);
-    }
-    twTitleEl.setAttribute("content", ogTitle);
-
-    // Update twitter:description
-    let twDescEl = document.querySelector('meta[name="twitter:description"]');
-    if (!twDescEl) {
-      twDescEl = document.createElement("meta");
-      twDescEl.setAttribute("name", "twitter:description");
-      document.head.appendChild(twDescEl);
-    }
-    twDescEl.setAttribute("content", ogDesc);
-
-    // Update twitter:image
-    let twImageEl = document.querySelector('meta[name="twitter:image"]');
-    if (!twImageEl) {
-      twImageEl = document.createElement("meta");
-      twImageEl.setAttribute("name", "twitter:image");
-      document.head.appendChild(twImageEl);
-    }
-    twImageEl.setAttribute("content", ogImageUrl);
-
-    // Update page title
-    document.title = ogTitle;
-
-    // Inject JSON-LD structured data
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      name: `${playerName} - ${overall} OVR ${archetypeName}`,
-      description: ogDesc,
-      url: `https://hoopervault.com/${lang}/hooper?slug=${slug || "sample"}`,
-      datePublished: simResult?.timestamp ? new Date(simResult.timestamp).toISOString() : undefined,
-      mainEntity: {
-        "@type": "Person",
-        name: playerName,
-        description: `${overall} OVR ${archetypeName} built on HooperVault`,
-        jobTitle: `${position} - ${archetypeName}`,
-        award: simResult?.awards?.length ? simResult.awards.join(", ") : undefined,
-        additionalProperty: [
-          ...(simResult?.season ? [
-            { "@type": "PropertyValue", name: "PPG", value: simResult.season.ppg },
-            { "@type": "PropertyValue", name: "RPG", value: simResult.season.rpg },
-            { "@type": "PropertyValue", name: "APG", value: simResult.season.apg },
-            { "@type": "PropertyValue", name: "Wins", value: simResult.season.wins },
-            { "@type": "PropertyValue", name: "Losses", value: simResult.season.losses },
-          ] : []),
-          { "@type": "PropertyValue", name: "Overall", value: overall },
-          { "@type": "PropertyValue", name: "Position", value: position },
-          { "@type": "PropertyValue", name: "Mode", value: mode },
-          ...(simResult?.playoffs?.champion ? [
-            { "@type": "PropertyValue", name: "Champion", value: true },
-          ] : []),
-        ],
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "HooperVault",
-        url: "https://hoopervault.com",
-      },
-      breadcrumb: {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `https://hoopervault.com/${lang}` },
-          { "@type": "ListItem", position: 2, name: "Build", item: `https://hoopervault.com/${lang}/build/mode` },
-          { "@type": "ListItem", position: 3, name: playerName },
-        ],
-      },
+    const setMeta = (property: string, content: string) => {
+      let el = document.querySelector(`meta[property="${property}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute("property", property);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
     };
 
-    // Remove existing JSON-LD if present
-    document.querySelectorAll('script[data-hooper-jsonld]').forEach(el => el.remove());
+    document.title = title;
+    setMeta("og:title", title);
+    setMeta("og:description", desc);
+    setMeta("og:url", url);
+    setMeta("twitter:title", title);
+    setMeta("twitter:description", desc);
+  }, [effectiveSimResult, playerName, overall, archetypeName]);
 
-    const scriptEl = document.createElement("script");
-    scriptEl.type = "application/ld+json";
-    scriptEl.setAttribute("data-hooper-jsonld", "true");
-    scriptEl.textContent = JSON.stringify(jsonLd);
-    document.head.appendChild(scriptEl);
-  }, [playerName, overall, archetypeName, hasSim, simResult, lang, slug, position, mode]);
+  // Analytics: track result view once loaded
+  useEffect(() => {
+    if (!hasSim) return;
+    trackEvent("result_view", {
+      slug,
+      overall,
+      archetype: archetypeName,
+      champion: isChampion ? "yes" : "no",
+    });
+  }, [hasSim, slug, overall, archetypeName, isChampion]);
+
+  const [isShareOpen, setIsShareOpen] = useState(false);
 
   const radarData = useMemo(() => {
     return ATTRIBUTES.map((attr) => ({
-      attribute: ATTRIBUTE_LABELS[attr],
-      fullMark: 100,
-      value: attributes[attr],
+      attr: ATTRIBUTE_LABELS[attr],
+      full: attr,
+      value: attributes[attr] ?? 0,
     }));
   }, [attributes]);
 
   const badges = useMemo(() => {
-    const list = [];
-    if (overall >= 95) list.push("Hall of Fame");
-    if (overall >= 90) list.push("Legendary Tier");
-    if (attributes.clutch >= 90) list.push("Clutch King");
-    if (attributes.dunk >= 90) list.push("Posterizer");
-    if (attributes.shooting >= 90) list.push("Range Chef");
-    if (attributes.passing >= 85) list.push("Court Vision");
-    if (attributes.block >= 90) list.push("Rim Protector");
-    if (attributes.perimeter_defense >= 85) list.push("Clamps");
-    return list;
-  }, [attributes, overall]);
+    const list: { name: string; desc: string; icon: React.ComponentType<{ className?: string }> }[] = [];
+    if (overall >= 92) list.push({ name: "Generational Talent", desc: "A once-in-a-generation build.", icon: Crown });
+    if (isChampion) list.push({ name: "NBA Champion", desc: "Won the title in their rookie season.", icon: Trophy });
+    if (attributes.clutch >= 88) list.push({ name: "Clutch Killer", desc: "Raises their game in the biggest moments.", icon: Flame });
+    if (attributes.shooting >= 88 && attributes.mid_range >= 80) list.push({ name: "Shot Creator", desc: "Elite scorer from all three levels.", icon: Star });
+    if (attributes.finishing >= 85 && attributes.dunk >= 80) list.push({ name: "Rim Terror", desc: "Defenses collapse at the rim.", icon: Swords });
+    if (attributes.passing >= 85 && attributes.ball_handle >= 80) list.push({ name: "Floor General", desc: "Dictates the tempo for the whole offense.", icon: Zap });
+    if (attributes.perimeter_defense >= 85 || attributes.interior_defense >= 85) list.push({ name: "Lockdown Defender", desc: "Neutralizes opposing stars.", icon: Shield });
+    if (attributes.block >= 85 && attributes.rebound >= 80) list.push({ name: "Paint Protector", desc: "Anchors the defense inside.", icon: Medal });
+    if (list.length === 0) list.push({ name: "Rising Prospect", desc: "A solid foundation with room to grow.", icon: Dices });
+    return list.slice(0, 5);
+  }, [attributes, overall, isChampion]);
 
-  const tier = overall >= 95 ? "Legendary" : overall >= 90 ? "Elite" : overall >= 80 ? "Star" : "Rising";
-  const tierColor = overall >= 95 ? "#F2CA50" : overall >= 90 ? "#6CB9FF" : overall >= 80 ? "#FF5E07" : "#A8A8B3";
+  const story = useMemo(() => {
+    if (!hasSim) return "";
+    const name = playerName;
+    const archetypeLabel = archetypeName;
+    const legendNames = skills.map((s) => s.player.nickname).filter(Boolean);
+    const uniqueLegends = Array.from(new Set(legendNames));
+    const legendPhrase = uniqueLegends.length
+      ? uniqueLegends.slice(0, 3).join(", ")
+      : "legendary skills";
+    return `${name} ${t("emergedAs", lang)} ${archetypeLabel}, ${t("blending", lang)} ${legendPhrase} ${t("ofGreatest", lang)} ${overall} ${t("statusMark", lang)} ${archetypeLabel} ${t("permanentMark", lang)}`;
+  }, [hasSim, playerName, archetypeName, skills, overall, lang]);
 
-  const buildModeHref = lang === "zh-CN" ? "/zh-CN/build/mode" : "/en/build/mode";
-  const buildGuidesHref = lang === "zh-CN" ? "/zh-CN/builds" : "/en/builds";
-  const archetypesHref = lang === "zh-CN" ? "/zh-CN/archetypes" : "/en/archetypes";
-  const legendSkillsHref = lang === "zh-CN" ? "/zh-CN/legends" : "/en/legends";
+  const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
-  return (
-    <>
-      <div className="relative overflow-hidden border-b border-white/8 bg-[#111317] pt-16 pb-6">
-        <div className="stadium-glow" />
+  const handleShare = async () => {
+    setIsShareOpen(true);
+    trackEvent("share_click", { slug, channel: "modal_open" });
+  };
+
+  if (loading) {
+    return (
+      <Section className="min-h-[60vh] flex items-center justify-center">
         <Container>
-          <div className="relative z-10 text-center">
-            <p className="font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-widest text-[#F2CA50] font-bold mb-2">
-              {t("legendSecured", lang)}
-            </p>
-            <h1 className="font-[family-name:var(--font-anton)] text-3xl md:text-5xl text-white uppercase tracking-wide">
-              {t("yourHooperLegacy", lang)}
-            </h1>
+          <div className="text-center space-y-4">
+            <div className="w-12 h-12 border-4 border-[#F2CA50] border-t-transparent rounded-full animate-spin mx-auto" />
+            <p className="text-[#A8A8B3]">{t("loading", lang)}</p>
           </div>
         </Container>
-      </div>
+      </Section>
+    );
+  }
 
-      <Section className="relative">
+  if (error === "NOT_FOUND") {
+    return (
+      <Section className="min-h-[60vh] flex items-center justify-center">
         <Container>
-          {loading && (
-            <div className="max-w-4xl mx-auto text-center py-24">
-              <div className="h-12 w-12 border-4 border-[#F2CA50]/20 border-t-[#F2CA50] rounded-full animate-spin mx-auto mb-6" />
-              <p className="text-[#A8A8B3] text-lg">{t("loading", lang)}</p>
-            </div>
-          )}
-
-          {!loading && error === "NOT_FOUND" && !hasSim && (
-            <div className="max-w-4xl mx-auto text-center py-24">
-              <h2 className="font-[family-name:var(--font-anton)] text-3xl text-white uppercase tracking-wide mb-4">
-                {t("notFound", lang)}
-              </h2>
-              <p className="text-[#A8A8B3] text-lg mb-8">
-                {t("notFoundDesc", lang)}
-              </p>
-              <Button asChild href={buildModeHref} variant="secondary" size="xl">
-                <span className="flex items-center justify-center gap-2">
-                  <RefreshCw className="h-5 w-5" /> {t("buildAnother", lang)}
-                </span>
-              </Button>
-            </div>
-          )}
-
-          {!loading && !hasSim && !data && !error && (
-            <div className="max-w-4xl mx-auto text-center py-24">
-              <h2 className="font-[family-name:var(--font-anton)] text-3xl text-white uppercase tracking-wide mb-4">
-                {t("notFound", lang)}
-              </h2>
-              <p className="text-[#A8A8B3] text-lg mb-8">
-                {t("notFoundDesc", lang)}
-              </p>
-              <Button asChild href={buildModeHref} variant="secondary" size="xl">
-                <span className="flex items-center justify-center gap-2">
-                  <RefreshCw className="h-5 w-5" /> {t("buildAnother", lang)}
-                </span>
-              </Button>
-            </div>
-          )}
-
-          {!loading && error && error !== "NOT_FOUND" && !hasSim && (
-            <div className="max-w-4xl mx-auto text-center py-24">
-              <h2 className="font-[family-name:var(--font-anton)] text-3xl text-white uppercase tracking-wide mb-4">
-                {t("errorLoading", lang)}
-              </h2>
-              <p className="text-[#A8A8B3] text-lg mb-8">{error}</p>
-              <Button
-                variant="secondary"
-                size="xl"
-                onClick={() => window.location.reload()}
-              >
-                {t("tryAgain", lang)}
-              </Button>
-            </div>
-          )}
-
-          {!loading && (hasSim || (!error && data)) && (
-            <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-12">
-              {/* LEFT: Player Card */}
-              <div className="lg:col-span-5">
-                <div ref={cardRef} className="legendary-card rounded-2xl overflow-hidden relative">
-                  <div className="h-[420px] relative bg-gradient-to-br from-[#333539] via-[#1a1c20] to-[#111317] flex items-center justify-center overflow-hidden">
-                    {(simResult?.customImage || data?.custom_image || fallbackImage) ? (
-                      <img
-                        src={simResult?.customImage || data?.custom_image || fallbackImage || ""}
-                        alt={playerName}
-                        className="absolute inset-0 w-full h-full object-cover object-top opacity-90"
-                      />
-                    ) : (
-                      <img
-                        src={CARTOON_AVATARS[hashSlug(slug || "default") % CARTOON_AVATARS.length]}
-                        alt={`${playerName} - ${archetypeName}`}
-                        className="absolute inset-0 w-full h-full object-cover object-top opacity-90"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#111317] via-transparent to-transparent" />
-                    <div
-                      className="absolute left-0 top-0 bottom-0 w-2 z-20"
-                      style={{ backgroundColor: tierColor, boxShadow: `0 0 15px ${tierColor}` }}
-                    />
-                    <div className="absolute top-4 right-4 z-20">
-                      <span
-                        className="px-3 py-1 rounded-full font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-wider border"
-                        style={{ color: tierColor, borderColor: `${tierColor}50`, backgroundColor: `${tierColor}15` }}
-                      >
-                        <Trophy className="h-3 w-3 inline mr-1" /> {tier}
-                      </span>
-                    </div>
-                    {hasSim && simResult.playoffs?.champion && (
-                      <div className="absolute top-4 left-4 z-20">
-                        <span className="px-3 py-1 rounded-full font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-wider border text-[#F2CA50] border-[#F2CA50]/50 bg-[#F2CA50]/15">
-                          <Crown className="h-3 w-3 inline mr-1" /> Champion
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-6 relative z-10 bg-[#111317]/80">
-                    <div className="flex justify-between items-end mb-4">
-                      <div>
-                        <h2 className="font-[family-name:var(--font-anton)] text-4xl text-white uppercase tracking-wide leading-none">
-                          {playerName}
-                        </h2>
-                        <p className="font-[family-name:var(--font-space-grotesk)] text-sm uppercase tracking-wider text-[#F2CA50] mt-2">
-                          {archetype.name}
-                        </p>
-                      </div>
-                      <div className="bg-[#1a1c20] border border-[#F2CA50]/30 rounded-lg px-3 py-2 text-center">
-                        <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">{t("ovr", lang)}</div>
-                        <div className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold text-[#F2CA50]">{overall}</div>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-4 gap-2">
-                      <div className="bg-[#1a1c20] rounded p-2 text-center border border-white/5">
-                        <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">{t("fin", lang)}</div>
-                        <div className="font-[family-name:var(--font-space-grotesk)] font-bold text-white">{attributes.finishing}</div>
-                      </div>
-                      <div className="bg-[#1a1c20] rounded p-2 text-center border border-white/5">
-                        <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">{t("sht", lang)}</div>
-                        <div className="font-[family-name:var(--font-space-grotesk)] font-bold text-white">{attributes.shooting}</div>
-                      </div>
-                      <div className="bg-[#1a1c20] rounded p-2 text-center border border-white/5">
-                        <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">{t("ply", lang)}</div>
-                        <div className="font-[family-name:var(--font-space-grotesk)] font-bold text-white">{attributes.passing}</div>
-                      </div>
-                      <div className="bg-[#1a1c20] rounded p-2 text-center border border-white/5">
-                        <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">{t("def", lang)}</div>
-                        <div className="font-[family-name:var(--font-space-grotesk)] font-bold text-[#6CB9FF]">{attributes.perimeter_defense}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* RIGHT: Details */}
-              <div className="lg:col-span-7 space-y-6">
-                {/* Simulation Stats */}
-                {hasSim && simResult.season && (
-                  <div className="glass-card rounded-2xl p-6">
-                    <h3 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide mb-4 border-b border-white/10 pb-2">
-                      Season Stats
-                    </h3>
-                    <div className="grid grid-cols-5 gap-3 mb-4">
-                      <div className="bg-[#1a1c20] rounded-lg p-3 text-center border border-white/5">
-                        <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">Record</div>
-                        <div className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold">
-                          <span className="text-[#F2CA50]">{simResult.season.wins}</span>
-                          <span className="text-[#A8A8B3] mx-0.5">-</span>
-                          <span className="text-[#FF5E07]">{simResult.season.losses}</span>
-                        </div>
-                      </div>
-                      <div className="bg-[#1a1c20] rounded-lg p-3 text-center border border-white/5">
-                        <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">PPG</div>
-                        <div className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-white">{simResult.season.ppg}</div>
-                      </div>
-                      <div className="bg-[#1a1c20] rounded-lg p-3 text-center border border-white/5">
-                        <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">RPG</div>
-                        <div className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-white">{simResult.season.rpg}</div>
-                      </div>
-                      <div className="bg-[#1a1c20] rounded-lg p-3 text-center border border-white/5">
-                        <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">APG</div>
-                        <div className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-white">{simResult.season.apg}</div>
-                      </div>
-                      <div className="bg-[#1a1c20] rounded-lg p-3 text-center border border-white/5">
-                        <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">Seed</div>
-                        <div className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-[#F2CA50]">
-                          {simResult.playoffs?.qualified ? `#${simResult.playoffs.seed}` : "—"}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Playoff Journey */}
-                    {simResult.playoffs?.series && simResult.playoffs.series.length > 0 && (
-                      <div>
-                        <div className="text-[10px] uppercase tracking-widest text-[#F2CA50] font-bold mb-2">Playoff Journey</div>
-                        <div className="space-y-1.5">
-                          {simResult.playoffs.series.map((s, i) => (
-                            <div key={i} className="flex items-center justify-between bg-[#1a1c20]/50 rounded-lg p-2.5 border border-white/5">
-                              <div className="flex items-center gap-2.5">
-                                <span className="text-sm">{PLAYOFF_ROUND_EMOJI[s.round] || "🏀"}</span>
-                                <div>
-                                  <div className="text-white text-xs font-medium">{s.round}</div>
-                                  <div className="text-[10px] text-[#A8A8B3]">vs {s.opponent}</div>
-                                </div>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <span className={`text-xs font-bold ${s.result === "W" ? "text-[#F2CA50]" : "text-[#FF5E07]"}`}>
-                                  {s.wins}-{s.losses}
-                                </span>
-                                <span className={`text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded ${
-                                  s.result === "W" ? "bg-[#F2CA50]/10 text-[#F2CA50]" : "bg-[#FF5E07]/10 text-[#FF5E07]"
-                                }`}>
-                                  {s.result === "W" ? "WON" : "LOST"}
-                                </span>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Awards */}
-                    {simResult.awards && simResult.awards.length > 0 && (
-                      <div className="mt-4">
-                        <div className="text-[10px] uppercase tracking-widest text-[#F2CA50] font-bold mb-2">Awards</div>
-                        <div className="flex flex-wrap gap-2">
-                          {simResult.awards.map((award) => (
-                            <span
-                              key={award}
-                              className="inline-flex items-center gap-1.5 bg-[#F2CA50]/10 border border-[#F2CA50]/30 text-[#F2CA50] px-3 py-1.5 rounded-full font-[family-name:var(--font-space-grotesk)] text-xs font-bold uppercase tracking-wider"
-                            >
-                              <Medal className="h-3 w-3" /> {award}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Legacy Story */}
-                <div className="glass-card rounded-2xl p-6 md:p-8">
-                  <h3 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4 border-b border-white/10 pb-2">
-                    {t("legacyStory", lang)}
-                  </h3>
-                  <p className="text-[#A8A8B3] text-lg leading-relaxed">
-                    {lang === "zh-CN"
-                      ? `${playerName} ${t("emergedAs", lang)} ${archetype.name.toLowerCase()}，${t("blending", lang)} ${Object.entries(attributes)
-                          .sort((a, b) => b[1] - a[1])
-                          .slice(0, 2)
-                          .map(([k]) => ATTRIBUTE_LABELS[k as Attribute])
-                          .join(" 与 ")}${t("ofGreatest", lang)} ${overall} ${t("statusMark", lang)}${tier} ${t("permanentMark", lang)}`
-                      : `${playerName} ${t("emergedAs", lang)} ${archetype.name.toLowerCase()}, ${t("blending", lang)} the ${Object.entries(attributes)
-                          .sort((a, b) => b[1] - a[1])
-                          .slice(0, 2)
-                          .map(([k]) => ATTRIBUTE_LABELS[k as Attribute])
-                          .join(" and ")} ${t("ofGreatest", lang)} ${overall} ${t("statusMark", lang)} ${tier} ${t("permanentMark", lang)}`}
-                  </p>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="glass-card rounded-2xl p-6">
-                    <h4 className="font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-widest text-[#A8A8B3] mb-4 flex items-center gap-2">
-                      <Trophy className="h-4 w-4 text-[#F2CA50]" /> {t("hofBadges", lang)}
-                    </h4>
-                    <ul className="space-y-2">
-                      {badges.map((badge) => (
-                        <li key={badge} className="flex items-center gap-3 bg-[#1a1c20]/50 p-3 rounded-lg border border-white/5">
-                          <Flame className="h-4 w-4 text-[#F2CA50]" />
-                          <span className="text-white">{badge}</span>
-                        </li>
-                      ))}
-                      {badges.length === 0 && (
-                        <li className="text-[#A8A8B3]">{t("noBadges", lang)}</li>
-                      )}
-                    </ul>
-                  </div>
-                  <div className="glass-card rounded-2xl p-6">
-                    <h4 className="font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-widest text-[#A8A8B3] mb-4 flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-[#F2CA50]" /> {t("attributeRadar", lang)}
-                    </h4>
-                    <div className="h-56">
-                      <ResponsiveContainer width="100%" height="100%">
-                        <RadarChart data={radarData}>
-                          <PolarGrid stroke="rgba(255,255,255,0.1)" />
-                          <PolarAngleAxis
-                            dataKey="attribute"
-                            tick={{ fill: "#A8A8B3", fontSize: 10, fontFamily: "var(--font-space-grotesk)" }}
-                          />
-                          <Radar
-                            name="Attributes"
-                            dataKey="value"
-                            stroke="#F2CA50"
-                            strokeWidth={2}
-                            fill="#F2CA50"
-                            fillOpacity={0.25}
-                          />
-                        </RadarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Drafted Skills */}
-                {skills.length > 0 && (
-                  <div className="glass-card rounded-2xl p-6">
-                    <h4 className="font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-widest text-[#A8A8B3] mb-4 flex items-center gap-2">
-                      <Star className="h-4 w-4 text-[#F2CA50]" /> Drafted Skills ({skills.length})
-                    </h4>
-                    <div className="space-y-2 max-h-[300px] overflow-y-auto hide-scrollbar pr-1">
-                      {skills.map((skill, i) => (
-                        <div
-                          key={`${skill.id}-${i}`}
-                          className="flex items-center justify-between bg-[#1a1c20]/50 rounded-lg p-2.5 border border-white/5"
-                        >
-                          <div className="flex items-center gap-2.5">
-                            <div
-                              className={`w-1.5 h-7 rounded-full ${
-                                skill.rarity === "legendary" ? "bg-[#F2CA50]" : skill.rarity === "epic" ? "bg-[#6CB9FF]" : "bg-[#A8A8B3]"
-                              }`}
-                            />
-                            <div>
-                              <div className="text-white text-xs font-medium">{skill.name}</div>
-                              <div className="text-[10px] text-[#A8A8B3]">
-                                {ATTRIBUTE_LABELS[skill.attribute as Attribute]} +{skill.bonus}
-                              </div>
-                            </div>
-                          </div>
-                          <span
-                            className={`text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded ${
-                              skill.rarity === "legendary"
-                                ? "text-[#F2CA50] border border-[#F2CA50]/30 bg-[#F2CA50]/10"
-                                : skill.rarity === "epic"
-                                ? "text-[#6CB9FF] border border-[#6CB9FF]/30 bg-[#6CB9FF]/10"
-                                : "text-[#A8A8B3] border border-white/10 bg-white/5"
-                            }`}
-                          >
-                            {skill.rarity}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <ShareModal
-                    playerName={playerName}
-                    overall={overall}
-                    archetype={archetype.name}
-                    position={position}
-                    attributes={attributes ? Object.fromEntries(ATTRIBUTES.map(attr => [attr, attributes[attr]])) : undefined}
-                    stats={hasSim && simResult.season ? { ppg: simResult.season.ppg, rpg: simResult.season.rpg, apg: simResult.season.apg } : undefined}
-                    season={hasSim && simResult.season ? simResult.season : undefined}
-                    playoffs={hasSim && simResult.playoffs ? simResult.playoffs : undefined}
-                    awards={badges}
-                    champion={hasSim && simResult.playoffs?.champion}
-                    legacyStory={`${playerName} emerged as a ${archetypeName.toLowerCase()}, blending the ${Object.entries(attributes)
-                      .sort((a, b) => b[1] - a[1])
-                      .slice(0, 2)
-                      .map(([k]) => ATTRIBUTE_LABELS[k as Attribute])
-                      .join(" and ")} of the greatest to ever play. With a ${overall} OVR rating and ${tier} status, this build leaves a permanent mark on the HooperVault archives.`}
-                    customImage={hasSim ? simResult.customImage : undefined}
-                    lang={lang}
-                    cardRef={cardRef}
-                  />
-                  <Button asChild href={buildModeHref} variant="outline" fullWidth size="xl">
-                    <span className="flex items-center justify-center gap-2" onClick={() => trackEvent("replay_click", { source: "result_page" })}>
-                      <RefreshCw className="h-5 w-5" /> {t("buildAnother", lang)}
-                    </span>
-                  </Button>
-                </div>
-
-                <div className="glass-card rounded-2xl p-6">
-                  <h4 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide mb-4">
-                    {lang === "zh-CN" ? "学习如何变强" : "Learn How to Build Better"}
-                  </h4>
-                  <div className="grid gap-4 sm:grid-cols-3">
-                    <Link href={buildGuidesHref} className="group block rounded-xl bg-[#1a1c20]/50 border border-white/5 p-4 hover:border-[#F2CA50]/30 transition-all">
-                      <h5 className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold text-white group-hover:text-[#F2CA50]">{lang === "zh-CN" ? "构建指南" : "Build Guides"}</h5>
-                      <p className="text-xs text-[#A8A8B3] mt-1">{lang === "zh-CN" ? "20 套优化构建与技能推荐" : "20 optimized builds with skill picks"}</p>
-                    </Link>
-                    <Link href={archetypesHref} className="group block rounded-xl bg-[#1a1c20]/50 border border-white/5 p-4 hover:border-[#F2CA50]/30 transition-all">
-                      <h5 className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold text-white group-hover:text-[#F2CA50]">{lang === "zh-CN" ? "球风" : "Archetypes"}</h5>
-                      <p className="text-xs text-[#A8A8B3] mt-1">{lang === "zh-CN" ? "了解每种打法身份" : "Explore every play style"}</p>
-                    </Link>
-                    <Link href={legendSkillsHref} className="group block rounded-xl bg-[#1a1c20]/50 border border-white/5 p-4 hover:border-[#F2CA50]/30 transition-all">
-                      <h5 className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold text-white group-hover:text-[#F2CA50]">{lang === "zh-CN" ? "传奇技能" : "Legend Skills"}</h5>
-                      <p className="text-xs text-[#A8A8B3] mt-1">{lang === "zh-CN" ? "按类别查看技能灵感" : "Browse skills by category"}</p>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+          <div className="text-center space-y-4">
+            <h1 className="font-[family-name:var(--font-anton)] text-3xl text-white uppercase">{t("notFound", lang)}</h1>
+            <p className="text-[#A8A8B3]">{t("notFoundDesc", lang)}</p>
+            <Link href={`/${lang}/build/position`}>
+              <Button className="mt-4">{t("buildAnother", lang)}</Button>
+            </Link>
+          </div>
         </Container>
       </Section>
-    </>
+    );
+  }
+
+  if (error) {
+    return (
+      <Section className="min-h-[60vh] flex items-center justify-center">
+        <Container>
+          <div className="text-center space-y-4">
+            <h1 className="font-[family-name:var(--font-anton)] text-3xl text-white uppercase">{t("errorLoading", lang)}</h1>
+            <p className="text-[#A8A8B3]">{error}</p>
+            <Button onClick={() => window.location.reload()}>{t("tryAgain", lang)}</Button>
+          </div>
+        </Container>
+      </Section>
+    );
+  }
+
+  if (!hasSim) {
+    // No slug and no stored build (or stats missing): render a friendly
+    // empty state instead of crashing on effectiveSimResult! dereferences.
+    return (
+      <Section className="min-h-[60vh] flex items-center justify-center">
+        <Container>
+          <div className="text-center space-y-4">
+            <h1 className="font-[family-name:var(--font-anton)] text-3xl text-white uppercase">{t("noBuild", lang)}</h1>
+            <p className="text-[#A8A8B3]">{t("noBuildDesc", lang)}</p>
+            <Link href={`/${lang}/build/position`}>
+              <Button className="mt-4">{t("buildAnother", lang)}</Button>
+            </Link>
+          </div>
+        </Container>
+      </Section>
+    );
+  }
+
+  const avatarUrl = effectiveSimResult?.customImage || fallbackImage || CARTOON_AVATARS[hashSlug(slug || "sample") % CARTOON_AVATARS.length];
+
+  return (
+    <div className="relative overflow-hidden" ref={cardRef}>
+      <div className="absolute inset-0 stadium-glow opacity-60 pointer-events-none" />
+      <Container>
+        {/* Semantic page title for SEO: keyword stays visible but light, the game
+            card below keeps its own visual hierarchy. */}
+        <div className="max-w-6xl mx-auto pt-4 md:pt-6">
+          <h1 className="font-[family-name:var(--font-anton)] text-lg md:text-2xl text-white uppercase tracking-wide">
+            Build a Hooper: {playerName}
+          </h1>
+          <p className="text-[#A8A8B3] text-xs md:text-sm mt-1">{t("seoSubtitle", lang)}</p>
+        </div>
+        <div className="max-w-6xl mx-auto">
+          {/* Header card with avatar + radar */}
+          <div className="relative legendary-card rounded-2xl p-5 md:p-8 mb-6 overflow-hidden">
+            <div className="grid md:grid-cols-12 gap-6 items-center">
+              <div className="md:col-span-3 flex justify-center">
+                <div className="relative w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-[#F2CA50]/30 bg-[#1A1D24]">
+                  {avatarUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={avatarUrl} alt={playerName} className="w-full h-full object-cover object-top" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-[#A8A8B3]">
+                      <Star className="w-12 h-12" />
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="md:col-span-5 text-center md:text-left space-y-3">
+                <div>
+                  <p className="text-[#F2CA50] font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-widest font-bold mb-1">
+                    {t("legendSecured", lang)}
+                  </p>
+                  <h1 className="font-[family-name:var(--font-anton)] text-3xl md:text-5xl text-white uppercase leading-none">
+                    {playerName}
+                  </h1>
+                </div>
+
+                <div className="flex flex-wrap justify-center md:justify-start gap-2">
+                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F2CA50]/10 border border-[#F2CA50]/30 text-[#F2CA50] font-bold text-sm">
+                    {t("ovr", lang)} {overall}
+                  </span>
+                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white text-sm">
+                    {position}
+                  </span>
+                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white text-sm">
+                    {mode === "blind" ? "Blind Draft" : mode === "chaos" ? "Chaos Draft" : "Classic Draft"}
+                  </span>
+                  {isChampion && (
+                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F2CA50]/20 border border-[#F2CA50]/50 text-[#F2CA50] font-bold text-sm">
+                      <Trophy className="w-3.5 h-3.5" />
+                      NBA Champion
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-3 justify-center md:justify-start">
+                  <archetype.icon className="w-5 h-5 text-[#F2CA50]" />
+                  <div>
+                    <p className="text-[#A8A8B3] text-xs">{t("archetype", lang)}</p>
+                    <p className="text-white font-bold">{archetypeName}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Radar chart */}
+              <div className="md:col-span-4">
+                <div className="h-[200px] w-full max-w-[240px] mx-auto">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ReRadarChart cx="50%" cy="50%" outerRadius="60%" data={radarData}>
+                      <PolarGrid stroke="rgba(255,255,255,0.1)" />
+                      <PolarAngleAxis
+                        dataKey="attr"
+                        tick={{ fill: "#A8A8B3", fontSize: 10 }}
+                      />
+                      <Radar
+                        name={playerName}
+                        dataKey="value"
+                        stroke="#F2CA50"
+                        strokeWidth={2}
+                        fill="#F2CA50"
+                        fillOpacity={0.25}
+                      />
+                    </ReRadarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Badges + Story */}
+          <div className="grid lg:grid-cols-2 gap-6 mb-6">
+            {/* Badges */}
+            <div className="legendary-card rounded-2xl p-5 md:p-6">
+              <h2 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase mb-4 flex items-center gap-2">
+                <Medal className="w-4 h-4 text-[#F2CA50]" />
+                {t("hofBadges", lang)}
+              </h2>
+              <div className="grid sm:grid-cols-2 gap-3">
+                {badges.map((badge) => (
+                  <div key={badge.name} className="flex items-center gap-3 bg-[#111317] rounded-xl p-3 border border-white/5">
+                    <div className="w-9 h-9 rounded-full bg-[#F2CA50]/10 flex items-center justify-center shrink-0">
+                      <badge.icon className="w-4 h-4 text-[#F2CA50]" />
+                    </div>
+                    <div>
+                      <p className="text-white font-bold text-sm">{badge.name}</p>
+                      <p className="text-[#A8A8B3] text-xs">{badge.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Story */}
+            {story && (
+              <div className="legendary-card rounded-2xl p-5 md:p-6">
+                <h2 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase mb-3 flex items-center gap-2">
+                  <Flame className="w-4 h-4 text-[#F2CA50]" />
+                  {t("legacyStory", lang)}
+                </h2>
+                <p className="text-[#A8A8B3] leading-relaxed">{story}</p>
+              </div>
+            )}
+          </div>
+
+          {/* Season stats */}
+          <div className="legendary-card rounded-2xl p-5 md:p-6 mb-6">
+            <h2 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase mb-4 flex items-center gap-2">
+              <Trophy className="w-4 h-4 text-[#F2CA50]" />
+              Season Stats
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+              <div className="bg-[#111317] rounded-xl p-3 text-center border border-white/5">
+                <p className="text-[#A8A8B3] text-xs uppercase tracking-wider mb-1">Record</p>
+                <p className="text-white font-bold text-lg">{effectiveSimResult!.season.wins}-{effectiveSimResult!.season.losses}</p>
+              </div>
+              <div className="bg-[#111317] rounded-xl p-3 text-center border border-white/5">
+                <p className="text-[#A8A8B3] text-xs uppercase tracking-wider mb-1">PPG</p>
+                <p className="text-white font-bold text-lg">{effectiveSimResult!.season.ppg}</p>
+              </div>
+              <div className="bg-[#111317] rounded-xl p-3 text-center border border-white/5">
+                <p className="text-[#A8A8B3] text-xs uppercase tracking-wider mb-1">RPG</p>
+                <p className="text-white font-bold text-lg">{effectiveSimResult!.season.rpg}</p>
+              </div>
+              <div className="bg-[#111317] rounded-xl p-3 text-center border border-white/5">
+                <p className="text-[#A8A8B3] text-xs uppercase tracking-wider mb-1">APG</p>
+                <p className="text-white font-bold text-lg">{effectiveSimResult!.season.apg}</p>
+              </div>
+              <div className="bg-[#111317] rounded-xl p-3 text-center border border-white/5">
+                <p className="text-[#A8A8B3] text-xs uppercase tracking-wider mb-1">Seed</p>
+                <p className="text-white font-bold text-lg">{effectiveSimResult!.playoffs?.seed || "—"}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Playoff journey */}
+          {effectiveSimResult?.playoffs?.series && effectiveSimResult.playoffs.series.length > 0 && (
+            <div className="legendary-card rounded-2xl p-5 md:p-6 mb-6">
+              <h2 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase mb-4 flex items-center gap-2">
+                <Trophy className="w-4 h-4 text-[#F2CA50]" />
+                Playoff Journey
+              </h2>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {effectiveSimResult.playoffs.series.map((series, idx) => (
+                  <div key={idx} className="bg-[#111317] rounded-xl p-3 border border-white/5">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-base">{PLAYOFF_ROUND_EMOJI[series.round] || "🏀"}</span>
+                      <p className="text-[#F2CA50] font-bold text-sm">{series.round}</p>
+                    </div>
+                    <p className="text-white font-bold text-sm">{series.result}</p>
+                    <p className="text-[#A8A8B3] text-xs">vs {series.opponent}</p>
+                    <p className="text-[#A8A8B3] text-xs mt-1">{series.wins}-{series.losses}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* CTA */}
+          <div className="flex flex-wrap items-center justify-center gap-4 mb-8">
+            <Link href={`/${lang}/build/position`}>
+              <Button variant="primary">
+                <RefreshCw className="w-4 h-4 mr-2" />
+                Build Another
+              </Button>
+            </Link>
+            <Button variant="primary" onClick={handleShare}>
+              <Share2 className="w-4 h-4 mr-2" />
+              {t("shareLegacy", lang)}
+            </Button>
+          </div>
+
+          {/* SEO content block: plain-language product explanation. Sits outside
+              the game UI so it reads naturally to search engines without
+              cluttering the experience. */}
+          <div className="legendary-card rounded-2xl p-5 md:p-6 mb-6">
+            <h2 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase mb-3">
+              {t("seoBlockTitle", lang)}
+            </h2>
+            <div className="space-y-3 text-[#A8A8B3] leading-relaxed text-sm">
+              <p>{t("seoBlockP1", lang)}</p>
+              <p>{t("seoBlockP2", lang)}</p>
+              <p>{t("seoBlockP3", lang)}</p>
+            </div>
+          </div>
+
+          {/* Internal links: keep the build-a-hooper flow going */}
+          <div className="text-center space-y-4 mb-8">
+            <h2 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase">
+              {t("buildAnotherTitle", lang)}
+            </h2>
+            <p className="text-[#A8A8B3] text-sm">{t("buildAnotherDesc", lang)}</p>
+            <Link href={`/${lang}/build/position`}>
+              <Button variant="secondary">{t("buildAnotherCta", lang)}</Button>
+            </Link>
+            <div className="pt-2">
+              <p className="text-[#A8A8B3] text-[10px] uppercase tracking-widest mb-3">{t("moreHoopers", lang)}</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                {(["linkScoring", "linkDefensive", "linkPlaymaking", "linkThreePt"] as const).map((key) => (
+                  <Link
+                    key={key}
+                    href={`/${lang}/build/position`}
+                    className="inline-flex items-center px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white text-sm hover:border-[#F2CA50]/40 hover:text-[#F2CA50] transition-colors"
+                  >
+                    {t(key, lang)}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </Container>
+
+      <ShareModal
+        open={isShareOpen}
+        onOpenChange={setIsShareOpen}
+        playerName={playerName}
+        overall={overall}
+        archetype={archetypeName}
+        position={position}
+        attributes={attributes}
+        season={effectiveSimResult?.season}
+        playoffs={effectiveSimResult?.playoffs}
+        awards={badges.map((b) => b.name)}
+        champion={isChampion}
+        legacyStory={story}
+        customImage={effectiveSimResult?.customImage}
+        shareUrl={shareUrl}
+        cardRef={cardRef}
+        lang={lang}
+      />
+    </div>
   );
 }

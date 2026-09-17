@@ -4,8 +4,10 @@ import { Section } from "@/components/ui/Section";
 import { ModeCards } from "@/components/build/ModeCards";
 
 export const metadata: Metadata = {
-  title: "\u9009\u62e9\u9009\u79c0\u6a21\u5f0f",
-  description: "\u5728 HooperVault \u9009\u62e9\u7ecf\u5178\u6216\u76f2\u9009\u9009\u79c0\u6a21\u5f0f\uff0c\u6253\u9020\u4f60\u7684\u7ec8\u6781\u7bee\u7403\u7403\u5458\u3002",
+  title: "Build a Hooper – NBA 球员生成器",
+  description:
+    "从 NBA 传奇球员打造你的 Hooper：偷师标志性技能，创建你的自定义篮球球员，并模拟完整赛季表现。",
+  keywords: ["build a hooper", "篮球球员生成器", "NBA 球员生成器", "自定义篮球球员", "打造篮球球员"],
   alternates: {
     canonical: "/zh-CN/build/mode",
     languages: { en: "/en/build/mode", "zh-CN": "/zh-CN/build/mode", "x-default": "/en/build/mode" },

@@ -4,9 +4,10 @@ import { Section } from "@/components/ui/Section";
 import { ModeCards } from "@/components/build/ModeCards";
 
 export const metadata: Metadata = {
-  title: "Vault Draft — Choose Your Mode",
-  description: "Start your Vault Draft. Choose Classic, Blind, or Chaos mode to build your custom basketball player with legendary skills in HooperVault.",
-  keywords: ["hooper vault", "basketball player builder", "vault draft", "NBA build game", "draft mode"],
+  title: "Build a Hooper – NBA Player Builder",
+  description:
+    "Build a Hooper from legendary NBA players. Steal iconic skills, create your custom basketball player, and see how your Hooper performs in a full-season simulation.",
+  keywords: ["build a hooper", "basketball player builder", "NBA player builder", "custom basketball player", "build a basketball player"],
   alternates: {
     canonical: "/en/build/mode",
     languages: { en: "/en/build/mode", "zh-CN": "/zh-CN/build/mode", "x-default": "/en/build/mode" },

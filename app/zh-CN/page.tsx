@@ -5,6 +5,9 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { FeaturedHoopers } from "@/components/leaderboard/FeaturedHoopers";
+import { HeroFeaturedHooper } from "@/components/leaderboard/HeroFeaturedHooper";
+import { TopHoopersToday } from "@/components/leaderboard/TopHoopersToday";
+import { ChooseGame } from "@/components/home/ChooseGame";
 import { HomeChallenge } from "@/components/challenge/HomeChallenge";
 import { LazySection } from "@/components/ui/LazySection";
 import {
@@ -16,10 +19,10 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "打造你的传奇",
+  title: "从 NBA 传奇打造你的 Hooper",
   description:
-    "融合传奇篮球技能，创建你的梦想 Hooper，模拟整个职业生涯，并与世界分享你的独特传奇。",
-  keywords: ["篮球模拟器", "创建篮球球员", "NBA 构建游戏", "篮球构建生成器", "篮球传奇模拟器"],
+    "从 NBA 传奇球员打造你的 Hooper：偷师标志性技能，创建你的自定义篮球球员，并模拟完整赛季表现。",
+  keywords: ["build a hooper", "篮球球员生成器", "NBA 球员生成器", "自定义篮球球员", "篮球赛季模拟器"],
   alternates: {
     canonical: "/zh-CN",
     languages: { en: "/en", "zh-CN": "/zh-CN", "x-default": "/en" },
@@ -35,47 +38,6 @@ export const metadata: Metadata = {
   },
 };
 
-function FeaturedPlayerCard() {
-  return (
-    <div className="legendary-card rounded-xl p-4 w-full max-w-md transform rotate-y-[-10deg] hover:rotate-y-0 transition-transform duration-500 hover:scale-105 cursor-pointer perspective-1000 mx-auto">
-      <div className="relative h-80 rounded-lg overflow-hidden mb-4 border border-white/10 bg-gradient-to-br from-[#333539] to-[#1a1c20]">
-        <picture>
-          <source srcSet="/images/hero-card.webp" type="image/webp" />
-          <img
-            src="/images/hero-card.jpg" fetchPriority="high" width={512} height={640}
-            alt="篮球运动员扣篮插画"
-            className="w-full h-full object-cover opacity-90 mix-blend-luminosity"
-          />
-        </picture>
-        <div className="absolute top-4 right-4 bg-[#333539]/90 backdrop-blur border border-[#F2CA50]/50 text-[#F2CA50] font-[family-name:var(--font-space-grotesk)] text-2xl font-bold px-3 py-1 rounded">
-          98
-        </div>
-      </div>
-      <div className="space-y-4">
-        <div>
-          <h3 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide">Orion Steele</h3>
-          <div className="flex items-center gap-2 mt-1 flex-wrap">
-            <span className="bg-[#333539] text-[#D0C5AF] font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded">组织者</span>
-            <span className="bg-[#F2CA50]/20 text-[#F2CA50] font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded border border-[#F2CA50]/30">传奇级别</span>
-          </div>
-        </div>
-        <div className="grid grid-cols-3 gap-2 pt-4 border-t border-white/10">
-          {[
-            { label: "得分", value: 95 },
-            { label: "防守", value: 88 },
-            { label: "速度", value: 92 },
-          ].map((stat) => (
-            <div key={stat.label} className="bg-[#1a1c20] p-2 rounded flex flex-col items-center">
-              <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-wider text-[#A8A8B3]">{stat.label}</span>
-              <span className={`font-[family-name:var(--font-space-grotesk)] text-2xl font-bold ${stat.label === "防守" ? "text-[#6CB9FF]" : "text-[#F2CA50]"}`}>{stat.value}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function HomePage() {
   return (
     <>
@@ -86,15 +48,15 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-12 min-h-[600px]">
             <div className="flex-1 space-y-6 md:space-y-8 z-10 text-center md:text-left">
               <h1 className="font-[family-name:var(--font-anton)] text-5xl sm:text-6xl lg:text-7xl text-white uppercase leading-none tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#F2CA50] to-[#FF5E07]">
-                打造你的传奇
+                从 NBA 传奇打造你的 Hooper
               </h1>
               <p className="font-[family-name:var(--font-hanken-grotesk)] text-lg md:text-xl text-[#A8A8B3] max-w-xl mx-auto md:mx-0 leading-relaxed">
-                融合传奇篮球技能，创建你的梦想 Hooper，模拟整个职业生涯，并与世界分享你的独特传奇。
+                偷师传奇技能。打造你的自定义篮球球员。模拟你的赛季。
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
                 <Button asChild href="/zh-CN/build/mode" variant="secondary" size="xl">
                   <span className="flex items-center gap-2">
-                    开始构建 <ChevronRight className="h-5 w-5" />
+                    打造你的 Hooper <ChevronRight className="h-5 w-5" />
                   </span>
                 </Button>
                 <Button asChild href="/zh-CN/leaderboard" variant="outline" size="xl">
@@ -103,6 +65,7 @@ export default function HomePage() {
                   </span>
                 </Button>
               </div>
+              <TopHoopersToday lang="zh-CN" />
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 pt-4 text-sm text-[#A8A8B3]">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-[#F2CA50]" />
@@ -119,11 +82,12 @@ export default function HomePage() {
               </div>
             </div>
             <div className="flex-1 flex justify-center z-10 w-full">
-              <FeaturedPlayerCard />
+              <HeroFeaturedHooper lang="zh-CN" />
             </div>
           </div>
         </Container>
       </section>
+      <ChooseGame lang="zh-CN" />
 
       <Section className="border-t border-white/8 bg-[#111317]">
         <Container>

@@ -134,6 +134,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           gtag('js', new Date());
           gtag('config', 'G-YCFDTDKMTQ');
         `}</Script>
+        <Script
+          src="https://feedback-hub.youyouguoke.workers.dev/widget.js"
+          data-site-id="hoopervault"
+          strategy="lazyOnload"
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

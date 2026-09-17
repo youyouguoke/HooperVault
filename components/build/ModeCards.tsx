@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { Eye, EyeOff, ChevronRight, Info } from "lucide-react";
+import { Eye, EyeOff, ChevronRight, Info, Zap } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
 type ModeDef = {
@@ -36,6 +36,16 @@ const MODES_EN: ModeDef[] = [
     difficulty: "Hard",
     href: "/en/build/team?mode=blind",
   },
+  {
+    id: "chaos",
+    title: "Chaos Draft",
+    description: "Unexpected restrictions. Every draft different.",
+    details: "Two attributes get locked for the whole draft, and one random round becomes a blind gamble. Adapt or fail.",
+    icon: Zap,
+    badge: "Challenge Mode",
+    difficulty: "Chaos",
+    href: "/en/build/team?mode=chaos",
+  },
 ];
 
 const MODES_ZH: ModeDef[] = [
@@ -59,6 +69,16 @@ const MODES_ZH: ModeDef[] = [
     difficulty: "困难",
     href: "/zh-CN/build/team?mode=blind",
   },
+  {
+    id: "chaos",
+    title: "混沌选秀",
+    description: "随机限制，每场都不同。",
+    details: "随机锁定两个属性贯穿全场，另有一轮盲选博弈。适应规则，或者翻车。",
+    icon: Zap,
+    badge: "挑战模式",
+    difficulty: "混沌",
+    href: "/zh-CN/build/team?mode=chaos",
+  },
 ];
 
 const LABELS = {
@@ -72,7 +92,7 @@ export function ModeCards({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const startLabel = lang === "zh-CN" ? LABELS.startPrefix.zhCN : LABELS.startPrefix.en;
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+    <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
       {modes.map((mode) => (
         <div
           key={mode.id}

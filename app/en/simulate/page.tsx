@@ -10,9 +10,13 @@ import {
   ATTRIBUTES,
   type Attribute,
   POSITION_MODIFIERS,
-  getSkillById,
-  type Skill,
 } from "@/data/legends";
+import {
+  getSkillById,
+  type PlayerSkill,
+  type LegendaryPlayer,
+  type HistoricTeam,
+} from "@/data/teams";
 import {
   Trophy,
   Medal,
@@ -75,11 +79,11 @@ type HooperApiData = {
   created_at: string;
 };
 
-function parseSkillsFromHistory(history: string): (Skill & { legendName: string; legendCategory: string })[] {
+function parseSkillsFromHistory(history: string): (PlayerSkill & { player: LegendaryPlayer; team: HistoricTeam })[] {
   return history
     .split(",")
     .map((id) => getSkillById(id))
-    .filter(Boolean) as (Skill & { legendName: string; legendCategory: string })[];
+    .filter(Boolean) as (PlayerSkill & { player: LegendaryPlayer; team: HistoricTeam })[];
 }
 
 const OPPONENTS = [
@@ -107,7 +111,10 @@ function deterministicIndex(seed: number, position: string, length: number, salt
   hash ^= hash >>> 13;
   hash = (hash * 0xc2b2ae35) & 0xffffffff;
   hash ^= hash >>> 16;
-  return hash % length;
+  // JS % keeps the sign of the dividend, so a negative hash would index
+  // arrays with a negative offset and yield `undefined`. Abs keeps all
+  // previously positive results identical.
+  return Math.abs(hash) % length;
 }
 
 function generateBaseAttributes(seed: number): Record<Attribute, number> {
@@ -253,9 +260,13 @@ function SimulatePageInner() {
     return attrs;
   }, [position, skills, seed]);
 
+  // Chaos drafts steal 11 skills (2 attributes locked), so normalize
+  // the OVR ceiling by draft length to keep cross-mode balance.
+  const ovrDenominator = (mode === "chaos" ? 11 : 13) * 12;
+
   const overall = useMemo(() => {
     const totalBonus = skills.reduce((sum, s) => sum + s.bonus, 0);
-    return Math.max(0, Math.min(99, Math.round(totalBonus / 156 * 99)));
+    return Math.max(0, Math.min(99, Math.round(totalBonus / ovrDenominator * 99)));
   }, [skills]);
 
   const schedule = useMemo(() => generateSchedule(seed, sessionOffset), [seed, sessionOffset]);
@@ -263,16 +274,29 @@ function SimulatePageInner() {
   const simulateGame = useCallback((idx: number, opponentOverride?: string, strengthBoost?: number, useRandom = false): GameResult => {
     const opponent = opponentOverride || schedule[idx % schedule.length];
     // Win rate scales with OVR, clutch, and speed.
-    // 90+ OVR → ~80-90%, 85-89 → ~72-80%, 80-84 → ~64-72%, 75-79 → ~55-64%, 70-74 → ~45-55%
     const baseWin = Math.min(0.92, Math.max(0.30,
       (overall * 0.8 - 6 + (attributes.clutch - 70) * 0.20 + (attributes.speed - 75) * 0.05) / 100
     ));
-    // Regular season is random per game so each Play Again feels different; playoffs are random too.
-    const noise = Math.random();
+
     const strength = strengthBoost ?? 0;
-    // Playoff clutch bonus: significant edge for higher OVR builds
-    const playoffBonus = strength > 0 ? Math.max(0, (overall - 50) * 0.02) : 0;
-    const isWin = noise < baseWin - strength + playoffBonus;
+    const isPlayoff = strength > 0;
+
+    let winProb: number;
+    if (isPlayoff) {
+      // Playoffs: opponent OVR rises each round (78 -> 84 -> 90 -> 95).
+      // Win probability follows a sigmoid based on OVR gap, with a generous
+      // scale so playoffs feel competitive and lower-OVR builds can run hot.
+      const roundIdx = Math.min(3, Math.max(0, Math.round((strength - 0.10) / 0.06)));
+      const opponentOVR = [80, 86, 92, 96][roundIdx] + Math.floor(Math.random() * 4);
+      winProb = 1 / (1 + Math.exp(-(overall - opponentOVR) / 16));
+      // Clamp so even huge mismatches keep a chance either way.
+      winProb = Math.min(0.88, Math.max(0.12, winProb));
+    } else {
+      winProb = baseWin;
+    }
+
+    const noise = Math.random();
+    const isWin = noise < winProb;
 
     const teamScore = isWin ? 105 + Math.floor(noise * 25) : 95 + Math.floor(noise * 20);
     const oppScore = isWin ? teamScore - 4 - Math.floor(noise * 8) : teamScore + 4 + Math.floor(noise * 8);
@@ -532,7 +556,7 @@ function SimulatePageInner() {
 
     const nameParts = customName.trim().split(/\s+/);
     const firstName = nameParts[0] || null;
-    const lastName = nameParts.length > 1 ? nameParts.slice(1).join(" ") : null;
+    const lastName = nameParts.length > 1 && nameParts.slice(1).join(" ") !== "undefined" ? nameParts.slice(1).join(" ") : null;
     fetch("/api/hoopers", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -665,6 +689,13 @@ function SimulatePageInner() {
             apg: parseFloat(apg),
             championship: champion,
             customImage: customImage || undefined,
+            playoffsJson: JSON.stringify({
+              qualified: qualifiedForPlayoffs,
+              seed: playoffSeedValue,
+              champion,
+              series: playoffSeries.map(s => ({ round: s.round, opponent: s.opponent, wins: s.wins, losses: s.losses, result: s.result })),
+            }),
+            attributesJson: JSON.stringify(Object.fromEntries(ATTRIBUTES.map(attr => [attr, attributes[attr]]))),
           }),
           keepalive: true,
         }).catch(() => {});

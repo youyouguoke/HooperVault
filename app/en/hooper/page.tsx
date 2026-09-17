@@ -3,8 +3,10 @@ import { Suspense } from "react";
 import { HooperResultClient } from "./ResultClient";
 
 export const metadata: Metadata = {
-  title: "Your Hooper Legacy",
-  description: "View your created Hooper legacy card on HooperVault.",
+  title: "Build a Hooper – Your Custom Basketball Player",
+  description:
+    "Your custom basketball player built from legendary NBA skills. View the OVR, 13-skill radar, season record, and legacy story of your Hooper.",
+  keywords: ["build a hooper", "custom basketball player", "basketball player builder", "NBA player builder"],
   alternates: {
     canonical: "/en/hooper",
     languages: {
@@ -14,23 +16,23 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "Your Hooper Legacy",
-    description: "View this legendary Hooper build on HooperVault.",
+    title: "Build a Hooper – Your Custom Basketball Player | HooperVault",
+    description: "Your custom basketball player built from legendary NBA skills. View the OVR, 13-skill radar, season record, and legacy story of your Hooper.",
     url: "/en/hooper",
     images: [
       {
         url: "/images/og-default.jpg",
         width: 1200,
         height: 630,
-        alt: "A legendary Hooper build on HooperVault",
+        alt: "A custom Hooper built from legendary NBA skills on HooperVault",
       },
     ],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Your Hooper Legacy",
-    description: "View this legendary Hooper build on HooperVault.",
+    title: "Build a Hooper – Your Custom Basketball Player | HooperVault",
+    description: "Your custom basketball player built from legendary NBA skills.",
     images: ["/images/og-default.jpg"],
   },
   robots: {

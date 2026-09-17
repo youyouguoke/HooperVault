@@ -54,7 +54,7 @@ export default function BuildGuidesIndexPage() {
       <Section>
         <Container>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {BUILDS.map((build) => (
+            {BUILDS.slice(0, 15).map((build) => (
               <Link
                 key={build.slug}
                 href={`/en/builds/${build.slug}`}

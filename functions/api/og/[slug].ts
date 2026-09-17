@@ -92,7 +92,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
     const playerName = hooper.first_name && hooper.last_name
       ? `${hooper.first_name} ${hooper.last_name}`
-      : "Unknown Hooper";
+      : hooper.first_name || "Unknown Hooper";
 
     // Generate SVG OG image
     const svg = generateSVG({

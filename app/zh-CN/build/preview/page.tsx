@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useRef, Suspense } from "react";
+import { useMemo, useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 
 import { Container } from "@/components/ui/Container";
@@ -26,21 +26,20 @@ import {
   Shield,
   Star,
 } from "lucide-react";
+import { useAuth } from "@/components/providers/AuthProvider";
 
 const FIRST_NAMES = [
   "Orion", "Jax", "Kai", "Mason", "Eli", "Titan", "Duke", "Cade", "Axel", "Blaze",
   "Ryder", "Knox", "Zane", "Crew", "Jett", "Rhett", "Kash", "Slate", "Vance", "Dray",
   "Tate", "Miles", "Leo", "Finn", "Kobe", "Kyrie", "Giannis", "Luka", "Jalen", "Zion",
   "Asher", "Beck", "Dash", "Enzo", "Felix", "Grey", "Huck", "Ira", "Jude", "Koa",
-  "Lennox", "Milo", "Nico", "Otto", "Pax", "Quinn", "Remy", "Sage", "Tobe", "Wolf",
-];
+  "Lennox", "Milo", "Nico", "Otto", "Pax", "Quinn", "Remy", "Sage", "Tobe", "Wolf"];
 const LAST_NAMES = [
   "Steele", "Vale", "Cross", "Knight", "Storm", "Frost", "Holt", "Reign", "Brooks", "Prime",
   "Blaze", "King", "Ward", "Dane", "Cruz", "Hale", "Stone", "Fox", "Graves", "Mercer",
   "Wright", "Young", "Carter", "Davis", "Evans", "Green", "Hall", "Lewis", "Morgan", "Parker",
   "Adams", "Baker", "Cooper", "Fisher", "Gray", "Hayes", "Ingram", "Jennings", "Kemp", "Lane",
-  "Mason", "Newton", "Owens", "Perry", "Reed", "Sloan", "Tate", "Underwood", "Vaughn", "Wells",
-];
+  "Mason", "Newton", "Owens", "Perry", "Reed", "Sloan", "Tate", "Underwood", "Vaughn", "Wells"];
 
 function deterministicIndex(seed: number, position: string, length: number, salt = ""): number {
   const combined = `${salt}${seed}:${position.toUpperCase()}`;
@@ -53,7 +52,10 @@ function deterministicIndex(seed: number, position: string, length: number, salt
   hash ^= hash >>> 13;
   hash = (hash * 0xc2b2ae35) & 0xffffffff;
   hash ^= hash >>> 16;
-  return hash % length;
+  // JS % keeps the sign of the dividend, so a negative hash would index
+  // arrays with a negative offset and yield `undefined`. Abs keeps all
+  // previously positive results identical.
+  return Math.abs(hash) % length;
 }
 
 function generatePlayerName(seed: number, position: string): { firstName: string; lastName: string } {
@@ -139,8 +141,7 @@ const ARCHETYPES = [
       const vals = Object.values(attrs);
       return vals.every((v) => v >= 70) && vals.reduce((a, b) => a + b, 0) / vals.length >= 78;
     },
-  },
-];
+  }];
 
 const CARTOON_AVATARS = [
   "/images/cartoon-avatars/avatar-01.jpg",
@@ -152,8 +153,7 @@ const CARTOON_AVATARS = [
   "/images/cartoon-avatars/avatar-07.jpg",
   "/images/cartoon-avatars/avatar-08.jpg",
   "/images/cartoon-avatars/avatar-09.jpg",
-  "/images/cartoon-avatars/avatar-10.jpg",
-];
+  "/images/cartoon-avatars/avatar-10.jpg"];
 
 export default function PreviewPage() {
   return (
@@ -172,6 +172,33 @@ function PreviewPageInner() {
   const seedParam = parseInt(searchParams.get("seed") || "1", 10);
   const historyParam = searchParams.get("history") || "";
   const challengeId = searchParams.get("challenge");
+
+  const team = useMemo(() => getTeamById(teamId), [teamId]);
+
+  const skills = useMemo(() => {
+    if (historyParam) {
+      return historyParam
+        .split(",")
+        .map((id) => getTeamSkillById(id))
+        .filter(Boolean) as (PlayerSkill & { player: LegendaryPlayer; team: HistoricTeam })[];
+    }
+    return [];
+  }, [historyParam, team]);
+
+  const [saving, setSaving] = useState(false);
+  const { user } = useAuth();
+
+  // Deterministic fallback name for guests; logged-in users default to their real name.
+  // A single-word Google name keeps lastName = NULL: no auto-assign, first name only.
+  const playerName = useMemo(() => {
+    if (user?.name) {
+      const parts = user.name.trim().split(/\s+/);
+      const firstName = parts[0] || "Guest";
+      const lastName = parts.length > 1 ? parts.slice(1).join(" ") : null;
+      return { firstName, lastName };
+    }
+    return generatePlayerName(seedParam, position);
+  }, [user, seedParam, position]);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [avatarIndex, setAvatarIndex] = useState(() => Math.floor(Math.random() * CARTOON_AVATARS.length));
@@ -202,22 +229,6 @@ function PreviewPageInner() {
     reader.readAsDataURL(file);
   };
 
-  const team = useMemo(() => getTeamById(teamId), [teamId]);
-
-  const skills = useMemo(() => {
-    if (historyParam) {
-      return historyParam
-        .split(",")
-        .map((id) => getTeamSkillById(id))
-        .filter(Boolean) as (PlayerSkill & { player: LegendaryPlayer; team: HistoricTeam })[];
-    }
-    return [];
-  }, [historyParam, team]);
-
-  const [saving, setSaving] = useState(false);
-
-  const playerName = useMemo(() => generatePlayerName(seedParam, position), [seedParam, position]);
-
   const attributes: Record<Attribute, number> = useMemo(() => {
     const attrs = generateBaseAttributes(seedParam);
     const modifiers = POSITION_MODIFIERS[position] || {};
@@ -230,9 +241,13 @@ function PreviewPageInner() {
     return attrs;
   }, [position, skills, seedParam]);
 
+  // Chaos drafts steal 11 skills (2 attributes locked), so normalize
+  // the OVR ceiling by draft length to keep cross-mode balance.
+  const ovrDenominator = (mode === "chaos" ? 11 : 13) * 12;
+
   const overall = useMemo(() => {
     const totalBonus = skills.reduce((sum, s) => sum + s.bonus, 0);
-    return Math.max(0, Math.min(99, Math.round(totalBonus / 156 * 99)));
+    return Math.max(0, Math.min(99, Math.round(totalBonus / ovrDenominator * 99)));
   }, [skills]);
 
   const archetype = useMemo(() => {

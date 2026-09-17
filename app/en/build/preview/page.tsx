@@ -33,15 +33,13 @@ const FIRST_NAMES = [
   "Ryder", "Knox", "Zane", "Crew", "Jett", "Rhett", "Kash", "Slate", "Vance", "Dray",
   "Tate", "Miles", "Leo", "Finn", "Kobe", "Kyrie", "Giannis", "Luka", "Jalen", "Zion",
   "Asher", "Beck", "Dash", "Enzo", "Felix", "Grey", "Huck", "Ira", "Jude", "Koa",
-  "Lennox", "Milo", "Nico", "Otto", "Pax", "Quinn", "Remy", "Sage", "Tobe", "Wolf",
-];
+  "Lennox", "Milo", "Nico", "Otto", "Pax", "Quinn", "Remy", "Sage", "Tobe", "Wolf"];
 const LAST_NAMES = [
   "Steele", "Vale", "Cross", "Knight", "Storm", "Frost", "Holt", "Reign", "Brooks", "Prime",
   "Blaze", "King", "Ward", "Dane", "Cruz", "Hale", "Stone", "Fox", "Graves", "Mercer",
   "Wright", "Young", "Carter", "Davis", "Evans", "Green", "Hall", "Lewis", "Morgan", "Parker",
   "Adams", "Baker", "Cooper", "Fisher", "Gray", "Hayes", "Ingram", "Jennings", "Kemp", "Lane",
-  "Mason", "Newton", "Owens", "Perry", "Reed", "Sloan", "Tate", "Underwood", "Vaughn", "Wells",
-];
+  "Mason", "Newton", "Owens", "Perry", "Reed", "Sloan", "Tate", "Underwood", "Vaughn", "Wells"];
 
 const CARTOON_AVATARS = [
   "/images/cartoon-avatars/avatar-01.jpg",
@@ -53,8 +51,7 @@ const CARTOON_AVATARS = [
   "/images/cartoon-avatars/avatar-07.jpg",
   "/images/cartoon-avatars/avatar-08.jpg",
   "/images/cartoon-avatars/avatar-09.jpg",
-  "/images/cartoon-avatars/avatar-10.jpg",
-];
+  "/images/cartoon-avatars/avatar-10.jpg"];
 
 function deterministicIndex(seed: number, position: string, length: number, salt = ""): number {
   const combined = `${salt}${seed}:${position.toUpperCase()}`;
@@ -68,7 +65,10 @@ function deterministicIndex(seed: number, position: string, length: number, salt
   hash ^= hash >>> 13;
   hash = (hash * 0xc2b2ae35) & 0xffffffff;
   hash ^= hash >>> 16;
-  return hash % length;
+  // JS % keeps the sign of the dividend, so a negative hash would index
+  // arrays with a negative offset and yield `undefined`. Abs keeps all
+  // previously positive results identical.
+  return Math.abs(hash) % length;
 }
 
 function generatePlayerName(seed: number, position: string): { firstName: string; lastName: string } {
@@ -154,8 +154,7 @@ const ARCHETYPES = [
       const vals = Object.values(attrs);
       return vals.every((v) => v >= 70) && vals.reduce((a, b) => a + b, 0) / vals.length >= 78;
     },
-  },
-];
+  }];
 
 export default function PreviewPage() {
   return (
@@ -204,7 +203,7 @@ function PreviewPageInner() {
       setCustomName(user.name);
     } else {
       const generated = generatePlayerName(seedParam, position);
-      setCustomName(`${generated.firstName} ${generated.lastName}`);
+      setCustomName(generated.lastName ? `${generated.firstName} ${generated.lastName}` : generated.firstName);
     }
   }, [user, seedParam, position]);
 
@@ -239,8 +238,6 @@ function PreviewPageInner() {
   const displayImage = customImage || defaultImage;
   const displayName = customName.trim() || "Your Hooper";
 
-  const playerName = useMemo(() => generatePlayerName(seedParam, position), [seedParam, position]);
-
   const attributes: Record<Attribute, number> = useMemo(() => {
     const attrs = generateBaseAttributes(seedParam);
     const modifiers = POSITION_MODIFIERS[position] || {};
@@ -253,9 +250,13 @@ function PreviewPageInner() {
     return attrs;
   }, [position, skills, seedParam]);
 
+  // Chaos drafts steal 11 skills (2 attributes locked), so normalize
+  // the OVR ceiling by draft length to keep cross-mode balance.
+  const ovrDenominator = (mode === "chaos" ? 11 : 13) * 12;
+
   const overall = useMemo(() => {
     const totalBonus = skills.reduce((sum, s) => sum + s.bonus, 0);
-    return Math.max(0, Math.min(99, Math.round(totalBonus / 156 * 99)));
+    return Math.max(0, Math.min(99, Math.round(totalBonus / ovrDenominator * 99)));
   }, [skills]);
 
   const archetype = useMemo(() => {
@@ -422,6 +423,22 @@ function PreviewPageInner() {
                   onClick={async () => {
                     setSaving(true);
                     try {
+                      // The input box has top priority: what the user typed wins over
+                      // the Google account name and the generated name. A single-word
+                      // name is stored with last_name = NULL and displays as the
+                      // first name only (no auto-assign).
+                      const trimmedName = customName.trim();
+                      let nameParts: string[];
+                      if (trimmedName) {
+                        nameParts = trimmedName.split(/\s+/);
+                      } else if (user?.name) {
+                        nameParts = user.name.trim().split(/\s+/).filter(Boolean);
+                      } else {
+                        const generated = generatePlayerName(seedParam, position);
+                        nameParts = [generated.firstName, generated.lastName];
+                      }
+                      const firstName = nameParts[0] || null;
+                      const lastName = nameParts.length > 1 ? nameParts.slice(1).join(" ") : null;
                       const payload = {
                         position,
                         mode,
@@ -430,8 +447,8 @@ function PreviewPageInner() {
                         history: historyParam || skills.map((s) => s.id).join(","),
                         overall,
                         archetype: archetype.name,
-                        firstName: playerName.firstName,
-                        lastName: playerName.lastName,
+                        firstName,
+                        lastName,
                       };
                       const res = await fetch("/api/hoopers", {
                         method: "POST",
