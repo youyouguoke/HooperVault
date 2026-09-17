@@ -161,7 +161,7 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
         <img
           src={getAvatar(hooper)}
           alt={displayName(hooper)}
-          className="w-full h-full object-cover opacity-90 mix-blend-luminosity group-hover:opacity-100 transition-opacity"
+          className="w-full h-full object-cover object-top"
         />
         <div className="absolute top-4 right-4 bg-[#333539]/90 backdrop-blur border border-[#F2CA50]/50 text-[#F2CA50] font-[family-name:var(--font-space-grotesk)] text-2xl font-bold px-3 py-1 rounded">
           {hooper.overall}
