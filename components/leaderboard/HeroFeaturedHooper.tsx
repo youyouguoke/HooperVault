@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Trophy } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { getTopHoopers } from "@/lib/leaderboard-client";
 
 type HeroHooper = {
   slug: string;
@@ -76,13 +77,15 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const [hooper, setHooper] = useState<HeroHooper | null>(null);
 
   useEffect(() => {
-    fetch("/api/hoopers?limit=1")
-      .then((res) => res.json())
-      .then((data) => {
-        const first = data?.hoopers?.[0];
-        if (first) setHooper(first);
+    let alive = true;
+    getTopHoopers<HeroHooper>(1)
+      .then((list) => {
+        if (alive && list[0]) setHooper(list[0]);
       })
       .catch(() => {});
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const wrapperClasses =
@@ -131,6 +134,8 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
           src={getAvatar(hooper)}
           alt={displayName(hooper)}
           className="w-full h-full object-cover object-top"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="absolute top-4 right-4 bg-[#333539]/90 backdrop-blur border border-[#F2CA50]/50 text-[#F2CA50] font-[family-name:var(--font-space-grotesk)] text-2xl font-bold px-3 py-1 rounded">
           {hooper.overall}

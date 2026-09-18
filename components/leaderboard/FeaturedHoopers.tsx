@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { getTopHoopers } from "@/lib/leaderboard-client";
 
 type Hooper = {
   slug: string;
@@ -61,10 +62,15 @@ export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const [hoopers, setHoopers] = useState<Hooper[]>([]);
 
   useEffect(() => {
-    fetch("/api/hoopers?limit=16")
-      .then((res) => res.json())
-      .then((data) => setHoopers(data.hoopers || []))
+    let alive = true;
+    getTopHoopers<Hooper>(16)
+      .then((list) => {
+        if (alive) setHoopers(list);
+      })
       .catch(() => {});
+    return () => {
+      alive = false;
+    };
   }, []);
 
   if (hoopers.length === 0) return null;
@@ -86,6 +92,8 @@ export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
                   src={getAvatar(hooper)}
                   alt={name}
                   className="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-white/10"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="min-w-0 flex-1">
                   <h3 className="font-[family-name:var(--font-anton)] text-lg text-white uppercase tracking-wide group-hover:text-[#F2CA50] transition-colors truncate">

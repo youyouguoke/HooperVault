@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Trophy, ChevronRight } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { getTopHoopers } from "@/lib/leaderboard-client";
 
 type HooperLite = {
   slug: string;
@@ -58,10 +59,15 @@ export function TopHoopersToday({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const [hoopers, setHoopers] = useState<HooperLite[]>([]);
 
   useEffect(() => {
-    fetch("/api/hoopers?limit=3")
-      .then((res) => res.json())
-      .then((data) => setHoopers((data.hoopers || []).slice(0, 3)))
+    let alive = true;
+    getTopHoopers<HooperLite>(3)
+      .then((list) => {
+        if (alive) setHoopers(list);
+      })
       .catch(() => {});
+    return () => {
+      alive = false;
+    };
   }, []);
 
   if (hoopers.length === 0) return null;
@@ -95,6 +101,8 @@ export function TopHoopersToday({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
               src={getAvatar(h)}
               alt={displayName(h)}
               className="w-8 h-8 rounded-full object-cover border border-white/10 flex-shrink-0"
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
             />
             <div className="min-w-0 flex-1 text-left">
               <div className="font-[family-name:var(--font-anton)] text-sm text-white uppercase tracking-wide truncate group-hover:text-[#F2CA50] transition-colors">
