@@ -35,3 +35,8 @@ export async function getTopHoopers<T>(limit: number): Promise<T[]> {
   const all = await start();
   return all.slice(0, limit) as T[];
 }
+
+/** Resolves when the shared leaderboard request has settled (data or error). */
+export function whenLeaderboardReady(): Promise<HooperRow[]> {
+  return start();
+}

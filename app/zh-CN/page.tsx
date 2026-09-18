@@ -4,14 +4,13 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
-import { FeaturedHoopers } from "@/components/leaderboard/FeaturedHoopers";
 import { HeroFeaturedHooper } from "@/components/leaderboard/HeroFeaturedHooper";
 import { TopHoopersToday } from "@/components/leaderboard/TopHoopersToday";
-import { ChooseGame } from "@/components/home/ChooseGame";
 import { PageEvent } from "@/components/analytics/PageEvent";
 import { HeroCta } from "@/components/analytics/HeroCta";
-import { HomeChallenge } from "@/components/challenge/HomeChallenge";
-import { LazySection } from "@/components/ui/LazySection";
+import { ChooseGameDeferred } from "@/components/home/ChooseGameDeferred";
+import { FeaturedHoopersDeferred } from "@/components/leaderboard/FeaturedHoopersDeferred";
+import { HomeChallengeDeferred } from "@/components/challenge/HomeChallengeDeferred";
 import {
   Trophy,
   Users,
@@ -86,7 +85,7 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
-      <ChooseGame lang="zh-CN" />
+      <ChooseGameDeferred lang="zh-CN" />
 
       <Section className="border-t border-white/8 bg-[#111317]">
         <Container>
@@ -137,7 +136,7 @@ export default function HomePage() {
               查看排行榜 <ChevronRight className="h-4 w-4" />
             </Link>
           </div>
-          <LazySection><FeaturedHoopers lang="zh-CN" /></LazySection>
+          <FeaturedHoopersDeferred lang="zh-CN" />
           <div className="mt-6 md:hidden">
             <Button asChild href="/zh-CN/leaderboard" variant="outline" fullWidth>
               <span>查看排行榜</span>
@@ -148,7 +147,7 @@ export default function HomePage() {
 
       <Section className="border-t border-white/8 bg-[#111317]">
         <Container>
-          <LazySection><HomeChallenge lang="zh-CN" /></LazySection>
+          <HomeChallengeDeferred lang="zh-CN" />
         </Container>
       </Section>
 
