@@ -100,6 +100,24 @@ function getAvatar(hooper: Hooper): string {
   return hooper.custom_image || CARTOON_AVATARS[hashSlug(hooper.slug) % CARTOON_AVATARS.length];
 }
 
+/** Assigns avatars so rows on the same page don't repeat a cartoon avatar:
+ * hash first, walk forward to the next free slot on collision.
+ * Custom uploads always pass through untouched. */
+function getDistinctAvatars(hoopers: Hooper[]): string[] {
+  const taken = new Set<string>();
+  return hoopers.map((h) => {
+    if (h.custom_image) return h.custom_image;
+    let idx = hashSlug(h.slug) % CARTOON_AVATARS.length;
+    let tries = 0;
+    while (taken.has(CARTOON_AVATARS[idx]) && tries < CARTOON_AVATARS.length) {
+      idx = (idx + 1) % CARTOON_AVATARS.length;
+      tries++;
+    }
+    taken.add(CARTOON_AVATARS[idx]);
+    return CARTOON_AVATARS[idx];
+  });
+}
+
 function getDisplayName(h: Hooper): string {
   if (h.first_name && h.last_name) return `${h.first_name} ${h.last_name}`;
   if (h.first_name) return h.first_name;
@@ -256,7 +274,7 @@ function TopCard({ hooper, rank, lang }: { hooper: Hooper; rank: number; lang: "
   );
 }
 
-function TableRow({ hooper, rank, lang }: { hooper: Hooper; rank: number; lang: "en" | "zh-CN" }) {
+function TableRow({ hooper, rank, lang, avatar }: { hooper: Hooper; rank: number; lang: "en" | "zh-CN"; avatar?: string }) {
   const tier = getTier(hooper.overall);
   const name = getDisplayName(hooper);
   const href = `/${lang}/hooper?slug=${hooper.slug}`;
@@ -281,7 +299,7 @@ function TableRow({ hooper, rank, lang }: { hooper: Hooper; rank: number; lang: 
       {/* Avatar + Name + Archetype */}
       <div className="flex items-center gap-2.5 w-44 min-w-0">
         <img
-          src={getAvatar(hooper)}
+          src={avatar ?? getAvatar(hooper)}
           alt={name}
           className="w-8 h-8 rounded-full object-cover flex-shrink-0 border border-white/10"
         />
@@ -480,9 +498,12 @@ export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
 
               {/* Unified list */}
               <div className="space-y-2">
-                {tableData.hoopers.map((h, i) => (
-                  <TableRow key={h.slug} hooper={h} rank={startRank + i} lang={lang} />
-                ))}
+                {(() => {
+                  const avatars = getDistinctAvatars(tableData.hoopers);
+                  return tableData.hoopers.map((h, i) => (
+                    <TableRow key={h.slug} hooper={h} rank={startRank + i} lang={lang} avatar={avatars[i]} />
+                  ));
+                })()}
               </div>
 
               {/* Pagination */}
