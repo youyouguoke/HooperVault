@@ -88,57 +88,24 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const wrapperClasses =
     "legendary-card rounded-xl p-4 w-full max-w-md transform rotate-y-[-10deg] hover:rotate-y-0 transition-transform duration-500 hover:scale-105 perspective-1000 mx-auto";
 
-  // Fallback: static showcase card (server-rendered, swapped for a real
-  // community build once the leaderboard API responds).
+  // Loading state: same card skeleton, no legacy image. The real top-1
+  // card swaps in as soon as the leaderboard API responds.
   if (!hooper) {
     return (
-      <div className={`${wrapperClasses} cursor-pointer`}>
-        <div className="relative h-80 rounded-lg overflow-hidden mb-4 border border-white/10 bg-gradient-to-br from-[#333539] to-[#1a1c20]">
-          <picture>
-            <source srcSet="/images/hero-card.webp" type="image/webp" />
-            <img
-              src="/images/hero-card.jpg"
-              alt={isZh ? "篮球运动员扣篮插画" : "Basketball player mid-dunk with dramatic stadium lighting"}
-              className="w-full h-full object-cover opacity-90 mix-blend-luminosity"
-              fetchPriority="high"
-              width={512}
-              height={640}
-            />
-          </picture>
-          <div className="absolute top-4 right-4 bg-[#333539]/90 backdrop-blur border border-[#F2CA50]/50 text-[#F2CA50] font-[family-name:var(--font-space-grotesk)] text-2xl font-bold px-3 py-1 rounded">
-            98
-          </div>
+      <div className={`${wrapperClasses} cursor-pointer`} aria-hidden>
+        <div className="relative h-80 rounded-lg overflow-hidden mb-4 border border-white/10 bg-gradient-to-br from-[#333539] to-[#1a1c20] animate-pulse">
+          <div className="absolute top-4 right-4 h-9 w-14 rounded bg-white/5" />
         </div>
-        <div className="space-y-4">
-          <div>
-            <h3 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide">Orion Steele</h3>
-            <div className="flex items-center gap-2 mt-1 flex-wrap">
-              <span className="bg-[#333539] text-[#D0C5AF] font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded">
-                {isZh ? "组织者" : "Playmaker"}
-              </span>
-              <span className="bg-[#F2CA50]/20 text-[#F2CA50] font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded border border-[#F2CA50]/30">
-                {isZh ? "传奇级别" : "Legendary Tier"}
-              </span>
-            </div>
+        <div className="space-y-4 animate-pulse">
+          <div className="h-7 w-2/3 rounded bg-white/5" />
+          <div className="flex gap-2">
+            <div className="h-6 w-20 rounded bg-white/5" />
+            <div className="h-6 w-24 rounded bg-white/5" />
           </div>
           <div className="grid grid-cols-3 gap-2 pt-4 border-t border-white/10">
-            {(isZh
-              ? [
-                  { label: "得分", value: 95 },
-                  { label: "防守", value: 88 },
-                  { label: "速度", value: 92 },
-                ]
-              : [
-                  { label: "Scoring", value: 95 },
-                  { label: "Defense", value: 88 },
-                  { label: "Speed", value: 92 },
-                ]
-            ).map((stat) => (
-              <div key={stat.label} className="bg-[#1a1c20] p-2 rounded flex flex-col items-center">
-                <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-wider text-[#A8A8B3]">{stat.label}</span>
-                <span className={`font-[family-name:var(--font-space-grotesk)] text-2xl font-bold ${stat.label === "Defense" || stat.label === "防守" ? "text-[#6CB9FF]" : "text-[#F2CA50]"}`}>{stat.value}</span>
-              </div>
-            ))}
+            <div className="h-16 rounded bg-white/5" />
+            <div className="h-16 rounded bg-white/5" />
+            <div className="h-16 rounded bg-white/5" />
           </div>
         </div>
       </div>
