@@ -41,8 +41,21 @@ function hashSlug(slug: string): number {
   return Math.abs(hash);
 }
 
-function getAvatar(h: HooperLite): string {
-  return h.custom_image || CARTOON_AVATARS[hashSlug(h.slug) % CARTOON_AVATARS.length];
+/** Podium avatars must be visually distinct: if hash assigns a duplicate,
+ * walk forward to the next free cartoon avatar. */
+function getDistinctAvatars(hoopers: HooperLite[]): string[] {
+  const taken = new Set<string>();
+  return hoopers.map((h) => {
+    if (h.custom_image) return h.custom_image;
+    let idx = hashSlug(h.slug) % CARTOON_AVATARS.length;
+    let tries = 0;
+    while (taken.has(CARTOON_AVATARS[idx]) && tries < CARTOON_AVATARS.length) {
+      idx = (idx + 1) % CARTOON_AVATARS.length;
+      tries++;
+    }
+    taken.add(CARTOON_AVATARS[idx]);
+    return CARTOON_AVATARS[idx];
+  });
 }
 
 function displayName(h: HooperLite): string {
@@ -72,6 +85,8 @@ export function TopHoopersToday({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
 
   if (hoopers.length === 0) return null;
 
+  const avatars = getDistinctAvatars(hoopers);
+
   return (
     <div className="w-full max-w-md mx-auto md:mx-0 mt-4">
       <div className="flex items-center gap-2 mb-2 px-1">
@@ -98,7 +113,7 @@ export function TopHoopersToday({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
               {i + 1}
             </span>
             <img
-              src={getAvatar(h)}
+              src={avatars[i]}
               alt={displayName(h)}
               className="w-8 h-8 rounded-full object-cover border border-white/10 flex-shrink-0"
               loading={i === 0 ? "eager" : "lazy"}
