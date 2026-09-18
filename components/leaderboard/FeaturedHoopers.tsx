@@ -40,8 +40,21 @@ function hashSlug(slug: string): number {
   return Math.abs(hash);
 }
 
-function getAvatar(hooper: Hooper): string {
-  return hooper.custom_image || CARTOON_AVATARS[hashSlug(hooper.slug) % CARTOON_AVATARS.length];
+/** Same walk-forward dedupe as the leaderboard page: rows on screen should
+ * not repeat a cartoon avatar; custom uploads pass through untouched. */
+function getDistinctAvatars(hoopers: Hooper[]): string[] {
+  const taken = new Set<string>();
+  return hoopers.map((h) => {
+    if (h.custom_image) return h.custom_image;
+    let idx = hashSlug(h.slug) % CARTOON_AVATARS.length;
+    let tries = 0;
+    while (taken.has(CARTOON_AVATARS[idx]) && tries < CARTOON_AVATARS.length) {
+      idx = (idx + 1) % CARTOON_AVATARS.length;
+      tries++;
+    }
+    taken.add(CARTOON_AVATARS[idx]);
+    return CARTOON_AVATARS[idx];
+  });
 }
 
 function getDisplayName(h: Hooper): string {
@@ -75,10 +88,12 @@ export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
 
   if (hoopers.length === 0) return null;
 
+  const avatars = getDistinctAvatars(hoopers);
+
   return (
     <>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {hoopers.map((hooper) => {
+        {hoopers.map((hooper, i) => {
           const tier = getTier(hooper.overall);
           const name = getDisplayName(hooper);
           return (
@@ -89,7 +104,7 @@ export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
             >
               <div className="flex items-start gap-3 mb-4">
                 <img
-                  src={getAvatar(hooper)}
+                  src={avatars[i]}
                   alt={name}
                   className="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-white/10"
                   loading="lazy"
