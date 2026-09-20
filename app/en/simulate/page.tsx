@@ -263,7 +263,8 @@ function SimulatePageInner() {
 
   // Chaos drafts steal 11 skills (2 attributes locked), so normalize
   // the OVR ceiling by draft length to keep cross-mode balance.
-  const ovrDenominator = (mode === "chaos" ? 11 : 13) * 12;
+  // Max bonus per skill is 10; *12 silently capped classic OVR at ~82.
+  const ovrDenominator = (mode === "chaos" ? 11 : 13) * 10;
 
   const overall = useMemo(() => {
     const totalBonus = skills.reduce((sum, s) => sum + s.bonus, 0);
@@ -284,14 +285,12 @@ function SimulatePageInner() {
 
     let winProb: number;
     if (isPlayoff) {
-      // Playoffs: opponent OVR rises each round (78 -> 84 -> 90 -> 95).
-      // Win probability follows a sigmoid based on OVR gap, with a generous
-      // scale so playoffs feel competitive and lower-OVR builds can run hot.
+      // Playoff win rate is strictly proportional to OVR: ~30% per game at
+      // OVR 70, +2pp per OVR point, minus a 6pp per-round difficulty step.
+      // Reference title odds per full run: OVR 80 ≈ 0.2%, 90 ≈ 13%, 99 ≈ 50%.
       const roundIdx = Math.min(3, Math.max(0, Math.round((strength - 0.10) / 0.06)));
-      const opponentOVR = [80, 86, 92, 96][roundIdx] + Math.floor(Math.random() * 4);
-      winProb = 1 / (1 + Math.exp(-(overall - opponentOVR) / 16));
-      // Clamp so even huge mismatches keep a chance either way.
-      winProb = Math.min(0.88, Math.max(0.12, winProb));
+      winProb = 0.30 + (overall - 70) * 0.02 - roundIdx * 0.06;
+      winProb = Math.min(0.92, Math.max(0.08, winProb));
     } else {
       winProb = baseWin;
     }
@@ -1077,23 +1076,46 @@ function SimulatePageInner() {
                         <Swords className="h-4 w-4 mr-2" /> Start Playoffs
                       </Button>
                       <Button variant="outline" size="lg" onClick={() => {
+                        // Simulate all four playoff rounds for real with the
+                        // same game engine as the manual path — no free titles.
                         setPlayoffSeed(playoffSeedValue);
-                        const fakeSeries: PlayoffSeries[] = [];
-                        for (let r = 0; r < 4; r++) {
-                          const wl = Math.floor(Math.random() * 3);
-                          fakeSeries.push({
+                        const allSeries: PlayoffSeries[] = [];
+                        const playoffTotals = { pts: 0, reb: 0, ast: 0 };
+                        let won = true;
+                        for (let r = 0; r < 4 && won; r++) {
+                          let w = 0;
+                          let l = 0;
+                          let g = 0;
+                          let opponent = "";
+                          while (w < 4 && l < 4) {
+                            const game = simulatePlayoffGame(r, g);
+                            g++;
+                            opponent = game.opponent;
+                            playoffTotals.pts += game.playerStats.pts;
+                            playoffTotals.reb += game.playerStats.reb;
+                            playoffTotals.ast += game.playerStats.ast;
+                            if (game.result === "W") w++;
+                            else l++;
+                          }
+                          allSeries.push({
                             round: PLAYOFF_ROUNDS[r].name,
-                            opponent: OPPONENTS[r * 3],
+                            opponent,
                             opponentSeed: 8 - r,
-                            wins: 4,
-                            losses: wl,
-                            result: "W",
+                            wins: w,
+                            losses: l,
+                            result: w === 4 ? "W" : "L",
                             games: [],
                           });
+                          if (l === 4) won = false;
                         }
-                        setPlayoffSeries(fakeSeries);
-                        playoffSeriesRef.current = fakeSeries;
-                        setChampion(true);
+                        playoffSeriesRef.current = allSeries;
+                        setPlayoffSeries(allSeries);
+                        setPlayerTotals((t) => ({
+                          pts: t.pts + playoffTotals.pts,
+                          reb: t.reb + playoffTotals.reb,
+                          ast: t.ast + playoffTotals.ast,
+                        }));
+                        setChampion(won);
                         setPhase("result");
                       }}>
                         <Flame className="h-4 w-4 mr-2" /> Simulate All Playoffs

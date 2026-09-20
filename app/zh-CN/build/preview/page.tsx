@@ -243,7 +243,7 @@ function PreviewPageInner() {
 
   // Chaos drafts steal 11 skills (2 attributes locked), so normalize
   // the OVR ceiling by draft length to keep cross-mode balance.
-  const ovrDenominator = (mode === "chaos" ? 11 : 13) * 12;
+  const ovrDenominator = (mode === "chaos" ? 11 : 13) * 10; // 技能 bonus 上限是 10，*12 把 OVR 天花板压到 ~82
 
   const overall = useMemo(() => {
     const totalBonus = skills.reduce((sum, s) => sum + s.bonus, 0);
