@@ -7,6 +7,8 @@ import { HISTORIC_TEAMS, type HistoricTeam, type LegendaryPlayer, type PlayerSki
 import { ATTRIBUTES, type Attribute } from "@/data/legends";
 import { Trophy, Star, EyeOff, Lock, RefreshCw, Zap, Flame, Target } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import SoundToggle from "@/components/ui/SoundToggle";
+import { playDraftComplete, playSteal } from "@/lib/sound";
 
 const DAILY_SEED = 20260805;
 const TOTAL_ROUNDS = 13;
@@ -365,6 +367,7 @@ function TeamPageInner() {
     if (stolenSkillKeys.has(skillKey(skill))) return;
     if (chaosLockedAttrs.has(skill.attribute as Attribute)) return;
     stealingRef.current = true;
+    playSteal();
     const key = skillKey(skill);
     const stolen: StolenSkill = { ...skill, player: selectedPlayer, team: selectedTeam };
     setAcquiredSkill(skill);
@@ -395,6 +398,7 @@ function TeamPageInner() {
           }, 0);
         } else {
           stealingRef.current = false;
+          playDraftComplete();
           setState("completed");
           trackEvent("draft_complete", { mode, team: selectedTeam?.teamName || "", rounds: totalRounds });
         }
@@ -452,6 +456,7 @@ function TeamPageInner() {
           <div className="text-[#F2CA50]">Round {Math.min(round, totalRounds)} / {totalRounds}</div>
           <h1 className="text-[#A8A8B3] font-bold">Build a Hooper: Steal Skills From NBA Legends</h1>
         </div>
+        <div className="flex items-center gap-3">
         <div className="text-xs text-[#A8A8B3] uppercase tracking-wider">
           {challengeId ? (
             <div className="flex items-center gap-2">
@@ -462,6 +467,8 @@ function TeamPageInner() {
           ) : (
             mode === "chaos" ? "Chaos Draft" : mode === "blind" ? "Blind Draft" : "Classic Draft"
           )}
+        </div>
+        <SoundToggle />
         </div>
       </header>
 

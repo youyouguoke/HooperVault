@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState, useCallback, useRef, Suspense } from "react";
 import { trackEvent } from "@/lib/analytics";
+import SoundToggle from "@/components/ui/SoundToggle";
+import { playChampion, playEliminated, playGameTick, playSeasonEnd, playSeriesWin } from "@/lib/sound";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -336,6 +338,7 @@ function SimulatePageInner() {
       setTimeout(() => {
         const idx = gameIndex + i;
         const game = simulateGame(idx);
+        playGameTick(game.result === "W");
         setGames((prev) => [...prev, game]);
         if (game.result === "W") setWins((w) => w + 1);
         else setLosses((l) => l + 1);
@@ -350,6 +353,7 @@ function SimulatePageInner() {
             setTimeout(() => {
               simulatingRef.current = false;
               setSimulating(false);
+              playSeasonEnd();
               setPhase("playoff_check");
             }, 300);
           }
@@ -415,6 +419,7 @@ function SimulatePageInner() {
 
         const gameIdx = playoffWinsRef.current + playoffLossesRef.current;
         const game = simulatePlayoffGame(roundIdx, gameIdx);
+        playGameTick(game.result === "W", true);
 
         setPlayoffGames((prev) => [...prev, game]);
         setPlayerTotals((t) => ({
@@ -443,6 +448,7 @@ function SimulatePageInner() {
             setPlayoffSeries(playoffSeriesRef.current);
 
             setTimeout(() => {
+              if (roundIdx >= 3) playChampion(); else playSeriesWin();
               if (roundIdx >= 3) {
                 setChampion(true);
                 setPhase("result");
@@ -473,6 +479,7 @@ function SimulatePageInner() {
             setPlayoffSeries(playoffSeriesRef.current);
 
             setTimeout(() => {
+              playEliminated();
               setPhase("result");
               playoffSimulatingRef.current = false;
               setPlayoffSimulating(false);
@@ -802,6 +809,9 @@ function SimulatePageInner() {
     <>
       <div className="relative overflow-hidden border-b border-white/8 bg-[#111317] pt-16 pb-6">
         <div className="stadium-glow" />
+        <div className="absolute right-4 top-20 z-20">
+          <SoundToggle />
+        </div>
         <Container>
           <div className="relative z-10 text-center">
             <p className="font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-widest text-[#F2CA50] font-bold mb-2">
@@ -1115,6 +1125,7 @@ function SimulatePageInner() {
                           reb: t.reb + playoffTotals.reb,
                           ast: t.ast + playoffTotals.ast,
                         }));
+                        if (won) playChampion(); else playEliminated();
                         setChampion(won);
                         setPhase("result");
                       }}>
