@@ -125,6 +125,7 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   return (
     <Link
       href={`/${lang}/hooper?slug=${hooper.slug}`}
+      prefetch={false}
       className={`${wrapperClasses} block group`}
       aria-label={isZh ? `查看 ${displayName(hooper)} 的传奇生涯` : `View ${displayName(hooper)}'s legacy`}
       onClick={() => trackEvent("featured_hooper_click", { slug: hooper.slug, overall: hooper.overall, lang })}

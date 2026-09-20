@@ -111,6 +111,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <JsonLd data={websiteJsonLd} />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://plausible.shipsolo.io" />
+        <link rel="preconnect" href="https://feedback-hub.youyouguoke.workers.dev" />
       </head>
       <body className="min-h-full flex flex-col bg-[#0B0B12] text-white">
         <AuthProvider>

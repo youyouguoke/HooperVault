@@ -100,6 +100,7 @@ export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
             <Link
               key={hooper.slug}
               href={`/${lang}/hooper?slug=${hooper.slug}`}
+              prefetch={false}
               className="glass-card rounded-xl p-5 hover:bg-white/5 transition-colors group"
             >
               <div className="flex items-start gap-3 mb-4">
