@@ -123,3 +123,23 @@ export function playChampion(): void {
     tone({ freq: f, at: i * 0.13, dur: i === notes.length - 1 ? 0.5 : 0.12, type: "triangle", gain: 0.1 });
   });
 }
+
+/** Carousel roulette tick while the team draw spins; pitch rises as it slows. */
+export function playSpinTick(progress: number): void {
+  if (!throttled(30)) return;
+  const freq = 320 + Math.min(1, Math.max(0, progress)) * 420;
+  tone({ freq, at: 0, dur: 0.04, type: "square", gain: 0.03 });
+}
+
+/** Team drawn and locked in. */
+export function playTeamLand(): void {
+  tone({ freq: 220, at: 0, dur: 0.12, type: "triangle", gain: 0.1 });
+  tone({ freq: 440, at: 0.08, dur: 0.18, type: "triangle", gain: 0.1 });
+  tone({ freq: 660, at: 0.16, dur: 0.22, type: "sine", gain: 0.08 });
+}
+
+/** Card pick confirm (player select). */
+export function playPick(): void {
+  tone({ freq: 880, at: 0, dur: 0.07, type: "triangle", gain: 0.08 });
+  tone({ freq: 1320, at: 0.06, dur: 0.1, type: "sine", gain: 0.06 });
+}

@@ -8,7 +8,7 @@ import { ATTRIBUTES, type Attribute } from "@/data/legends";
 import { Trophy, Star, EyeOff, Lock, RefreshCw, Zap, Flame, Target } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import SoundToggle from "@/components/ui/SoundToggle";
-import { playDraftComplete, playSteal } from "@/lib/sound";
+import { playDraftComplete, playPick, playSpinTick, playSteal, playTeamLand } from "@/lib/sound";
 
 const DAILY_SEED = 20260805;
 const TOTAL_ROUNDS = 13;
@@ -227,6 +227,7 @@ function TeamPageInner() {
     intervalRef.current = setInterval(() => {
       frame += 1;
       const progress = frame / TOTAL_FRAMES;
+      playSpinTick(progress);
       const speed = Math.max(1, Math.floor((1 - progress) * 6));
       setDisplayIndex((d) => (d + speed) % pool.length);
       if (frame >= TOTAL_FRAMES) {
@@ -238,6 +239,7 @@ function TeamPageInner() {
         const drawnTeam = pool[targetIndex];
         setSelectedTeam(drawnTeam);
         setIsSpinning(false);
+        playTeamLand();
         setTimeout(() => {
           setState("player");
         }, 600);
@@ -337,6 +339,7 @@ function TeamPageInner() {
   };
 
   const handleSelectPlayer = (player: LegendaryPlayer) => {
+    playPick();
     setSelectedPlayer(player);
     setState("skill");
   };
