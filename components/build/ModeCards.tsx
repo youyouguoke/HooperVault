@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Eye, EyeOff, ChevronRight, Info, Zap } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
@@ -87,7 +89,26 @@ const LABELS = {
 };
 
 export function ModeCards({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
-  const modes = lang === "zh-CN" ? MODES_ZH : MODES_EN;
+  return (
+    <Suspense fallback={<div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto" />}>
+      <ModeCardsInner lang={lang} />
+    </Suspense>
+  );
+}
+
+function ModeCardsInner({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
+  const searchParams = useSearchParams();
+  // Builder Entry Context (V2.3): a Build Guide preset or Archetype target rides along
+  // through mode selection into /build/preset.
+  const preset = searchParams.get("preset") || "";
+  const target = searchParams.get("target") || "";
+  const modes = (lang === "zh-CN" ? MODES_ZH : MODES_EN).map((m) => {
+    if (!preset && !target) return m;
+    const params = new URLSearchParams({ mode: m.id });
+    if (preset) params.set("preset", preset);
+    if (target) params.set("target", target);
+    return { ...m, href: `/${lang}/build/preset?${params.toString()}` };
+  });
   const diffLabel = lang === "zh-CN" ? LABELS.difficulty.zhCN : LABELS.difficulty.en;
   const startLabel = lang === "zh-CN" ? LABELS.startPrefix.zhCN : LABELS.startPrefix.en;
 

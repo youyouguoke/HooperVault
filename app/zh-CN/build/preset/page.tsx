@@ -1,0 +1,15 @@
+import type { Metadata } from "next";
+import { PresetBuilder } from "@/components/build/PresetBuilder";
+
+export const metadata: Metadata = {
+  title: "Build a Hooper – 预置构建",
+  robots: { index: false, follow: true },
+  alternates: {
+    canonical: "/zh-CN/build/preset",
+    languages: { en: "/en/build/preset", "zh-CN": "/zh-CN/build/preset", "x-default": "/en/build/preset" },
+  },
+};
+
+export default function PresetPage() {
+  return <PresetBuilder lang="zh-CN" />;
+}

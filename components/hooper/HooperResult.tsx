@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useRef } from "react";
+import { useSearchParams } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
@@ -34,10 +35,12 @@ import {
   Flame,
   Medal,
   Crown,
+  ChevronRight,
   Radar as RadarChartIcon,
 } from "lucide-react";
 import { ShareModal } from "@/components/ui/ShareModal";
 import { trackEvent } from "@/lib/analytics";
+import { ARCHETYPES as SEO_ARCHETYPES } from "@/data/seo-content";
 import Link from "next/link";
 
 const ATTRIBUTE_LABELS: Record<Attribute, string> = {
@@ -258,6 +261,15 @@ const UI = {
   buildAnotherDesc: { en: "Want to build another Hooper?", "zh-CN": "想再打造一个 Hooper？" },
   buildAnotherCta: { en: "Build a Hooper", "zh-CN": "Build a Hooper" },
   moreHoopers: { en: "More Hoopers to Build", "zh-CN": "更多可打造的 Hooper" },
+  buildTarget: { en: "Build Target", "zh-CN": "构建目标" },
+  targetLabel: { en: "Target", "zh-CN": "目标" },
+  actualLabel: { en: "Your Build", "zh-CN": "实际成果" },
+  targetAchieved: { en: "Target Achieved", "zh-CN": "目标达成" },
+  differentResult: { en: "Different Result", "zh-CN": "不同结果" },
+  targetAchievedBody: { en: "You built the archetype you aimed for.", "zh-CN": "你成功打造出了目标球风。" },
+  differentResultBody: { en: "Your skill choices created a different player identity.", "zh-CN": "你的技能选择塑造了另一种球员身份。" },
+  buildAgain: { en: "Build Again", "zh-CN": "再构建一次" },
+  exploreArchetype: { en: "Explore This Archetype", "zh-CN": "查看该球风" },
   linkScoring: { en: "Build a Scoring Hooper", "zh-CN": "打造得分型 Hooper" },
   linkDefensive: { en: "Build a Defensive Hooper", "zh-CN": "打造防守型 Hooper" },
   linkPlaymaking: { en: "Build a Playmaking Hooper", "zh-CN": "打造组织型 Hooper" },
@@ -406,6 +418,16 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
 
   const archetype = ARCHETYPES.find(a => a.name === archetypeName) || { name: archetypeName, icon: Dices, desc: "A solid foundation with room to grow." };
 
+  // V2.3: archetype target feedback (Content → Builder entry). Target rides in via
+  // ?target=<archetypeId> from /build/preset through simulate; never changes the
+  // archetype algorithm — it only compares target vs actual on the result card.
+  const searchParams = useSearchParams();
+  const targetId = searchParams.get("target") || "";
+  const seoTarget = SEO_ARCHETYPES.find((a) => a.id === targetId);
+  const targetName = seoTarget ? (lang === "zh-CN" ? seoTarget.nameZh : seoTarget.name) : "";
+  const targetMatched = !!seoTarget && seoTarget.name === archetypeName;
+  const actualSeoArchetype = SEO_ARCHETYPES.find((a) => a.name === archetypeName);
+
   // Fallback: read name/image from localStorage only for own builds (no slug or "sample")
   const [fallbackName, setFallbackName] = useState<string | null>(null);
   const [fallbackImage, setFallbackImage] = useState<string | null>(null);
@@ -467,6 +489,16 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
       champion: isChampion ? "yes" : "no",
     });
   }, [hasSim, slug, mode, overall, archetypeName, isChampion]);
+
+  // V2.3: archetype target outcome (fired only for Content → Builder target entries)
+  useEffect(() => {
+    if (!seoTarget || !hasSim) return;
+    trackEvent("archetype_target_result", {
+      target: seoTarget.id,
+      actual: actualSeoArchetype?.id || archetypeName,
+      matched: targetMatched,
+    });
+  }, [seoTarget, hasSim, actualSeoArchetype, archetypeName, targetMatched]);
 
   const [isShareOpen, setIsShareOpen] = useState(false);
 
@@ -689,6 +721,52 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
               </div>
             </div>
           </div>
+
+          {/* Build Target feedback (V2.3 Content → Builder entry) */}
+          {seoTarget && hasSim && (
+            <div className="legendary-card rounded-2xl p-5 md:p-6 mb-6">
+              <div className="flex items-start justify-between flex-wrap gap-4">
+                <div className="min-w-0">
+                  <p className="text-[#F2CA50] font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-widest font-bold mb-2">
+                    {t("buildTarget", lang)}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-white">
+                    <span className="text-[#A8A8B3]">{t("targetLabel", lang)}</span>
+                    <b>{targetName}</b>
+                    <ChevronRight className="h-4 w-4 text-[#A8A8B3]" />
+                    <span className="text-[#A8A8B3]">{t("actualLabel", lang)}</span>
+                    <b>{archetypeName}</b>
+                  </div>
+                  <p className="text-[#A8A8B3] text-sm mt-1">
+                    {targetMatched ? t("targetAchievedBody", lang) : t("differentResultBody", lang)}
+                  </p>
+                </div>
+                <span
+                  className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-bold shrink-0 ${
+                    targetMatched
+                      ? "bg-[#F2CA50]/15 border border-[#F2CA50]/40 text-[#F2CA50]"
+                      : "bg-[#FF5E07]/10 border border-[#FF5E07]/40 text-[#FF5E07]"
+                  }`}
+                >
+                  {targetMatched ? `✓ ${t("targetAchieved", lang)}` : t("differentResult", lang)}
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-3 mt-4">
+                {actualSeoArchetype && (
+                  <Button asChild href={`/${lang}/archetypes/${actualSeoArchetype.id}`} variant="outline" size="sm">
+                    <span className="flex items-center gap-2">
+                      {t("exploreArchetype", lang)} <ChevronRight className="h-4 w-4" />
+                    </span>
+                  </Button>
+                )}
+                <Button asChild href={`/${lang}/build/mode?target=${seoTarget.id}`} variant="primary" size="sm">
+                  <span className="flex items-center gap-2">
+                    {t("buildAgain", lang)} <ChevronRight className="h-4 w-4" />
+                  </span>
+                </Button>
+              </div>
+            </div>
+          )}
 
           {/* Badges + Story */}
           <div className="grid lg:grid-cols-2 gap-6 mb-6">

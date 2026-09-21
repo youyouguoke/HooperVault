@@ -173,6 +173,8 @@ function PreviewPageInner() {
   const seedParam = parseInt(searchParams.get("seed") || "1", 10);
   const historyParam = searchParams.get("history") || "";
   const challengeId = searchParams.get("challenge");
+  const presetParam = searchParams.get("preset");
+  const targetParam = searchParams.get("target");
 
   const team = useMemo(() => getTeamById(teamId), [teamId]);
 
@@ -470,7 +472,8 @@ function PreviewPageInner() {
                         }
                       } catch {}
                       const challengeParam = challengeId ? `&challenge=${challengeId}` : "";
-                      const redirectUrl = `/en/simulate?position=${position}&mode=${mode}&team=${teamId}&seed=${seedParam}&slug=${data.slug}&history=${encodeURIComponent(historyParam || skills.map((s) => s.id).join(","))}${challengeParam}`;
+                      const entryParam = `${presetParam ? `&preset=${presetParam}` : ""}${targetParam ? `&target=${targetParam}` : ""}`;
+                      const redirectUrl = `/en/simulate?position=${position}&mode=${mode}&team=${teamId}&seed=${seedParam}&slug=${data.slug}&history=${encodeURIComponent(historyParam || skills.map((s) => s.id).join(","))}${challengeParam}${entryParam}`;
                       router.push(redirectUrl);
                     } catch (err) {
                       console.error("Save & Simulate error:", err);

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { BuildGuidePage } from "@/components/seo/BuildGuidePage";
 import { JsonLd, buildBreadcrumbList, buildArticleSchema } from "@/components/seo/JsonLd";
 import { BUILDS, getBuildBySlug } from "@/data/seo-content";
+import { PageEvent } from "@/components/analytics/PageEvent";
 
 export const dynamicParams = false;
 
@@ -50,6 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         { name: build.title, href: `/en/builds/${build.slug}` },
       ])} />
       <JsonLd data={buildArticleSchema({ title: build.title, description: build.description, url: `/en/builds/${build.slug}` })} />
+      <PageEvent event="build_guide_view" data={{ build_id: build.slug, lang: "en" }} />
       <BuildGuidePage build={build} lang="en" />
     </>
   );

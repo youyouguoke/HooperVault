@@ -11,9 +11,10 @@ type SeoPageHeaderProps = {
   ctaHref: string;
   ctaLabel: string;
   lang: "en" | "zh-CN";
+  onCtaClick?: () => void;
 };
 
-export function SeoPageHeader({ title, subtitle, ctaHref, ctaLabel, lang }: SeoPageHeaderProps) {
+export function SeoPageHeader({ title, subtitle, ctaHref, ctaLabel, lang, onCtaClick }: SeoPageHeaderProps) {
   return (
     <div className="relative overflow-hidden border-b border-white/8 bg-[#111317] pt-16 pb-10">
       <div className="stadium-glow" />
@@ -26,7 +27,7 @@ export function SeoPageHeader({ title, subtitle, ctaHref, ctaLabel, lang }: SeoP
             <p className="text-lg text-[#A8A8B3] mb-6">{subtitle}</p>
           )}
           <Button asChild href={ctaHref} variant="primary" size="lg">
-            <span className="flex items-center justify-center gap-2">
+            <span className="flex items-center justify-center gap-2" onClick={onCtaClick}>
               {ctaLabel} <ChevronRight className="h-5 w-5" />
             </span>
           </Button>

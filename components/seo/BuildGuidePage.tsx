@@ -34,7 +34,9 @@ const UI = {
   attributeProfile: { en: "Attribute Profile", "zh-CN": "属性配置" },
   recommendedSkills: { en: "Recommended Skills", "zh-CN": "推荐技能" },
   howToBuild: { en: "How to Build This Hooper", "zh-CN": "如何构建这个 Hooper" },
-  tryThisBuild: { en: "Try This Build", "zh-CN": "试试这个构建" },
+  tryThisBuild: { en: "Use This Build", "zh-CN": "使用这个构建" },
+  readyTitle: { en: "Ready to test this build?", "zh-CN": "准备好验证这个构建了吗？" },
+  readyBody: { en: "Take this build into the Player Builder and simulate a full season.", "zh-CN": "把这个构建带进球员打造器，模拟完整赛季。" },
   relatedArchetypes: { en: "Related Archetypes", "zh-CN": "相关球风" },
   relatedLegends: { en: "Related Legend Skills", "zh-CN": "相关传奇技能" },
   disclaimer: { en: "Player names and skill references are used for entertainment and informational purposes only.", "zh-CN": "球员名称及技能参考仅用于娱乐和信息展示。" },
@@ -56,7 +58,9 @@ export function BuildGuidePage({ build, lang }: { build: BuildTarget; lang: "en"
     .sort((a, b) => b[1] - a[1])
     .map(([attr, value]) => ({ attr, label: ATTRIBUTE_LABELS[attr], value }));
 
-  const ctaHref = `/${lang}/build/team?mode=classic`;
+  const ctaHref = `/${lang}/build/mode?preset=${build.slug}`;
+  const trackUseBuild = (position: string) =>
+    trackEvent("build_use_click", { build_id: build.slug, source: "build-guide", position, lang });
 
   const relatedArchetypeLinks = ARCHETYPES.slice(0, 3).map((a) => ({
     href: `/${lang}/archetypes/${a.id}`,
@@ -76,6 +80,7 @@ export function BuildGuidePage({ build, lang }: { build: BuildTarget; lang: "en"
         ctaHref={ctaHref}
         ctaLabel={t("tryThisBuild", lang)}
         lang={lang}
+        onCtaClick={() => trackUseBuild("hero")}
       />
 
       <SeoSection>
@@ -160,11 +165,23 @@ export function BuildGuidePage({ build, lang }: { build: BuildTarget; lang: "en"
           <p className="text-[#A8A8B3] text-lg leading-relaxed">{summary}</p>
           <div className="mt-6">
             <Button asChild href={ctaHref} variant="primary" size="lg">
-              <span className="flex items-center justify-center gap-2" onClick={() => trackEvent("start_build", { source: "build_guide", build: build.slug, lang })}>
+              <span className="flex items-center justify-center gap-2" onClick={() => trackUseBuild("inline")}>
                 {t("tryThisBuild", lang)} <ChevronRight className="h-5 w-5" />
               </span>
             </Button>
           </div>
+        </div>
+
+        <div className="mt-8 glass-card rounded-2xl p-6 md:p-8 text-center">
+          <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-3">
+            {t("readyTitle", lang)}
+          </h2>
+          <p className="text-[#A8A8B3] mb-6">{t("readyBody", lang)}</p>
+          <Button asChild href={ctaHref} variant="primary" size="lg" fullWidth>
+            <span className="flex items-center justify-center gap-2" onClick={() => trackUseBuild("bottom")}>
+              {t("tryThisBuild", lang)} <ChevronRight className="h-5 w-5" />
+            </span>
+          </Button>
         </div>
 
         <div className="mt-12 grid md:grid-cols-2 gap-8">

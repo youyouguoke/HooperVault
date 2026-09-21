@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArchetypePage } from "@/components/seo/ArchetypePage";
 import { JsonLd, buildBreadcrumbList, buildArticleSchema } from "@/components/seo/JsonLd";
 import { ARCHETYPES, getArchetypeById } from "@/data/seo-content";
+import { PageEvent } from "@/components/analytics/PageEvent";
 
 export const dynamicParams = false;
 
@@ -50,6 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         { name: archetype.name, href: `/en/archetypes/${archetype.id}` },
       ])} />
       <JsonLd data={buildArticleSchema({ title: `${archetype.name} Archetype`, description: archetype.description, url: `/en/archetypes/${archetype.id}` })} />
+      <PageEvent event="archetype_view" data={{ archetype_id: archetype.id, lang: "en" }} />
       <ArchetypePage archetype={archetype} lang="en" />
     </>
   );

@@ -23,7 +23,7 @@ const UI = {
   recommendedPosition: { en: "Recommended Position", "zh-CN": "推荐位置" },
   potentialOvr: { en: "Potential OVR", "zh-CN": "潜力总评" },
   inspiration: { en: "Legendary Inspiration", "zh-CN": "传奇灵感" },
-  buildThis: { en: "Build a {name}", "zh-CN": "打造{name}" },
+  buildThis: { en: "Build This Archetype", "zh-CN": "以此球风打造" },
   relatedBuilds: { en: "Related Builds", "zh-CN": "相关构建" },
   relatedLegends: { en: "Related Legend Skills", "zh-CN": "相关传奇技能" },
   disclaimer: { en: "Player names and skill references are used for entertainment and informational purposes only.", "zh-CN": "球员名称及技能参考仅用于娱乐和信息展示。" },
@@ -42,8 +42,10 @@ export function ArchetypePage({ archetype, lang }: { archetype: Archetype; lang:
   const position = isZh ? archetype.recommendedPositionZh : archetype.recommendedPosition;
   const Icon = ICONS[archetype.id] || Sparkles;
 
-  const ctaHref = `/${lang}/build/team?mode=classic`;
-  const ctaLabel = t("buildThis", lang).replace("{name}", name);
+  const ctaHref = `/${lang}/build/mode?target=${archetype.id}`;
+  const ctaLabel = t("buildThis", lang);
+  const buildClick = (position: string) =>
+    trackEvent("archetype_build_click", { archetype_id: archetype.id, position, lang });
 
   const relatedBuildLinks = BUILDS.slice(0, 4).map((b) => ({
     href: `/${lang}/builds/${b.slug}`,
@@ -57,7 +59,7 @@ export function ArchetypePage({ archetype, lang }: { archetype: Archetype; lang:
 
   return (
     <>
-      <SeoPageHeader title={name} subtitle={description} ctaHref={ctaHref} ctaLabel={ctaLabel} lang={lang} />
+      <SeoPageHeader title={name} subtitle={description} ctaHref={ctaHref} ctaLabel={ctaLabel} lang={lang} onCtaClick={() => buildClick("hero")} />
 
       <SeoSection>
         <div className="grid md:grid-cols-2 gap-6 mb-12">
@@ -124,7 +126,7 @@ export function ArchetypePage({ archetype, lang }: { archetype: Archetype; lang:
           </p>
           <div className="mt-6">
             <Button asChild href={ctaHref} variant="primary" size="lg">
-              <span className="flex items-center justify-center gap-2" onClick={() => trackEvent("start_build", { source: "archetype_page", archetype: archetype.id, lang })}>
+              <span className="flex items-center justify-center gap-2" onClick={() => buildClick("inline")}>
                 {ctaLabel} <ChevronRight className="h-5 w-5" />
               </span>
             </Button>

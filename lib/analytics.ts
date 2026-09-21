@@ -27,7 +27,14 @@ type EventName =
   | "share_click"
   | "replay_click"
   | "challenge_start"
-  | "challenge_submit";
+  | "challenge_submit"
+  | "build_guide_view"
+  | "archetype_view"
+  | "build_use_click"
+  | "builder_preset_loaded"
+  | "archetype_build_click"
+  | "builder_target_loaded"
+  | "archetype_target_result";
 
 type EventData = Record<string, string | number | boolean | undefined>;
 

@@ -163,6 +163,7 @@ function SimulatePageInner() {
   const seedParam = parseInt(searchParams.get("seed") || "1", 10);
   const historyParam = searchParams.get("history") || "";
   const challengeId = searchParams.get("challenge"); // Challenge ID from URL
+  const targetParam = searchParams.get("target"); // Archetype target from Content → Builder entry
 
   const [hooperData, setHooperData] = useState<HooperApiData | null>(null);
   const [loadingHooper, setLoadingHooper] = useState(!!slug);
@@ -1135,7 +1136,7 @@ function SimulatePageInner() {
                   ) : (
                     <div className="flex flex-wrap justify-center gap-3">
                       <Button variant="outline" size="lg" onClick={handlePlayAgain}>Play Again</Button>
-                      <Button variant="secondary" size="lg" onClick={() => { trackEvent("legacy_view", { mode, source: "simulate_cta" }); saveAndGoLegacy(); window.location.href = `/en/hooper?slug=${hooperData?.slug || slug || "sample"}&position=${position}&mode=${mode}&seed=${seed}`; }}>
+                      <Button variant="secondary" size="lg" onClick={() => { trackEvent("legacy_view", { mode, source: "simulate_cta" }); saveAndGoLegacy(); window.location.href = `/en/hooper?slug=${hooperData?.slug || slug || "sample"}&position=${position}&mode=${mode}&seed=${seed}${targetParam ? `&target=${targetParam}` : ""}`; }}>
                         <span className="flex items-center gap-2">View Legacy Card <ChevronRight className="h-5 w-5" /></span>
                       </Button>
                     </div>
@@ -1448,7 +1449,7 @@ function SimulatePageInner() {
                     <Button
                       variant="secondary"
                       size="xl"
-                      onClick={() => { trackEvent("legacy_view", { mode, source: "simulate_cta" }); saveAndGoLegacy(); window.location.href = `/en/hooper?slug=${hooperData?.slug || slug || "sample"}&position=${position}&mode=${mode}&seed=${seed}`; }}
+                      onClick={() => { trackEvent("legacy_view", { mode, source: "simulate_cta" }); saveAndGoLegacy(); window.location.href = `/en/hooper?slug=${hooperData?.slug || slug || "sample"}&position=${position}&mode=${mode}&seed=${seed}${targetParam ? `&target=${targetParam}` : ""}`; }}
                     >
                       <span className="flex items-center justify-center gap-2">
                         View Legacy Card <ChevronRight className="h-5 w-5" />
