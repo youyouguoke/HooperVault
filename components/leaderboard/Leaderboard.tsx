@@ -50,9 +50,6 @@ const UI = {
   next: { en: "Next", "zh-CN": "下一页" },
   page: { en: "Page", "zh-CN": "第" },
   of: { en: "of", "zh-CN": "/" },
-  showing: { en: "Showing", "zh-CN": "显示" },
-  to: { en: "to", "zh-CN": "至" },
-  results: { en: "results", "zh-CN": "条" },
 } as const;
 
 function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
@@ -342,8 +339,10 @@ function TableRow({ hooper, rank, lang, avatar }: { hooper: Hooper; rank: number
         <span className="text-[10px] text-[#A8A8B3]/60">{timeAgo}</span>
       </div>
 
-      {/* Tier + OVR */}
-      <div className="flex items-center gap-2">
+      {/* Tier + OVR — fixed width at sm+ so the flex-1 stats grid (and its
+          Playoff column) stays aligned across rows regardless of tier label
+          length (LEGENDARY is much wider than PRO/ELITE) */}
+      <div className="flex items-center gap-2 sm:w-32 sm:justify-end">
         <span
           className="inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider"
           style={{ background: tier.bg, color: tier.color }}
@@ -371,7 +370,7 @@ export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const [mode, setMode] = useState<"all" | "classic" | "blind">(initialMode);
   const [page, setPage] = useState(initialPage);
 
-  // Fetch paginated data (all entries in one list, max100)
+  // Fetch paginated data (all entries, no artificial cap)
   const fetchData = useCallback(async (modeFilter: string, currentPage: number) => {
     setTableData(null);
     setLoading(true);
@@ -387,7 +386,7 @@ export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
       const res = await fetch(`/api/hoopers?${params}`);
       if (!res.ok) throw new Error("Failed to load");
       const json = await res.json();
-      setTableData({ ...json, total: Math.min(json.total, 100) });
+      setTableData(json);
     } catch {
       setError("Failed to load leaderboard");
     } finally {
@@ -417,7 +416,6 @@ export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const totalRemaining = tableData ? tableData.total : 0;
   const totalPages = totalRemaining > 0 ? Math.ceil(totalRemaining / PAGE_SIZE) : 0;
   const startRank = 1 + page * PAGE_SIZE;
-  const endRank = tableData ? Math.min(startRank + tableData.hoopers.length - 1, tableData.total) : 0;
 
   return (
     <>
@@ -509,9 +507,6 @@ export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
               {/* Pagination */}
               {totalPages > 1 && (
                 <div className="flex items-center justify-between mt-8 pt-6 border-t border-white/5">
-                  <p className="text-xs text-[#A8A8B3]">
-                    {t("showing", lang)} {startRank} {t("to", lang)} {endRank} {t("of", lang)} {tableData?.total} {t("results", lang)}
-                  </p>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => {

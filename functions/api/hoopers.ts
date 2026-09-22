@@ -193,7 +193,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { env, request } = context;
   const url = new URL(request.url);
 
-  const limit = Math.min(parseInt(url.searchParams.get("limit") || "50"), 100);
+  const limit = Math.min(parseInt(url.searchParams.get("limit") || "50") || 50, 500);
   const offset = parseInt(url.searchParams.get("offset") || "0");
   const mode = url.searchParams.get("mode"); // "classic" | "blind" | null = all
 
