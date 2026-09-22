@@ -78,6 +78,16 @@ export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
     };
   }, []);
 
+  // Preload all team logos while idle so the spin animation swaps images
+  // from cache instead of flashing unloaded frames.
+  useEffect(() => {
+    if (stage !== "idle") return;
+    for (const t of HISTORIC_TEAMS) {
+      const img = new Image();
+      img.src = teamLogoPath(t);
+    }
+  }, [stage]);
+
   const startSpin = () => {
     if (stage === "spinning") return;
     if (intervalRef.current) {
@@ -156,11 +166,15 @@ export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
         )}
 
         {stage === "spinning" && (
-          <div className="py-10 text-center">
-            <p className="font-[family-name:var(--font-anton)] text-3xl uppercase tracking-wide text-white">
-              {spinningTeam.teamName}
-            </p>
-            <p className="mt-2 text-xs uppercase tracking-widest text-[#A8A8B3]">
+          <div className="py-6 text-center">
+            <div className="mx-auto mb-3 flex h-24 w-24 items-center justify-center rounded-full bg-white/5 border border-[#F2CA50]/30 overflow-hidden p-3">
+              <img
+                src={teamLogoPath(spinningTeam)}
+                alt={spinningTeam.teamShortName}
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <p className="text-xs uppercase tracking-widest text-[#A8A8B3]">
               {t("spinning", lang)}
             </p>
           </div>
