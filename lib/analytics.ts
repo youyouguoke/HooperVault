@@ -34,7 +34,9 @@ type EventName =
   | "builder_preset_loaded"
   | "archetype_build_click"
   | "builder_target_loaded"
-  | "archetype_target_result";
+  | "archetype_target_result"
+  | "hero_demo_spin"
+  | "hero_demo_steal";
 
 type EventData = Record<string, string | number | boolean | undefined>;
 

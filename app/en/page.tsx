@@ -4,7 +4,7 @@ import { JsonLd, buildBreadcrumbList } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
-import { HeroFeaturedHooper } from "@/components/leaderboard/HeroFeaturedHooper";
+import { HeroPlayDemoDeferred } from "@/components/home/HeroPlayDemoDeferred";
 import { TopHoopersToday } from "@/components/leaderboard/TopHoopersToday";
 import { PageEvent } from "@/components/analytics/PageEvent";
 import { HeroCta } from "@/components/analytics/HeroCta";
@@ -100,7 +100,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="flex-1 flex justify-center z-10 w-full">
-              <HeroFeaturedHooper lang="en" />
+              <HeroPlayDemoDeferred lang="en" />
             </div>
           </div>
         </Container>
