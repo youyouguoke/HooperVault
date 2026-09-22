@@ -65,16 +65,19 @@ function teamLogoPath(team: HistoricTeam): string {
 
 export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const [stage, setStage] = useState<Stage>("idle");
+  const [holding, setHolding] = useState(false);
   const [displayIndex, setDisplayIndex] = useState(0);
   const [team, setTeam] = useState<HistoricTeam | null>(null);
   const [selectedPlayer, setSelectedPlayer] = useState<LegendaryPlayer | null>(null);
   const [stolen, setStolen] = useState<{ skill: PlayerSkill; player: LegendaryPlayer } | null>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const landTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastTeamRef = useRef<string>("");
 
   useEffect(() => {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
+      if (landTimerRef.current) clearTimeout(landTimerRef.current);
     };
   }, []);
 
@@ -95,6 +98,7 @@ export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
       intervalRef.current = null;
     }
     setStage("spinning");
+    setHolding(false);
     setTeam(null);
     setSelectedPlayer(null);
     setStolen(null);
@@ -119,12 +123,16 @@ export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
           clearInterval(intervalRef.current);
           intervalRef.current = null;
         }
-        // Land exactly on the drawn team so the final animation frame
-        // matches the team card that appears next.
+        // Land exactly on the drawn team, HOLD on its logo so the frame is
+        // actually painted, then switch to the team card after a beat.
         setDisplayIndex(targetIndex);
-        setTeam(drawnTeam);
-        setStage("landed");
+        setHolding(true);
         playTeamLand();
+        landTimerRef.current = setTimeout(() => {
+          setHolding(false);
+          setTeam(drawnTeam);
+          setStage("landed");
+        }, 900);
       }
     }, SPIN_INTERVAL_MS);
   };
@@ -177,8 +185,8 @@ export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
                 className="h-full w-full object-contain"
               />
             </div>
-            <p className="text-xs uppercase tracking-widest text-[#A8A8B3]">
-              {t("spinning", lang)}
+            <p className={`text-xs uppercase tracking-widest ${holding ? "text-[#F2CA50] font-bold" : "text-[#A8A8B3]"}`}>
+              {holding ? spinningTeam.teamName : t("spinning", lang)}
             </p>
           </div>
         )}
