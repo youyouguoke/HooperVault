@@ -119,6 +119,9 @@ export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
           clearInterval(intervalRef.current);
           intervalRef.current = null;
         }
+        // Land exactly on the drawn team so the final animation frame
+        // matches the team card that appears next.
+        setDisplayIndex(targetIndex);
         setTeam(drawnTeam);
         setStage("landed");
         playTeamLand();
