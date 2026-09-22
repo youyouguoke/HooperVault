@@ -59,6 +59,10 @@ function rarityClasses(rarity: string): string {
       : "bg-white/5 text-[#A8A8B3] border-white/10";
 }
 
+function teamLogoPath(team: HistoricTeam): string {
+  return `/images/team-logos/${team.teamShortName.toLowerCase()}.png`;
+}
+
 export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const [stage, setStage] = useState<Stage>("idle");
   const [displayIndex, setDisplayIndex] = useState(0);
@@ -164,7 +168,14 @@ export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
 
         {stage === "landed" && team && (
           <div>
-            <div className="mb-3 rounded-xl border border-[#F2CA50]/30 bg-[#F2CA50]/5 px-4 py-2.5 text-center">
+            <div className="mb-3 rounded-xl border border-[#F2CA50]/30 bg-[#F2CA50]/5 px-4 py-3 text-center">
+              <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-white/5 border border-[#F2CA50]/30 overflow-hidden p-1.5">
+                <img
+                  src={teamLogoPath(team)}
+                  alt={team.teamShortName}
+                  className="h-full w-full object-contain"
+                />
+              </div>
               <p className="font-[family-name:var(--font-anton)] text-xl uppercase tracking-wide text-[#F2CA50]">
                 {team.teamName}
               </p>
@@ -189,10 +200,21 @@ export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
                   >
                     <button
                       onClick={() => pickPlayer(player)}
-                      className="flex w-full items-center justify-between text-left"
+                      className="flex w-full items-center gap-2.5 text-left"
                     >
-                      <span className={`text-sm font-bold ${isSelected ? "text-[#F2CA50]" : "text-white"}`}>
-                        {player.fullName}
+                      <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border bg-[#0B0B12] ${isSelected ? "border-[#F2CA50]/50" : "border-white/10"}`}>
+                        <img
+                          src={player.avatarPath}
+                          alt={player.fullName}
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className={`block text-sm font-bold ${isSelected ? "text-[#F2CA50]" : "text-white"}`}>
+                          {player.fullName}
+                        </span>
+                        <span className="block text-[10px] text-[#A8A8B3]">{player.nickname}</span>
                       </span>
                       <span className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">
                         {isSelected ? "▾" : "▸"}
@@ -226,6 +248,13 @@ export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
         {stage === "stolen" && stolen && (
           <div className="py-2 text-center">
             <div className="mb-4 rounded-xl border border-[#F2CA50]/40 bg-[#F2CA50]/10 px-4 py-4">
+              <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-[#F2CA50]/40 bg-[#0B0B12]">
+                <img
+                  src={stolen.player.avatarPath}
+                  alt={stolen.player.fullName}
+                  className="h-full w-full object-cover"
+                />
+              </div>
               <p className="font-[family-name:var(--font-anton)] text-2xl uppercase tracking-wide text-[#F2CA50]">
                 {t("stolen", lang)}
               </p>
