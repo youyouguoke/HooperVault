@@ -491,7 +491,7 @@ export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
                   <span>Playoff</span>
                 </div>
                 <div className="hidden sm:block w-20 text-right">User</div>
-                <div className="flex items-center gap-2"><span className="w-12">Tier</span><span className="w-8 text-right">OVR</span></div>
+                <div className="flex items-center gap-2 sm:w-32 sm:justify-end"><span>Tier</span><span className="w-8 text-right">OVR</span></div>
               </div>
 
               {/* Unified list */}
