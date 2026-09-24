@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Trophy, Medal, Award, ChevronLeft, ChevronRight, Crown, Zap, Star, Shield } from "lucide-react";
+import { Trophy, Medal, Award, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Crown, Zap, Star, Shield } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 
@@ -50,6 +50,10 @@ const UI = {
   next: { en: "Next", "zh-CN": "下一页" },
   page: { en: "Page", "zh-CN": "第" },
   of: { en: "of", "zh-CN": "/" },
+  first: { en: "First page", "zh-CN": "首页" },
+  last: { en: "Last page", "zh-CN": "末页" },
+  jumpTo: { en: "Page #", "zh-CN": "页码" },
+  go: { en: "Go", "zh-CN": "跳转" },
 } as const;
 
 function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
@@ -369,6 +373,7 @@ export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<"all" | "classic" | "blind">(initialMode);
   const [page, setPage] = useState(initialPage);
+  const [jump, setJump] = useState("");
 
   // Fetch paginated data (all entries, no artificial cap)
   const fetchData = useCallback(async (modeFilter: string, currentPage: number) => {
@@ -416,6 +421,21 @@ export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   const totalRemaining = tableData ? tableData.total : 0;
   const totalPages = totalRemaining > 0 ? Math.ceil(totalRemaining / PAGE_SIZE) : 0;
   const startRank = 1 + page * PAGE_SIZE;
+
+  const goTo = useCallback((newPage: number) => {
+    const p = Math.max(0, Math.min(totalPages - 1, newPage));
+    setPage(p);
+    const params = new URLSearchParams(window.location.search);
+    if (p === 0) { params.delete("page"); } else { params.set("page", String(p)); }
+    window.history.replaceState(null, "", `${window.location.pathname}${params.toString() ? "?" + params : ""}`);
+  }, [totalPages]);
+
+  const submitJump = (e: React.FormEvent) => {
+    e.preventDefault();
+    const n = parseInt(jump, 10);
+    if (!Number.isNaN(n)) goTo(n - 1);
+    setJump("");
+  };
 
   return (
     <>
@@ -506,40 +526,64 @@ export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
 
               {/* Pagination */}
               {totalPages > 1 && (
-                <div className="flex items-center justify-between mt-8 pt-6 border-t border-white/5">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-3 mt-8 pt-6 border-t border-white/5">
+                  <div className="flex items-center gap-1.5">
                     <button
-                      onClick={() => {
-                        const newPage = Math.max(0, page - 1);
-                        setPage(newPage);
-                        const params = new URLSearchParams(window.location.search);
-                        if (newPage === 0) { params.delete("page"); } else { params.set("page", String(newPage)); }
-                        window.history.replaceState(null, "", `${window.location.pathname}${params.toString() ? "?" + params : ""}`);
-                      }}
+                      onClick={() => goTo(0)}
+                      disabled={page === 0}
+                      title={t("first", lang)}
+                      aria-label={t("first", lang)}
+                      className="flex items-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#A8A8B3] bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                    >
+                      <ChevronsLeft className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      onClick={() => goTo(page - 1)}
                       disabled={page === 0}
                       className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-[#A8A8B3] bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                     >
                       <ChevronLeft className="w-3 h-3" />
                       {t("prev", lang)}
                     </button>
-                    <span className="text-xs text-[#A8A8B3]">
+                    <span className="text-xs text-[#A8A8B3] px-1.5 whitespace-nowrap">
                       {t("page", lang)} {page + 1} {t("of", lang)} {totalPages}
                     </span>
                     <button
-                      onClick={() => {
-                        const newPage = Math.min(totalPages - 1, page + 1);
-                        setPage(newPage);
-                        const params = new URLSearchParams(window.location.search);
-                        params.set("page", String(newPage));
-                        window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
-                      }}
+                      onClick={() => goTo(page + 1)}
                       disabled={page >= totalPages - 1}
                       className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-[#A8A8B3] bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                     >
                       {t("next", lang)}
                       <ChevronRight className="w-3 h-3" />
                     </button>
+                    <button
+                      onClick={() => goTo(totalPages - 1)}
+                      disabled={page >= totalPages - 1}
+                      title={t("last", lang)}
+                      aria-label={t("last", lang)}
+                      className="flex items-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#A8A8B3] bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                    >
+                      <ChevronsRight className="w-3.5 h-3.5" />
+                    </button>
                   </div>
+                  <form onSubmit={submitJump} noValidate className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      min={1}
+                      max={totalPages}
+                      value={jump}
+                      onChange={(e) => setJump(e.target.value)}
+                      placeholder={t("jumpTo", lang)}
+                      aria-label={t("jumpTo", lang)}
+                      className="w-20 rounded-lg bg-white/5 border border-white/10 px-2 py-1.5 text-xs text-white placeholder:text-[#A8A8B3]/50 text-center focus:outline-none focus:border-[#F2CA50]/50 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    />
+                    <button
+                      type="submit"
+                      className="rounded-lg px-3 py-1.5 text-xs font-medium text-[#0B0B12] bg-[#F5C542] hover:bg-[#F5C542]/90 transition-all"
+                    >
+                      {t("go", lang)}
+                    </button>
+                  </form>
                 </div>
               )}
             </>
