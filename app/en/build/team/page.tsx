@@ -10,7 +10,12 @@ import { trackEvent } from "@/lib/analytics";
 import SoundToggle from "@/components/ui/SoundToggle";
 import { playDraftComplete, playPick, playSpinTick, playSteal, playTeamLand } from "@/lib/sound";
 
-const DAILY_SEED = 20260805;
+// Daily rotation (UTC). The previous hardcoded constant (20260805) never
+// changed after 2026-08-05, so every no-seed visitor shared one seed and
+// generated identical names/attributes ("Slate Reign" clones).
+function getDailySeed(): number {
+  return Number(new Date().toISOString().slice(0, 10).replace(/-/g, ""));
+}
 const TOTAL_ROUNDS = 13;
 const TOTAL_FRAMES = 20;
 const SPIN_INTERVAL_MS = 55;
@@ -164,7 +169,7 @@ function TeamPageInner() {
   const mode = searchParams.get("mode") || "classic";
   const seedParam = parseInt(searchParams.get("seed") || "0", 10);
   const challengeId = searchParams.get("challenge"); // Challenge ID from URL
-  const seed = seedParam || DAILY_SEED;
+  const seed = seedParam || getDailySeed();
   const isChaos = mode === "chaos";
   const [chaosRules, setChaosRules] = useState<{ locked: Attribute[]; blindRound: number } | null>(null);
   const startedRef = useRef(false);
