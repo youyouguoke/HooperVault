@@ -10,11 +10,13 @@ import { trackEvent } from "@/lib/analytics";
 import SoundToggle from "@/components/ui/SoundToggle";
 import { playDraftComplete, playPick, playSpinTick, playSteal, playTeamLand } from "@/lib/sound";
 
-// Daily rotation (UTC). The previous hardcoded constant (20260805) never
-// changed after 2026-08-05, so every no-seed visitor shared one seed and
-// generated identical names/attributes ("Slate Reign" clones).
-function getDailySeed(): number {
-  return Number(new Date().toISOString().slice(0, 10).replace(/-/g, ""));
+// Per-session random seed (URL ?seed= still wins, e.g. shared challenges).
+// useState initializer keeps it stable across renders and matches the
+// PresetBuilder pattern. A previous hardcoded daily constant made every
+// no-seed visitor generate the same player ("Slate Reign" clones).
+function useSessionSeed(): number {
+  const [seed] = useState(() => Math.floor(Math.random() * 1000000) + 1);
+  return seed;
 }
 const TOTAL_ROUNDS = 13;
 const TOTAL_FRAMES = 20;
@@ -169,7 +171,8 @@ function TeamPageInner() {
   const mode = searchParams.get("mode") || "classic";
   const seedParam = parseInt(searchParams.get("seed") || "0", 10);
   const challengeId = searchParams.get("challenge"); // Challenge ID from URL
-  const seed = seedParam || getDailySeed();
+  const sessionSeed = useSessionSeed();
+  const seed = seedParam || sessionSeed;
   const isChaos = mode === "chaos";
   const [chaosRules, setChaosRules] = useState<{ locked: Attribute[]; blindRound: number } | null>(null);
   const startedRef = useRef(false);

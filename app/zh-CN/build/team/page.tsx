@@ -10,10 +10,12 @@ import { trackEvent } from "@/lib/analytics";
 import SoundToggle from "@/components/ui/SoundToggle";
 import { playDraftComplete, playPick, playSpinTick, playSteal, playTeamLand } from "@/lib/sound";
 
-// 每日轮换（UTC）。之前的硬编码常量（20260805）在 2026-08-05 之后从未更新，
-// 导致所有未带 seed 参数的访客共用同一 seed，生成相同的名字/属性（"Slate Reign" 克隆）。
-function getDailySeed(): number {
-  return Number(new Date().toISOString().slice(0, 10).replace(/-/g, ""));
+// 每人随机 seed（URL ?seed= 仍然优先，如挑战分享链接）。
+// useState 初始化器保证多次渲染间稳定，与 PresetBuilder 同款写法。
+// 之前的硬编码每日常量导致所有未带 seed 的访客生成同名同属性球员（"Slate Reign" 克隆）。
+function useSessionSeed(): number {
+  const [seed] = useState(() => Math.floor(Math.random() * 1000000) + 1);
+  return seed;
 }
 const TOTAL_ROUNDS = 13;
 const TOTAL_FRAMES = 20;
@@ -163,7 +165,8 @@ function TeamPageInner() {
   const mode = searchParams.get("mode") || "classic";
   const seedParam = parseInt(searchParams.get("seed") || "0", 10);
   const challengeId = searchParams.get("challenge"); // Challenge ID from URL
-  const seed = seedParam || getDailySeed();
+  const sessionSeed = useSessionSeed();
+  const seed = seedParam || sessionSeed;
   const isChaos = mode === "chaos";
   const [chaosRules, setChaosRules] = useState<{ locked: Attribute[]; blindRound: number } | null>(null);
   const startedRef = useRef(false);
