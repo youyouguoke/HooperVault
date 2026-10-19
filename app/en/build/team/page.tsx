@@ -9,6 +9,7 @@ import { Trophy, Star, EyeOff, Lock, RefreshCw, Zap, Flame, Target } from "lucid
 import { trackEvent } from "@/lib/analytics";
 import SoundToggle from "@/components/ui/SoundToggle";
 import { playDraftComplete, playPick, playSpinTick, playSteal, playTeamLand } from "@/lib/sound";
+import { deterministicIndex } from "@/lib/seeded-names";
 
 // Per-session random seed (URL ?seed= still wins, e.g. shared challenges).
 // useState initializer keeps it stable across renders and matches the
@@ -41,23 +42,6 @@ const ATTRIBUTE_LABELS: Record<Attribute, string> = {
 interface StolenSkill extends PlayerSkill {
   player: LegendaryPlayer;
   team: HistoricTeam;
-}
-
-function deterministicIndex(seed: number, position: string, length: number, salt = ""): number {
-  const combined = `${salt}${seed}:${position.toUpperCase()}`;
-  let hash = 0;
-  for (let i = 0; i < combined.length; i++) {
-    hash = ((hash << 5) - hash + combined.charCodeAt(i)) & 0xffffffff;
-  }
-  hash ^= hash >>> 16;
-  hash = (hash * 0x85ebca6b) & 0xffffffff;
-  hash ^= hash >>> 13;
-  hash = (hash * 0xc2b2ae35) & 0xffffffff;
-  hash ^= hash >>> 16;
-  // JS % keeps the sign of the dividend, so a negative hash would index
-  // arrays with a negative offset and yield `undefined`. Abs keeps all
-  // previously positive results identical.
-  return Math.abs(hash) % length;
 }
 
 function generateBaseAttributes(seed: number): Record<Attribute, number> {

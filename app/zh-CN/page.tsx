@@ -53,14 +53,14 @@ export default function HomePage() {
                 从 NBA 传奇打造你的 Hooper
               </h1>
               <p className="font-[family-name:var(--font-hanken-grotesk)] text-lg md:text-xl text-[#A8A8B3] max-w-xl mx-auto md:mx-0 leading-relaxed">
-                偷师传奇技能。打造你的自定义篮球球员。模拟你的赛季。
+                选秀 13 项传奇技能，打造你的自定义篮球巨星，模拟完整 82 场赛季。免费，无需注册。
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
                 <HeroCta href="/zh-CN/build/mode" variant="secondary" cta="start_building" lang="zh-CN">
-                  打造你的 Hooper <ChevronRight className="h-5 w-5" />
+                  开始选秀 — 免费 <ChevronRight className="h-5 w-5" />
                 </HeroCta>
-                <HeroCta href="/zh-CN/leaderboard" variant="outline" cta="explore_hoopers" lang="zh-CN">
-                  探索 Hoopers <Users className="h-5 w-5" />
+                <HeroCta href="/zh-CN/builds" variant="outline" cta="explore_builds" lang="zh-CN">
+                  浏览构建 <Users className="h-5 w-5" />
                 </HeroCta>
               </div>
               <TopHoopersToday lang="zh-CN" />

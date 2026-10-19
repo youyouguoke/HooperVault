@@ -73,14 +73,14 @@ export default function HomePage() {
                 Build a Hooper From NBA Legends
               </h1>
               <p className="font-[family-name:var(--font-hanken-grotesk)] text-lg md:text-xl text-[#A8A8B3] max-w-xl mx-auto md:mx-0 leading-relaxed">
-                Steal legendary skills. Build your custom basketball player. Simulate your season.
+                Draft 13 legendary skills, create your custom basketball superstar, and simulate an 82-game season. Free, no signup.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
                 <HeroCta href="/en/build/mode" variant="secondary" cta="start_building" lang="en">
-                  Build Your Hooper <ChevronRight className="h-5 w-5" />
+                  Start Your Draft — Free <ChevronRight className="h-5 w-5" />
                 </HeroCta>
-                <HeroCta href="/en/leaderboard" variant="outline" cta="explore_hoopers" lang="en">
-                  Explore Hoopers <Users className="h-5 w-5" />
+                <HeroCta href="/en/builds" variant="outline" cta="explore_builds" lang="en">
+                  Explore Builds <Users className="h-5 w-5" />
                 </HeroCta>
               </div>
               <TopHoopersToday lang="en" />

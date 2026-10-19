@@ -207,6 +207,7 @@ export function ShareModal({
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      trackEvent("share_success", { channel: "copy_link" });
       setTimeout(() => setCopied(false), 2000);
     } catch {}
   }, [url]);
@@ -216,6 +217,7 @@ export function ShareModal({
     try {
       await navigator.clipboard.writeText(discordText);
       setCopiedDiscord(true);
+      trackEvent("share_success", { channel: "discord" });
       setTimeout(() => setCopiedDiscord(false), 2000);
     } catch {}
   }, [discordText]);
@@ -575,6 +577,7 @@ export function ShareModal({
       link.download = `${playerName.replace(/\s+/g, "-").toLowerCase()}-${overall}ovr.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
+      trackEvent("share_success", { channel: "download_image" });
     } catch (e) {
       console.error("Failed to generate share image:", e);
     } finally {
@@ -721,6 +724,7 @@ export function ShareModal({
       link.download = `${playerName.replace(/\s+/g, "-").toLowerCase()}-${overall}ovr-moments.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
+      trackEvent("share_success", { channel: "download_moments_image" });
     } catch (e) {
       console.error("Failed to generate moments image:", e);
     } finally {

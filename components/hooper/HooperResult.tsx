@@ -42,6 +42,7 @@ import { ShareModal } from "@/components/ui/ShareModal";
 import { trackEvent } from "@/lib/analytics";
 import { ARCHETYPES as SEO_ARCHETYPES } from "@/data/seo-content";
 import Link from "next/link";
+import { deterministicIndex, generatePlayerName } from "@/lib/seeded-names";
 
 const ATTRIBUTE_LABELS: Record<Attribute, string> = {
   shooting: "3PT",
@@ -137,43 +138,6 @@ function hashSlug(s: string): number {
   hash = (hash * 0xc2b2ae35) & 0xffffffff;
   hash ^= hash >>> 16;
   return Math.abs(hash);
-}
-
-const FIRST_NAMES = [
-  "Orion", "Jax", "Kai", "Mason", "Eli", "Titan", "Duke", "Cade", "Axel", "Blaze",
-  "Ryder", "Knox", "Zane", "Crew", "Jett", "Rhett", "Kash", "Slate", "Vance", "Dray",
-  "Tate", "Miles", "Leo", "Finn", "Kobe", "Kyrie", "Giannis", "Luka", "Jalen", "Zion",
-  "Asher", "Beck", "Dash", "Enzo", "Felix", "Grey", "Huck", "Ira", "Jude", "Koa",
-  "Lennox", "Milo", "Nico", "Otto", "Pax", "Quinn", "Remy", "Sage", "Tobe", "Wolf"];
-const LAST_NAMES = [
-  "Steele", "Vale", "Cross", "Knight", "Storm", "Frost", "Holt", "Reign", "Brooks", "Prime",
-  "Blaze", "King", "Ward", "Dane", "Cruz", "Hale", "Stone", "Fox", "Graves", "Mercer",
-  "Wright", "Young", "Carter", "Davis", "Evans", "Green", "Hall", "Lewis", "Morgan", "Parker",
-  "Adams", "Baker", "Cooper", "Fisher", "Gray", "Hayes", "Ingram", "Jennings", "Kemp", "Lane",
-  "Mason", "Newton", "Owens", "Perry", "Reed", "Sloan", "Tate", "Underwood", "Vaughn", "Wells"];
-
-function deterministicIndex(seed: number, position: string, length: number, salt = ""): number {
-  const combined = `${salt}${seed}:${position.toUpperCase()}`;
-  let hash = 0;
-  for (let i = 0; i < combined.length; i++) {
-    hash = ((hash << 5) - hash + combined.charCodeAt(i)) & 0xffffffff;
-  }
-  hash ^= hash >>> 16;
-  hash = (hash * 0x85ebca6b) & 0xffffffff;
-  hash ^= hash >>> 13;
-  hash = (hash * 0xc2b2ae35) & 0xffffffff;
-  hash ^= hash >>> 16;
-  // JS % keeps the sign of the dividend, so a negative hash would index
-  // arrays with a negative offset and yield `undefined`. Abs keeps all
-  // previously positive results identical.
-  return Math.abs(hash) % length;
-}
-
-function generatePlayerName(seed: number, position: string): string {
-  const posKey = (position || "SG").toUpperCase();
-  const first = FIRST_NAMES[deterministicIndex(seed, posKey, FIRST_NAMES.length, "first")];
-  const last = LAST_NAMES[deterministicIndex(seed, posKey, LAST_NAMES.length, "last")];
-  return `${first} ${last}`;
 }
 
 type HooperApiData = {

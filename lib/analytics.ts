@@ -25,6 +25,7 @@ type EventName =
   | "leaderboard_view"
   | "rebuild_start"
   | "share_click"
+  | "share_success"
   | "replay_click"
   | "challenge_start"
   | "challenge_submit"

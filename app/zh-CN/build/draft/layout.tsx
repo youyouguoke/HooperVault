@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 
+// Interactive app route: noindex to prevent index bloat; self-canonical +
+// hreflang keep language signals clean. Real entry points (/build/mode)
+// remain indexable via their own page metadata.
 export const metadata: Metadata = {
-  title: "Build a Hooper – NBA 球员生成器",
-  description:
-    "从 NBA 传奇球员打造你的 Hooper：偷师标志性技能，创建你的自定义篮球球员，并模拟完整赛季表现。",
+  alternates: {
+    canonical: "/zh-CN/build/draft",
+    languages: { en: "/en/build/draft", "zh-CN": "/zh-CN/build/draft", "x-default": "/en/build/draft" },
+  },
+  robots: { index: false, follow: true },
 };
 
-export default function BuildLayout({ children }: { children: React.ReactNode }) {
+export default function RouteLayout({ children }: { children: React.ReactNode }) {
   return children;
 }

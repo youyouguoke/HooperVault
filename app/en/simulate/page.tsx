@@ -20,6 +20,7 @@ import {
   type LegendaryPlayer,
   type HistoricTeam,
 } from "@/data/teams";
+import { deterministicIndex } from "@/lib/seeded-names";
 import {
   Trophy,
   Medal,
@@ -103,22 +104,6 @@ const PLAYOFF_ROUNDS = [
   { name: "NBA Finals", emoji: "🏆", opponentStrength: 0.28 },
 ];
 
-function deterministicIndex(seed: number, position: string, length: number, salt = ""): number {
-  const combined = `${salt}${seed}:${position.toUpperCase()}`;
-  let hash = 0;
-  for (let i = 0; i < combined.length; i++) {
-    hash = ((hash << 5) - hash + combined.charCodeAt(i)) & 0xffffffff;
-  }
-  hash ^= hash >>> 16;
-  hash = (hash * 0x85ebca6b) & 0xffffffff;
-  hash ^= hash >>> 13;
-  hash = (hash * 0xc2b2ae35) & 0xffffffff;
-  hash ^= hash >>> 16;
-  // JS % keeps the sign of the dividend, so a negative hash would index
-  // arrays with a negative offset and yield `undefined`. Abs keeps all
-  // previously positive results identical.
-  return Math.abs(hash) % length;
-}
 
 function generateBaseAttributes(seed: number): Record<Attribute, number> {
   // Deterministic per-seed attribute variance: base 65..84 gives more

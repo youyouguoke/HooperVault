@@ -9,6 +9,7 @@ import { Trophy, Star, EyeOff, Lock, RefreshCw, Zap, Flame, Target } from "lucid
 import { trackEvent } from "@/lib/analytics";
 import SoundToggle from "@/components/ui/SoundToggle";
 import { playDraftComplete, playPick, playSpinTick, playSteal, playTeamLand } from "@/lib/sound";
+import { deterministicIndex } from "@/lib/seeded-names";
 
 // 每人随机 seed（URL ?seed= 仍然优先，如挑战分享链接）。
 // useState 初始化器保证多次渲染间稳定，与 PresetBuilder 同款写法。
@@ -40,23 +41,6 @@ const ATTRIBUTE_LABELS: Record<Attribute, string> = {
 interface StolenSkill extends PlayerSkill {
   player: LegendaryPlayer;
   team: HistoricTeam;
-}
-
-function deterministicIndex(seed: number, position: string, length: number, salt = ""): number {
-  const combined = `${salt}${seed}:${position.toUpperCase()}`;
-  let hash = 0;
-  for (let i = 0; i < combined.length; i++) {
-    hash = ((hash << 5) - hash + combined.charCodeAt(i)) & 0xffffffff;
-  }
-  hash ^= hash >>> 16;
-  hash = (hash * 0x85ebca6b) & 0xffffffff;
-  hash ^= hash >>> 13;
-  hash = (hash * 0xc2b2ae35) & 0xffffffff;
-  hash ^= hash >>> 16;
-  // JS % keeps the sign of the dividend, so a negative hash would index
-  // arrays with a negative offset and yield `undefined`. Abs keeps all
-  // previously positive results identical.
-  return Math.abs(hash) % length;
 }
 
 function generateBaseAttributes(seed: number): Record<Attribute, number> {

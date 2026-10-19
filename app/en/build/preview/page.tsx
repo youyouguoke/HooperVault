@@ -27,19 +27,7 @@ import {
   Star,
 } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
-
-const FIRST_NAMES = [
-  "Orion", "Jax", "Kai", "Mason", "Eli", "Titan", "Duke", "Cade", "Axel", "Blaze",
-  "Ryder", "Knox", "Zane", "Crew", "Jett", "Rhett", "Kash", "Slate", "Vance", "Dray",
-  "Tate", "Miles", "Leo", "Finn", "Kobe", "Kyrie", "Giannis", "Luka", "Jalen", "Zion",
-  "Asher", "Beck", "Dash", "Enzo", "Felix", "Grey", "Huck", "Ira", "Jude", "Koa",
-  "Lennox", "Milo", "Nico", "Otto", "Pax", "Quinn", "Remy", "Sage", "Tobe", "Wolf"];
-const LAST_NAMES = [
-  "Steele", "Vale", "Cross", "Knight", "Storm", "Frost", "Holt", "Reign", "Brooks", "Prime",
-  "Blaze", "King", "Ward", "Dane", "Cruz", "Hale", "Stone", "Fox", "Graves", "Mercer",
-  "Wright", "Young", "Carter", "Davis", "Evans", "Green", "Hall", "Lewis", "Morgan", "Parker",
-  "Adams", "Baker", "Cooper", "Fisher", "Gray", "Hayes", "Ingram", "Jennings", "Kemp", "Lane",
-  "Mason", "Newton", "Owens", "Perry", "Reed", "Sloan", "Tate", "Underwood", "Vaughn", "Wells"];
+import { deterministicIndex, generatePlayerNameParts as generatePlayerName } from "@/lib/seeded-names";
 
 const CARTOON_AVATARS = [
   "/images/cartoon-avatars/avatar-01.jpg",
@@ -52,31 +40,6 @@ const CARTOON_AVATARS = [
   "/images/cartoon-avatars/avatar-08.jpg",
   "/images/cartoon-avatars/avatar-09.jpg",
   "/images/cartoon-avatars/avatar-10.jpg"];
-
-function deterministicIndex(seed: number, position: string, length: number, salt = ""): number {
-  const combined = `${salt}${seed}:${position.toUpperCase()}`;
-  let hash = 0;
-  for (let i = 0; i < combined.length; i++) {
-    hash = ((hash << 5) - hash + combined.charCodeAt(i)) & 0xffffffff;
-  }
-  // mix bits (MurmurHash-style finalization) for better distribution
-  hash ^= hash >>> 16;
-  hash = (hash * 0x85ebca6b) & 0xffffffff;
-  hash ^= hash >>> 13;
-  hash = (hash * 0xc2b2ae35) & 0xffffffff;
-  hash ^= hash >>> 16;
-  // JS % keeps the sign of the dividend, so a negative hash would index
-  // arrays with a negative offset and yield `undefined`. Abs keeps all
-  // previously positive results identical.
-  return Math.abs(hash) % length;
-}
-
-function generatePlayerName(seed: number, position: string): { firstName: string; lastName: string } {
-  const posKey = (position || "SG").toUpperCase();
-  const firstName = FIRST_NAMES[deterministicIndex(seed, posKey, FIRST_NAMES.length, "first")];
-  const lastName = LAST_NAMES[deterministicIndex(seed, posKey, LAST_NAMES.length, "last")];
-  return { firstName, lastName };
-}
 
 function generateBaseAttributes(seed: number): Record<Attribute, number> {
   // Deterministic per-seed attribute variance: base 65..84 gives more
