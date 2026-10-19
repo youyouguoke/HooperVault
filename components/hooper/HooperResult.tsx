@@ -36,6 +36,8 @@ import {
   Medal,
   Crown,
   ChevronRight,
+  TrendingUp,
+  TrendingDown,
   Radar as RadarChartIcon,
 } from "lucide-react";
 import { ShareModal } from "@/components/ui/ShareModal";
@@ -43,6 +45,12 @@ import { trackEvent } from "@/lib/analytics";
 import { ARCHETYPES as SEO_ARCHETYPES } from "@/data/seo-content";
 import Link from "next/link";
 import { deterministicIndex, generatePlayerName } from "@/lib/seeded-names";
+import {
+  computeStrengths,
+  computeWeaknesses,
+  ATTRIBUTE_LABELS_ZH,
+  type AttributeMap,
+} from "@/lib/build-analysis";
 
 const ATTRIBUTE_LABELS: Record<Attribute, string> = {
   shooting: "3PT",
@@ -234,6 +242,10 @@ const UI = {
   differentResultBody: { en: "Your skill choices created a different player identity.", "zh-CN": "你的技能选择塑造了另一种球员身份。" },
   buildAgain: { en: "Build Again", "zh-CN": "再构建一次" },
   exploreArchetype: { en: "Explore This Archetype", "zh-CN": "查看该球风" },
+  strengthsHeader: { en: "Strengths", "zh-CN": "优势项" },
+  weaknessesHeader: { en: "Weaknesses", "zh-CN": "短板项" },
+  eliteTag: { en: "Elite", "zh-CN": "精英" },
+  holeTag: { en: "Hole", "zh-CN": "薄弱" },
   linkScoring: { en: "Build a Scoring Hooper", "zh-CN": "打造得分型 Hooper" },
   linkDefensive: { en: "Build a Defensive Hooper", "zh-CN": "打造防守型 Hooper" },
   linkPlaymaking: { en: "Build a Playmaking Hooper", "zh-CN": "打造组织型 Hooper" },
@@ -381,6 +393,14 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
   const archetypeName = effectiveSimResult?.archetype || computedArchetypeName;
 
   const archetype = ARCHETYPES.find(a => a.name === archetypeName) || { name: archetypeName, icon: Dices, desc: "A solid foundation with room to grow." };
+
+  // Rule-based strengths/weaknesses (lib/build-analysis): thresholds are
+  // absolute so the same build always renders the same readout.
+  const attrMap = attributes as unknown as AttributeMap;
+  const strengths = useMemo(() => computeStrengths(attrMap), [attrMap]);
+  const weaknesses = useMemo(() => computeWeaknesses(attrMap), [attrMap]);
+  const attrLabel = (key: keyof AttributeMap) =>
+    lang === "zh-CN" ? ATTRIBUTE_LABELS_ZH[key] : ATTRIBUTE_LABELS[key as Attribute];
 
   // V2.3: archetype target feedback (Content → Builder entry). Target rides in via
   // ?target=<archetypeId> from /build/preset through simulate; never changes the
@@ -685,6 +705,54 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
               </div>
             </div>
           </div>
+
+          {/* Strengths & Weaknesses (rule-based) */}
+          {hasSim && (strengths.length > 0 || weaknesses.length > 0) && (
+            <div className="legendary-card rounded-2xl p-5 md:p-6 mb-6">
+              <div className="grid md:grid-cols-2 gap-5">
+                {strengths.length > 0 && (
+                  <div>
+                    <p className="text-[#F2CA50] font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-widest font-bold mb-3 flex items-center gap-2">
+                      <TrendingUp className="w-3.5 h-3.5" /> {t("strengthsHeader", lang)}
+                    </p>
+                    <div className="space-y-2">
+                      {strengths.map((s) => (
+                        <div key={s.key} className="flex items-center justify-between gap-3">
+                          <span className="text-white text-sm">{attrLabel(s.key)}</span>
+                          <span className="flex items-center gap-2">
+                            <span className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold text-[#F2CA50]">{s.value}</span>
+                            <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#F2CA50]/15 text-[#F2CA50] font-bold">
+                              {t("eliteTag", lang)}
+                            </span>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {weaknesses.length > 0 && (
+                  <div>
+                    <p className="text-[#FF5E07] font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-widest font-bold mb-3 flex items-center gap-2">
+                      <TrendingDown className="w-3.5 h-3.5" /> {t("weaknessesHeader", lang)}
+                    </p>
+                    <div className="space-y-2">
+                      {weaknesses.map((w) => (
+                        <div key={w.key} className="flex items-center justify-between gap-3">
+                          <span className="text-white text-sm">{attrLabel(w.key)}</span>
+                          <span className="flex items-center gap-2">
+                            <span className="font-[family-name:var(--font-space-grotesk)] text-sm font-bold text-[#FF5E07]">{w.value}</span>
+                            <span className="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#FF5E07]/15 text-[#FF5E07] font-bold">
+                              {t("holeTag", lang)}
+                            </span>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* Build Target feedback (V2.3 Content → Builder entry) */}
           {seoTarget && hasSim && (

@@ -64,7 +64,8 @@
 - HooperVault 首页已有同构模块（TopHoopersToday/Featured/Challenge/Demo），差距主要在**文案锐度**与首屏 CTA 直达性，不在功能
 
 ### UNKNOWN（未验证项，如实标注）
-- 选秀轮次 UI 组件细节（draft/page.tsx 的 Round 展示在子组件，未逐行审计）
+- ~~选秀轮次 UI 组件细节~~ → **Sprint B 已逐行审计（2026-10-19）：完全实现，无缺陷**。team/page.tsx 828 行覆盖抽队（drawn 标记/池计数）→ 选人（blind/chaos 藏名）→ 偷技能（属性占用锁定 + "Stolen · R<n>" 回溯 + 稀有度标签）→ 完成态（OVR/重开/预览）；draft board 每轮 rarity 回填；移动端 2 列压缩布局 + 内联雷达齐备。`draft_complete` 已补 `duration_s`（方案 3.2）
+- **新发现（设计层，未改动）**：Classic/Blind/Chaos 直达流（mode 卡 → team）从不选择位置，`handlePreview` 硬编码 `position=SG`，preview 的命名与 `POSITION_MODIFIERS` 均按 SG 计算——该流所有构建恒为 SG。Preset 流位置来自 preset 本身。是否为有意设计需人工确认，不在本方案静默变更范围
 - 真实 CWV 数据（无 RUM 接入，实验室数据亦未跑）
 - Playwright E2E 可行性（浏览器二进制未安装，见测试报告）
 

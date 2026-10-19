@@ -154,6 +154,7 @@ function TeamPageInner() {
   const isChaos = mode === "chaos";
   const [chaosRules, setChaosRules] = useState<{ locked: Attribute[]; blindRound: number } | null>(null);
   const startedRef = useRef(false);
+  const draftStartRef = useRef<number>(Date.now());
 
   const pool = useMemo(() => HISTORIC_TEAMS, []);
   const [state, setState] = useState<"draw" | "player" | "skill" | "completed">("draw");
@@ -373,7 +374,7 @@ function TeamPageInner() {
           stealingRef.current = false;
           playDraftComplete();
           setState("completed");
-          trackEvent("draft_complete", { mode, rounds: totalRounds });
+          trackEvent("draft_complete", { mode, rounds: totalRounds, duration_s: Math.round((Date.now() - draftStartRef.current) / 1000) });
         }
         return currentHistory;
       });
@@ -382,6 +383,7 @@ function TeamPageInner() {
 
   const handlePlayAgain = () => {
     trackEvent("rebuild_start", { mode, source: "draft_complete" });
+    draftStartRef.current = Date.now();
     setHistory([]);
     setRound(0);
     setTeamResetsLeft(3);
