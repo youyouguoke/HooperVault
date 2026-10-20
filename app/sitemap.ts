@@ -37,11 +37,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/en/blog/classic-vs-blind-vs-chaos`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/en/blog/best-archetypes-ranked`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/en/blog/basketball-player-builder-achievements`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE_URL}/en/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    // NOTE: en/privacy + en/terms are noindex (utility pages) — intentionally
+    // excluded from sitemap (sitemap must only list indexable URLs).
 
-    { url: `${SITE_URL}/en/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${SITE_URL}/zh-CN/basketball-player-builder`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/zh-CN/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    // NOTE: zh-CN/basketball-player-builder + zh-CN/blog are noindex — excluded.
     { url: `${SITE_URL}/zh-CN/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/zh-CN/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
