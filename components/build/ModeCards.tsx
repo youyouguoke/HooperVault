@@ -26,7 +26,7 @@ const MODES_EN: ModeDef[] = [
     icon: Eye,
     badge: "Recommended",
     difficulty: "Normal",
-    href: "/en/build/team?mode=classic",
+    href: "/en/build/position?mode=classic",
   },
   {
     id: "blind",
@@ -36,7 +36,7 @@ const MODES_EN: ModeDef[] = [
     icon: EyeOff,
     badge: "Challenge",
     difficulty: "Hard",
-    href: "/en/build/team?mode=blind",
+    href: "/en/build/position?mode=blind",
   },
   {
     id: "chaos",
@@ -46,7 +46,7 @@ const MODES_EN: ModeDef[] = [
     icon: Zap,
     badge: "Challenge Mode",
     difficulty: "Chaos",
-    href: "/en/build/team?mode=chaos",
+    href: "/en/build/position?mode=chaos",
   },
 ];
 
@@ -59,7 +59,7 @@ const MODES_ZH: ModeDef[] = [
     icon: Eye,
     badge: "推荐",
     difficulty: "普通",
-    href: "/zh-CN/build/team?mode=classic",
+    href: "/zh-CN/build/position?mode=classic",
   },
   {
     id: "blind",
@@ -69,7 +69,7 @@ const MODES_ZH: ModeDef[] = [
     icon: EyeOff,
     badge: "挑战",
     difficulty: "困难",
-    href: "/zh-CN/build/team?mode=blind",
+    href: "/zh-CN/build/position?mode=blind",
   },
   {
     id: "chaos",
@@ -79,7 +79,7 @@ const MODES_ZH: ModeDef[] = [
     icon: Zap,
     badge: "挑战模式",
     difficulty: "混沌",
-    href: "/zh-CN/build/team?mode=chaos",
+    href: "/zh-CN/build/position?mode=chaos",
   },
 ];
 

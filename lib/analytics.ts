@@ -14,6 +14,7 @@ type EventName =
   | "game_choice_click"
   | "mode_view"
   | "start_build"
+  | "position_select"
   | "select_mode"
   | "select_team"
   | "draft_round"

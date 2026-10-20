@@ -155,6 +155,7 @@ function TeamPageInner() {
   const mode = searchParams.get("mode") || "classic";
   const seedParam = parseInt(searchParams.get("seed") || "0", 10);
   const challengeId = searchParams.get("challenge"); // Challenge ID from URL
+  const positionParam = (searchParams.get("position") || "SG").toUpperCase();
   const sessionSeed = useSessionSeed();
   const seed = seedParam || sessionSeed;
   const isChaos = mode === "chaos";
@@ -424,7 +425,7 @@ function TeamPageInner() {
     const params = new URLSearchParams();
     params.set("mode", mode);
     params.set("team", lastTeam.id);
-    params.set("position", "SG");
+    params.set("position", positionParam);
     params.set("seed", seed.toString());
     params.set("history", history.map((s) => s.id).join(","));
     if (challengeId) {

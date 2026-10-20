@@ -41,7 +41,7 @@ export function LegendSkillPageComponent({ legend, lang }: { legend: LegendSkill
   const legendData = LEGENDS.find((l) => l.id === legend.id);
   const skills = legendData?.skills || [];
 
-  const ctaHref = `/${lang}/build/team?mode=classic`;
+  const ctaHref = `/${lang}/build/position?mode=classic`;
 
   const relatedBuildLinks = BUILDS.slice(0, 4).map((b) => ({
     href: `/${lang}/builds/${b.slug}`,

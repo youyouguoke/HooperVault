@@ -420,7 +420,7 @@ function HeaderBar({ lang }: { lang: "en" | "zh-CN" }) {
       </a>
       <div className="flex items-center gap-3">
         <a
-          href={`/${lang}/build/team?mode=classic`}
+          href={`/${lang}/build/position?mode=classic`}
           className="hidden sm:inline-flex items-center gap-1 text-xs uppercase tracking-wider text-[#A8A8B3] hover:text-white"
         >
           <RefreshCw className="h-3.5 w-3.5" />
