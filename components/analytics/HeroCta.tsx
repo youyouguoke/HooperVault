@@ -18,7 +18,7 @@ export function HeroCta({
   href: string;
   variant: "primary" | "secondary" | "outline";
   cta: "start_building" | "explore_hoopers" | "explore_builds";
-  lang: "en" | "zh-CN";
+  lang: "en" | "zh-CN" | "fr";
   children: ReactNode;
 }) {
   return (

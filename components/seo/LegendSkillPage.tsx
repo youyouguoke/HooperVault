@@ -17,25 +17,26 @@ const ICONS: Record<string, typeof Star> = {
 };
 
 const UI = {
-  category: { en: "Skill Category", "zh-CN": "技能类别" },
-  inspiration: { en: "Inspiration", "zh-CN": "灵感来源" },
-  skills: { en: "Signature Skills", "zh-CN": "招牌技能" },
-  draftThese: { en: "Draft These Skills", "zh-CN": "抽取这些技能" },
-  relatedBuilds: { en: "Related Builds", "zh-CN": "相关构建" },
-  relatedArchetypes: { en: "Related Archetypes", "zh-CN": "相关球风" },
-  disclaimer: { en: "HooperVault is an independent fan-made project. Player names and skill references are used for entertainment and informational purposes only and do not imply official endorsement.", "zh-CN": "HooperVault 是独立粉丝项目。球员名称及技能参考仅用于娱乐和信息展示，不代表官方背书。" },
+  category: { en: "Skill Category", "zh-CN": "技能类别", fr: "Catégorie de compétence" },
+  inspiration: { en: "Inspiration", "zh-CN": "灵感来源", fr: "Inspiration" },
+  skills: { en: "Signature Skills", "zh-CN": "招牌技能", fr: "Compétences signature" },
+  draftThese: { en: "Draft These Skills", "zh-CN": "抽取这些技能", fr: "Tirez ces compétences" },
+  relatedBuilds: { en: "Related Builds", "zh-CN": "相关构建", fr: "Builds associés" },
+  relatedArchetypes: { en: "Related Archetypes", "zh-CN": "相关球风", fr: "Archétypes associés" },
+  disclaimer: { en: "HooperVault is an independent fan-made project. Player names and skill references are used for entertainment and informational purposes only and do not imply official endorsement.", "zh-CN": "HooperVault 是独立粉丝项目。球员名称及技能参考仅用于娱乐和信息展示，不代表官方背书。", fr: "HooperVault est un projet indépendant réalisé par des fans. Les noms de joueurs et les références de compétences sont utilisés uniquement à des fins de divertissement et d'information et n'impliquent aucune approbation officielle." },
 };
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
   return UI[key][lang];
 }
 
-export function LegendSkillPageComponent({ legend, lang }: { legend: LegendSkillPage; lang: "en" | "zh-CN" }) {
+export function LegendSkillPageComponent({ legend, lang }: { legend: LegendSkillPage; lang: "en" | "zh-CN" | "fr" }) {
   const isZh = lang === "zh-CN";
-  const displayName = isZh ? legend.displayNameZh : legend.displayName;
-  const description = isZh ? legend.descriptionZh : legend.description;
-  const category = isZh ? legend.categoryZh : legend.category;
-  const inspiration = isZh ? legend.inspirationNoteZh : legend.inspirationNote;
+  const isFr = lang === "fr";
+  const displayName = isFr ? legend.displayNameFr : isZh ? legend.displayNameZh : legend.displayName;
+  const description = isFr ? legend.descriptionFr : isZh ? legend.descriptionZh : legend.description;
+  const category = isFr ? legend.categoryFr : isZh ? legend.categoryZh : legend.category;
+  const inspiration = isFr ? legend.inspirationNoteFr : isZh ? legend.inspirationNoteZh : legend.inspirationNote;
   const Icon = ICONS[legend.category] || Star;
 
   const legendData = LEGENDS.find((l) => l.id === legend.id);
@@ -45,12 +46,12 @@ export function LegendSkillPageComponent({ legend, lang }: { legend: LegendSkill
 
   const relatedBuildLinks = BUILDS.slice(0, 4).map((b) => ({
     href: `/${lang}/builds/${b.slug}`,
-    label: isZh ? b.titleZh : b.title,
+    label: isFr ? b.titleFr : isZh ? b.titleZh : b.title,
   }));
 
   const relatedArchetypeLinks = ARCHETYPES.slice(0, 3).map((a) => ({
     href: `/${lang}/archetypes/${a.id}`,
-    label: isZh ? a.nameZh : a.name,
+    label: isFr ? a.nameFr : isZh ? a.nameZh : a.name,
   }));
 
   return (

@@ -99,9 +99,31 @@ const UI = {
     noBuilds: "暂无构建记录。开始打造你的第一个 Hooper！",
     startBuilding: "开始构建",
   },
+  fr: {
+    title: "Profil",
+    loading: "Chargement du profil...",
+    signIn: "Connectez-vous pour voir votre profil.",
+    signInBtn: "Se connecter avec Google",
+    stats: "Statistiques de saison",
+    totalBuilds: "Builds totales",
+    bestOvr: "Meilleur OVR",
+    championships: "Championnats",
+    challenges: "Participations aux défis",
+    modeDistribution: "Répartition des modes",
+    classic: "Classique",
+    blind: "Aveugle",
+    chaos: "Chaos",
+    recentRuns: "Runs récents",
+    freeNote: "Les profils gratuits affichent les 50 builds les plus récentes.",
+    record: "Bilan",
+    ovr: "OVR",
+    viewBuild: "Voir la build",
+    noBuilds: "Pas encore de builds. Commencez à créer votre premier Hooper !",
+    startBuilding: "Commencer à créer",
+  },
 };
 
-function t(key: keyof typeof UI.en, lang: "en" | "zh-CN"): string {
+function t(key: keyof typeof UI.en, lang: "en" | "zh-CN" | "fr"): string {
   return UI[lang][key];
 }
 
@@ -113,7 +135,11 @@ export function ProfilePageZh() {
   return <ProfilePageInner lang="zh-CN" />;
 }
 
-export function ProfilePageInner({ lang }: { lang: "en" | "zh-CN" }) {
+export function ProfilePageFr() {
+  return <ProfilePageInner lang="fr" />;
+}
+
+export function ProfilePageInner({ lang }: { lang: "en" | "zh-CN" | "fr" }) {
   const [data, setData] = useState<ProfileData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -133,8 +159,8 @@ export function ProfilePageInner({ lang }: { lang: "en" | "zh-CN" }) {
       .finally(() => setLoading(false));
   }, []);
 
-  const buildHref = lang === "zh-CN" ? "/zh-CN/build/mode" : "/en/build/mode";
-  const hooperHref = (slug: string) => lang === "zh-CN" ? `/zh-CN/hooper?slug=${slug}` : `/en/hooper?slug=${slug}`;
+  const buildHref = `/${lang}/build/mode`;
+  const hooperHref = (slug: string) => `/${lang}/hooper?slug=${slug}`;
 
   return (
     <>
@@ -263,7 +289,7 @@ export function ProfilePageInner({ lang }: { lang: "en" | "zh-CN" }) {
                       const ArchIcon = ARCHETYPE_ICONS[hooper.archetype] || Dices;
                       const record = `${hooper.season_wins}-${hooper.season_losses}`;
                       const date = new Date(hooper.created_at + (hooper.created_at.endsWith("Z") ? "" : "Z")).toLocaleDateString(
-                        lang === "zh-CN" ? "zh-CN" : "en-US",
+                        lang === "zh-CN" ? "zh-CN" : lang === "fr" ? "fr-FR" : "en-US",
                         { month: "numeric", day: "numeric", year: "numeric" }
                       );
                       return (

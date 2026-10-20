@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: "HooperVault 隐私政策。了解我们如何收集、使用和保护您在篮球构建模拟器上的个人信息。",
   alternates: {
     canonical: "/zh-CN/privacy",
-    languages: { en: "/en/privacy", "zh-CN": "/zh-CN/privacy", "x-default": "/en/privacy" },
+    languages: { en: "/en/privacy", "zh-CN": "/zh-CN/privacy", fr: "/fr/privacy", "x-default": "/en/privacy" },
   },
   robots: { index: true, follow: true },
 };

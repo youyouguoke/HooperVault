@@ -57,9 +57,32 @@ const COPY = {
       C: "禁区支柱。盖帽与纯力量。",
     },
   },
+  fr: {
+    back: "Retour aux modes",
+    eyebrow: "Étape 2 sur 2",
+    title: "Choisissez votre position",
+    subtitle:
+      "Votre position définit l'identité de votre Hooper : les bonus d'attributs s'appliquent au build final et influencent les noms générés.",
+    note: "Les bonus sont ajoutés après le vol des 13 compétences.",
+    start: "Lancer la draft",
+    names: {
+      PG: "Meneur",
+      SG: "Arrière",
+      SF: "Ailier",
+      PF: "Ailier fort",
+      C: "Pivot",
+    },
+    blurbs: {
+      PG: "Meneur de jeu. Passes et dribble d'élite.",
+      SG: "Scoreur extérieur. Tir et vitesse.",
+      SF: "Ailier complet. Finition et défense.",
+      PF: "Force intérieure. Rebonds et puissance.",
+      C: "Pivot de la raquette. Contres et puissance brute.",
+    },
+  },
 } as const;
 
-type Lang = "en" | "zh-CN";
+type Lang = "en" | "zh-CN" | "fr";
 
 function bonusLine(position: string, lang: Lang): string {
   const mods = POSITION_MODIFIERS[position] || {};

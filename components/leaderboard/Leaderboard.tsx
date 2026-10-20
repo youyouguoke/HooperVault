@@ -35,28 +35,28 @@ type LeaderboardData = {
 };
 
 const UI = {
-  title: { en: "Top Builds", "zh-CN": "顶级构建" },
-  subtitle: { en: "The highest-rated Hoopers created by the community", "zh-CN": "社区创造的最高评分 Hooper 构建" },
-  loading: { en: "Loading leaderboard...", "zh-CN": "正在加载排行榜..." },
-  empty: { en: "No builds yet. Be the first!", "zh-CN": "暂无构建，成为第一个！" },
-  buildNow: { en: "Start Building", "zh-CN": "开始构建" },
-  ovr: { en: "OVR", "zh-CN": "总评" },
-  archetype: { en: "Archetype", "zh-CN": "球风" },
-  position: { en: "POS", "zh-CN": "位置" },
-  all: { en: "All", "zh-CN": "全部" },
-  classic: { en: "Classic", "zh-CN": "经典" },
-  blind: { en: "Blind", "zh-CN": "盲选" },
-  prev: { en: "Previous", "zh-CN": "上一页" },
-  next: { en: "Next", "zh-CN": "下一页" },
-  page: { en: "Page", "zh-CN": "第" },
-  of: { en: "of", "zh-CN": "/" },
-  first: { en: "First page", "zh-CN": "首页" },
-  last: { en: "Last page", "zh-CN": "末页" },
-  jumpTo: { en: "Page #", "zh-CN": "页码" },
-  go: { en: "Go", "zh-CN": "跳转" },
+  title: { en: "Top Builds", "zh-CN": "顶级构建", fr: "Meilleures Builds" },
+  subtitle: { en: "The highest-rated Hoopers created by the community", "zh-CN": "社区创造的最高评分 Hooper 构建", fr: "Les Hoopers les mieux notés créés par la communauté" },
+  loading: { en: "Loading leaderboard...", "zh-CN": "正在加载排行榜...", fr: "Chargement du classement..." },
+  empty: { en: "No builds yet. Be the first!", "zh-CN": "暂无构建，成为第一个！", fr: "Pas encore de builds. Soyez le premier !" },
+  buildNow: { en: "Start Building", "zh-CN": "开始构建", fr: "Commencer à build" },
+  ovr: { en: "OVR", "zh-CN": "总评", fr: "OVR" },
+  archetype: { en: "Archetype", "zh-CN": "球风", fr: "Archétype" },
+  position: { en: "POS", "zh-CN": "位置", fr: "POS" },
+  all: { en: "All", "zh-CN": "全部", fr: "Tous" },
+  classic: { en: "Classic", "zh-CN": "经典", fr: "Classique" },
+  blind: { en: "Blind", "zh-CN": "盲选", fr: "Blind" },
+  prev: { en: "Previous", "zh-CN": "上一页", fr: "Précédent" },
+  next: { en: "Next", "zh-CN": "下一页", fr: "Suivant" },
+  page: { en: "Page", "zh-CN": "第", fr: "Page" },
+  of: { en: "of", "zh-CN": "/", fr: "/" },
+  first: { en: "First page", "zh-CN": "首页", fr: "Première page" },
+  last: { en: "Last page", "zh-CN": "末页", fr: "Dernière page" },
+  jumpTo: { en: "Page #", "zh-CN": "页码", fr: "Page n°" },
+  go: { en: "Go", "zh-CN": "跳转", fr: "Aller" },
 } as const;
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
   return UI[key][lang];
 }
 
@@ -183,7 +183,7 @@ function formatTimeAgo(dateStr: string): string {
   return `${months}mo ago`;
 }
 
-function TopCard({ hooper, rank, lang }: { hooper: Hooper; rank: number; lang: "en" | "zh-CN" }) {
+function TopCard({ hooper, rank, lang }: { hooper: Hooper; rank: number; lang: "en" | "zh-CN" | "fr" }) {
   const tier = getTier(hooper.overall);
   const name = getDisplayName(hooper);
   const borderColor = rank === 1 ? "#F2CA50" : rank === 2 ? "#C0C0C0" : "#CD7F32";
@@ -275,7 +275,7 @@ function TopCard({ hooper, rank, lang }: { hooper: Hooper; rank: number; lang: "
   );
 }
 
-function TableRow({ hooper, rank, lang, avatar }: { hooper: Hooper; rank: number; lang: "en" | "zh-CN"; avatar?: string }) {
+function TableRow({ hooper, rank, lang, avatar }: { hooper: Hooper; rank: number; lang: "en" | "zh-CN" | "fr"; avatar?: string }) {
   const tier = getTier(hooper.overall);
   const name = getDisplayName(hooper);
   const href = `/${lang}/hooper?slug=${hooper.slug}`;
@@ -363,7 +363,7 @@ function TableRow({ hooper, rank, lang, avatar }: { hooper: Hooper; rank: number
 
 const PAGE_SIZE = 20;
 
-export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
+export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
   const searchParams = useSearchParams();
   const initialMode = (searchParams.get("mode") as "all" | "classic" | "blind") || "all";
   const initialPage = Math.max(0, parseInt(searchParams.get("page") || "0", 10));

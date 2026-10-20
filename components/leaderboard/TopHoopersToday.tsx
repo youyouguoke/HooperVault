@@ -67,8 +67,12 @@ function displayName(h: HooperLite): string {
 
 const RANK_COLORS = ["#F2CA50", "#C0C0C8", "#CD7F32"];
 
-export function TopHoopersToday({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
-  const isZh = lang === "zh-CN";
+const UI = {
+  todayTop: { en: "Today's Top Hoopers", "zh-CN": "今日最佳球员", fr: "Meilleurs Hoopers du jour" },
+  live: { en: "· Live", "zh-CN": "· 实时数据", fr: "· En direct" },
+} as const;
+
+export function TopHoopersToday({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
   const [hoopers, setHoopers] = useState<HooperLite[]>([]);
 
   useEffect(() => {
@@ -92,10 +96,10 @@ export function TopHoopersToday({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
       <div className="flex items-center gap-2 mb-2 px-1">
         <Trophy className="h-4 w-4 text-[#F2CA50]" />
         <span className="font-[family-name:var(--font-anton)] text-sm uppercase tracking-widest text-[#F2CA50]">
-          {isZh ? "今日最佳球员" : "Today's Top Hoopers"}
+          {UI.todayTop[lang]}
         </span>
         <span className="text-[10px] uppercase tracking-wider text-white/40">
-          {isZh ? "· 实时数据" : "· Live"}
+          {UI.live[lang]}
         </span>
       </div>
       <div className="space-y-1">

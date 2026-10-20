@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   keywords: ["关于 hoopervault", "篮球构建模拟器", "球迷自制篮球游戏", "篮球草拟模拟器"],
   alternates: {
     canonical: "/zh-CN/about",
-    languages: { en: "/en/about", "zh-CN": "/zh-CN/about", "x-default": "/en/about" },
+    languages: { en: "/en/about", "zh-CN": "/zh-CN/about", fr: "/fr/about", "x-default": "/en/about" },
   },
   openGraph: {
     type: "website",

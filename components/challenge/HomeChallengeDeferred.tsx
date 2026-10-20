@@ -9,7 +9,7 @@ const HomeChallengeInner = dynamic(
 );
 
 /** Below-hero section: chunk + mount deferred until the hero has loaded. */
-export function HomeChallengeDeferred({ lang }: { lang: "en" | "zh-CN" }) {
+export function HomeChallengeDeferred({ lang }: { lang: "en" | "zh-CN" | "fr" }) {
   return (
     <DeferredSection minHeight={220}>
       <HomeChallengeInner lang={lang} />

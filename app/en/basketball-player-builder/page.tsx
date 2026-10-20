@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   keywords: ["basketball player builder", "create a basketball player", "custom basketball player", "NBA player builder", "basketball season simulator", "player builder game"],
   alternates: {
     canonical: "/en/basketball-player-builder",
-    languages: { en: "/en/basketball-player-builder", "zh-CN": "/zh-CN/basketball-player-builder", "x-default": "/en/basketball-player-builder" },
+    languages: { en: "/en/basketball-player-builder", "zh-CN": "/zh-CN/basketball-player-builder", fr: "/fr/basketball-player-builder", "x-default": "/en/basketball-player-builder" },
   },
   openGraph: {
     type: "website",

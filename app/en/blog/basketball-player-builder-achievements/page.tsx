@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   keywords: ["hooper vault", "basketball player builder", "hoopervault achievements", "unlock badges", "NBA build game"],
   alternates: {
     canonical: "/en/blog/basketball-player-builder-achievements",
-    languages: { en: "/en/blog/basketball-player-builder-achievements", "x-default": "/en/blog/basketball-player-builder-achievements" },
+    languages: { en: "/en/blog/basketball-player-builder-achievements", fr: "/fr/blog/basketball-player-builder-achievements", "x-default": "/en/blog/basketball-player-builder-achievements" },
   },
   openGraph: {
     type: "article",

@@ -6,7 +6,9 @@ import { Container } from "@/components/ui/Container";
 
 function useLang() {
   const pathname = usePathname();
-  return pathname?.startsWith("/zh-CN") ? "zh-CN" : "en";
+  if (pathname?.startsWith("/zh-CN")) return "zh-CN";
+  if (pathname?.startsWith("/fr")) return "fr";
+  return "en";
 }
 
 const UI = {
@@ -80,12 +82,47 @@ const UI = {
     disclaimer: "HooperVault 是一个独立的球迷篮球项目，与 NBA、NBPA、2K、Take-Two Interactive 或任何篮球组织均无关联、认可或合作关系。球员姓名和技能引用仅用于娱乐和信息目的。",
     copyright: "保留所有权利。",
   },
+  fr: {
+    tagline: "Créez le Hooper de vos rêves avec des compétences de légende, simulez votre carrière et forgez votre héritage basketball.",
+    groups: [
+      {
+        title: "Création",
+        links: [
+          { label: "Commencer à créer", href: "/fr/build/mode" },
+          { label: "Classement", href: "/fr/leaderboard" },
+          { label: "Défi quotidien", href: "/fr/challenge" },
+          { label: "Constructeur de joueur", href: "/fr/basketball-player-builder" },
+          { label: "Jeu Build a Bucket", href: "/fr/build-a-bucket-nba-game" },
+        ],
+      },
+      {
+        title: "Explorer",
+        links: [
+          { label: "Guides", href: "/fr/guides" },
+          { label: "Guides de build", href: "/fr/builds" },
+          { label: "Archétypes", href: "/fr/archetypes" },
+          { label: "Compétences de légende", href: "/fr/legends" },
+          { label: "Blog", href: "/fr/blog" },
+        ],
+      },
+      {
+        title: "Légal",
+        links: [
+          { label: "Politique de confidentialité", href: "/fr/privacy" },
+          { label: "Conditions d'utilisation", href: "/fr/terms" },
+          { label: "À propos", href: "/fr/about" },
+        ],
+      },
+    ],
+    disclaimer: "HooperVault est un projet de fan indépendant de basketball, non affilié à, approuvé par ou lié à la NBA, la NBPA, 2K, Take-Two Interactive ou toute organisation de basketball. Les noms de joueurs et les références de compétences sont utilisés uniquement à des fins de divertissement et d'information.",
+    copyright: "Tous droits réservés.",
+  },
 };
 
 export function Footer() {
   const lang = useLang();
   const ui = UI[lang];
-  const homeHref = lang === "zh-CN" ? "/zh-CN" : "/en";
+  const homeHref = `/${lang}`;
 
   return (
     <footer className="border-t border-white/8 bg-[#0B0B12]">

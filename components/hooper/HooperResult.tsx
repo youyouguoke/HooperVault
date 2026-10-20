@@ -68,6 +68,22 @@ const ATTRIBUTE_LABELS: Record<Attribute, string> = {
   clutch: "Clutch",
 };
 
+const ATTRIBUTE_LABELS_FR: Record<Attribute, string> = {
+  shooting: "Tir à 3pts",
+  mid_range: "Mi-distance",
+  finishing: "Finition",
+  dunk: "Dunk",
+  passing: "Passe",
+  ball_handle: "Dribble",
+  perimeter_defense: "Déf. extérieure",
+  interior_defense: "Déf. intérieure",
+  block: "Contre",
+  rebound: "Rebond",
+  speed: "Vitesse",
+  strength: "Force",
+  clutch: "Clutch",
+};
+
 const PLAYOFF_ROUND_EMOJI: Record<string, string> = {
   "First Round": "🏀",
   "Conference Semifinals": "🔥",
@@ -75,11 +91,44 @@ const PLAYOFF_ROUND_EMOJI: Record<string, string> = {
   "NBA Finals": "🏆",
 };
 
+const ARCHETYPE_DESCS: Record<string, { en: string; fr: string }> = {
+  "Two-Way Superstar": { en: "Elite on both ends of the floor.", fr: "D'élite des deux côtés du terrain." },
+  "Legendary Slasher": { en: "Unstoppable at the rim.", fr: "Irrésistible près du cercle." },
+  "Floor General": { en: "Controls the tempo.", fr: "Maître du tempo." },
+  "Splash Legend": { en: "Elite perimeter threat.", fr: "Menace périphérique d'élite." },
+  "Rim Protector": { en: "Anchor of the defense.", fr: "Ancre de la défense." },
+  "Versatile Wing": { en: "No weaknesses, all-around threat.", fr: "Sans faille, menace complète." },
+  "Rising Prospect": { en: "A solid foundation with room to grow.", fr: "Des bases solides avec du potentiel." },
+};
+
+function archetypeDesc(name: string, lang: "en" | "zh-CN" | "fr"): string {
+  const d = ARCHETYPE_DESCS[name];
+  if (!d) return "";
+  return lang === "fr" ? d.fr : d.en;
+}
+
+const BADGE_DESCS: Record<string, { en: string; fr: string }> = {
+  "Generational Talent": { en: "A once-in-a-generation build.", fr: "Un build unique en une génération." },
+  "NBA Champion": { en: "Won the title in their rookie season.", fr: "Titre remporté dès la saison rookie." },
+  "Clutch Killer": { en: "Raises their game in the biggest moments.", fr: "Élève son jeu dans les moments décisifs." },
+  "Shot Creator": { en: "Elite scorer from all three levels.", fr: "Scoreur d'élite à tous les niveaux." },
+  "Rim Terror": { en: "Defenses collapse at the rim.", fr: "Les défenses s'effondrent près du cercle." },
+  "Floor General": { en: "Dictates the tempo for the whole offense.", fr: "Dicte le tempo pour tout l'attaque." },
+  "Lockdown Defender": { en: "Neutralizes opposing stars.", fr: "Neutralise les stars adverses." },
+  "Paint Protector": { en: "Anchors the defense inside.", fr: "Ancre la défense dans la raquette." },
+  "Rising Prospect": { en: "A solid foundation with room to grow.", fr: "Des bases solides avec du potentiel." },
+};
+
+function badgeDesc(name: string, lang: "en" | "zh-CN" | "fr"): string {
+  const d = BADGE_DESCS[name];
+  if (!d) return "";
+  return lang === "fr" ? d.fr : d.en;
+}
+
 const ARCHETYPES = [
   {
     name: "Two-Way Superstar",
     icon: Shield,
-    desc: "Elite on both ends of the floor.",
     conditions: (attrs: Record<Attribute, number>) =>
       (attrs.perimeter_defense >= 80 || attrs.interior_defense >= 80 || attrs.block >= 80) &&
       (attrs.shooting >= 80 || attrs.finishing >= 80 || attrs.mid_range >= 80),
@@ -87,35 +136,30 @@ const ARCHETYPES = [
   {
     name: "Legendary Slasher",
     icon: Swords,
-    desc: "Unstoppable at the rim.",
     conditions: (attrs: Record<Attribute, number>) =>
       attrs.finishing >= 85 && attrs.dunk >= 80 && attrs.speed >= 75,
   },
   {
     name: "Floor General",
     icon: Zap,
-    desc: "Controls the tempo.",
     conditions: (attrs: Record<Attribute, number>) =>
       attrs.passing >= 85 && attrs.ball_handle >= 80 && attrs.speed >= 75,
   },
   {
     name: "Splash Legend",
     icon: Star,
-    desc: "Elite perimeter threat.",
     conditions: (attrs: Record<Attribute, number>) =>
       attrs.shooting >= 85 && attrs.mid_range >= 75,
   },
   {
     name: "Rim Protector",
     icon: Shield,
-    desc: "Anchor of the defense.",
     conditions: (attrs: Record<Attribute, number>) =>
       attrs.block >= 85 && (attrs.interior_defense >= 80 || attrs.rebound >= 80),
   },
   {
     name: "Versatile Wing",
     icon: Swords,
-    desc: "No weaknesses, all-around threat.",
     conditions: (attrs: Record<Attribute, number>) => {
       const vals = Object.values(attrs);
       return vals.every((v) => v >= 70) && vals.reduce((a, b) => a + b, 0) / vals.length >= 78;
@@ -198,61 +242,61 @@ function parseHistory(history: string): (PlayerSkill & { player: LegendaryPlayer
 }
 
 const UI = {
-  legendSecured: { en: "Legend Secured", "zh-CN": "传奇已锁定" },
-  yourHooperLegacy: { en: "Your Hooper Legacy", "zh-CN": "你的 Hooper 传奇" },
-  loading: { en: "Loading Hooper legacy...", "zh-CN": "正在加载 Hooper 传奇..." },
-  noBuild: { en: "Build a Hooper", "zh-CN": "Build a Hooper" },
-  noBuildDesc: { en: "No Hooper build found here yet. Build your Hooper first, and your legacy card will appear on this page.", "zh-CN": "这里还没有找到 Hooper 构建。先打造你的 Hooper，传奇卡会显示在此页面。" },
-  notFound: { en: "Hooper Not Found", "zh-CN": "未找到 Hooper" },
-  notFoundDesc: { en: "We couldn't find a build with that slug in the vault.", "zh-CN": "在 Vault 中找不到该编号的构建。" },
-  buildAnother: { en: "Build Another", "zh-CN": "重新构建" },
-  errorLoading: { en: "Error Loading Legacy", "zh-CN": "加载传奇时出错" },
-  tryAgain: { en: "Try Again", "zh-CN": "重试" },
-  ovr: { en: "OVR", "zh-CN": "总评" },
-  archetype: { en: "Archetype", "zh-CN": "球风" },
-  fin: { en: "FIN", "zh-CN": "终结" },
-  sht: { en: "SHT", "zh-CN": "投射" },
-  ply: { en: "PLY", "zh-CN": "组织" },
-  def: { en: "DEF", "zh-CN": "防守" },
-  legacyStory: { en: "Legacy Story", "zh-CN": "传奇故事" },
-  hofBadges: { en: "Hall of Fame Badges", "zh-CN": "名人堂徽章" },
-  attributeRadar: { en: "Attribute Radar", "zh-CN": "属性雷达" },
-  noBadges: { en: "No badges earned. Build again for greatness.", "zh-CN": "尚未获得徽章。再次构建，追求卓越。" },
-  shareLegacy: { en: "Share Legacy", "zh-CN": "分享传奇" },
-  emergedAs: { en: "emerged as a", "zh-CN": "成长为一名" },
-  blending: { en: "blending the", "zh-CN": "融合了" },
-  ofGreatest: { en: "of the greatest to ever play. With a", "zh-CN": "等伟大球员的特质。总评" },
-  statusMark: { en: "OVR rating and", "zh-CN": "分，" },
-  permanentMark: { en: "status, this build leaves a permanent mark on the HooperVault archives.", "zh-CN": "级别，这一构建将在 HooperVault 档案中留下永久印记。" },
-  seoSubtitle: { en: "Your custom basketball player built from legendary NBA skills.", "zh-CN": "你的自定义篮球球员，由传奇 NBA 技能打造而成。" },
-  seoBlockTitle: { en: "Build a Hooper", "zh-CN": "Build a Hooper" },
-  seoBlockP1: { en: "Build a Hooper by combining legendary basketball skills from iconic NBA players. Choose your position, draft legendary players, and steal the skills that define your custom basketball player.", "zh-CN": "通过组合 NBA 标志性传奇球员的篮球技能来 Build a Hooper。选择你的位置，选秀传奇球员，偷师定义你自定义篮球球员的技能。" },
-  seoBlockP2: { en: "Every choice changes your Hooper's 13-skill profile. Build a dominant scorer, elite playmaker, defensive specialist, or create a completely unique combination of skills.", "zh-CN": "每个选择都会改变 Hooper 的 13 项技能画像。打造得分霸主、精英组织者、防守专家，或创造完全独特的技能组合。" },
-  seoBlockP3: { en: "Once your Hooper is complete, simulate a full NBA season and see how your custom player performs.", "zh-CN": "完成你的 Hooper 后，模拟完整 NBA 赛季，看看你的自定义球员表现如何。" },
-  buildAnotherTitle: { en: "Build Another Hooper", "zh-CN": "再打造一个 Hooper" },
-  buildAnotherDesc: { en: "Want to build another Hooper?", "zh-CN": "想再打造一个 Hooper？" },
-  buildAnotherCta: { en: "Build a Hooper", "zh-CN": "Build a Hooper" },
-  moreHoopers: { en: "More Hoopers to Build", "zh-CN": "更多可打造的 Hooper" },
-  buildTarget: { en: "Build Target", "zh-CN": "构建目标" },
-  targetLabel: { en: "Target", "zh-CN": "目标" },
-  actualLabel: { en: "Your Build", "zh-CN": "实际成果" },
-  targetAchieved: { en: "Target Achieved", "zh-CN": "目标达成" },
-  differentResult: { en: "Different Result", "zh-CN": "不同结果" },
-  targetAchievedBody: { en: "You built the archetype you aimed for.", "zh-CN": "你成功打造出了目标球风。" },
-  differentResultBody: { en: "Your skill choices created a different player identity.", "zh-CN": "你的技能选择塑造了另一种球员身份。" },
-  buildAgain: { en: "Build Again", "zh-CN": "再构建一次" },
-  exploreArchetype: { en: "Explore This Archetype", "zh-CN": "查看该球风" },
-  strengthsHeader: { en: "Strengths", "zh-CN": "优势项" },
-  weaknessesHeader: { en: "Weaknesses", "zh-CN": "短板项" },
-  eliteTag: { en: "Elite", "zh-CN": "精英" },
-  holeTag: { en: "Hole", "zh-CN": "薄弱" },
-  linkScoring: { en: "Build a Scoring Hooper", "zh-CN": "打造得分型 Hooper" },
-  linkDefensive: { en: "Build a Defensive Hooper", "zh-CN": "打造防守型 Hooper" },
-  linkPlaymaking: { en: "Build a Playmaking Hooper", "zh-CN": "打造组织型 Hooper" },
-  linkThreePt: { en: "Build a 3PT Hooper", "zh-CN": "打造三分型 Hooper" },
+  legendSecured: { en: "Legend Secured", "zh-CN": "传奇已锁定", fr: "Légende assurée" },
+  yourHooperLegacy: { en: "Your Hooper Legacy", "zh-CN": "你的 Hooper 传奇", fr: "Votre légende Hooper" },
+  loading: { en: "Loading Hooper legacy...", "zh-CN": "正在加载 Hooper 传奇...", fr: "Chargement de la légende Hooper..." },
+  noBuild: { en: "Build a Hooper", "zh-CN": "Build a Hooper", fr: "Build a Hooper" },
+  noBuildDesc: { en: "No Hooper build found here yet. Build your Hooper first, and your legacy card will appear on this page.", "zh-CN": "这里还没有找到 Hooper 构建。先打造你的 Hooper，传奇卡会显示在此页面。", fr: "Aucune build Hooper trouvée ici pour le moment. Créez d'abord votre Hooper, et votre carte de légende apparaîtra sur cette page." },
+  notFound: { en: "Hooper Not Found", "zh-CN": "未找到 Hooper", fr: "Hooper introuvable" },
+  notFoundDesc: { en: "We couldn't find a build with that slug in the vault.", "zh-CN": "在 Vault 中找不到该编号的构建。", fr: "Impossible de trouver une build avec ce slug dans le Vault." },
+  buildAnother: { en: "Build Another", "zh-CN": "重新构建", fr: "Créer un autre" },
+  errorLoading: { en: "Error Loading Legacy", "zh-CN": "加载传奇时出错", fr: "Erreur lors du chargement de la légende" },
+  tryAgain: { en: "Try Again", "zh-CN": "重试", fr: "Réessayer" },
+  ovr: { en: "OVR", "zh-CN": "总评", fr: "OVR" },
+  archetype: { en: "Archetype", "zh-CN": "球风", fr: "Archétype" },
+  fin: { en: "FIN", "zh-CN": "终结", fr: "FIN" },
+  sht: { en: "SHT", "zh-CN": "投射", fr: "TIR" },
+  ply: { en: "PLY", "zh-CN": "组织", fr: "JEU" },
+  def: { en: "DEF", "zh-CN": "防守", fr: "DEF" },
+  legacyStory: { en: "Legacy Story", "zh-CN": "传奇故事", fr: "Histoire de légende" },
+  hofBadges: { en: "Hall of Fame Badges", "zh-CN": "名人堂徽章", fr: "Badges du Hall of Fame" },
+  attributeRadar: { en: "Attribute Radar", "zh-CN": "属性雷达", fr: "Radar des attributs" },
+  noBadges: { en: "No badges earned. Build again for greatness.", "zh-CN": "尚未获得徽章。再次构建，追求卓越。", fr: "Aucun badge obtenu. Reconstruisez pour atteindre la grandeur." },
+  shareLegacy: { en: "Share Legacy", "zh-CN": "分享传奇", fr: "Partager la légende" },
+  emergedAs: { en: "emerged as a", "zh-CN": "成长为一名", fr: "s'est imposé comme un" },
+  blending: { en: "blending the", "zh-CN": "融合了", fr: "alliant l'héritage de" },
+  ofGreatest: { en: "of the greatest to ever play. With a", "zh-CN": "等伟大球员的特质。总评", fr: "parmi les plus grands de tous les temps. Avec un" },
+  statusMark: { en: "OVR rating and", "zh-CN": "分，", fr: "OVR et un statut" },
+  permanentMark: { en: "status, this build leaves a permanent mark on the HooperVault archives.", "zh-CN": "级别，这一构建将在 HooperVault 档案中留下永久印记。", fr: ", cette build laisse une empreinte permanente dans les archives de HooperVault." },
+  seoSubtitle: { en: "Your custom basketball player built from legendary NBA skills.", "zh-CN": "你的自定义篮球球员，由传奇 NBA 技能打造而成。", fr: "Votre joueur de basket personnalisé, construit à partir de skills légendaires NBA." },
+  seoBlockTitle: { en: "Build a Hooper", "zh-CN": "Build a Hooper", fr: "Build a Hooper" },
+  seoBlockP1: { en: "Build a Hooper by combining legendary basketball skills from iconic NBA players. Choose your position, draft legendary players, and steal the skills that define your custom basketball player.", "zh-CN": "通过组合 NBA 标志性传奇球员的篮球技能来 Build a Hooper。选择你的位置，选秀传奇球员，偷师定义你自定义篮球球员的技能。", fr: "Construisez un Hooper en combinant des skills de basket légendaires de joueurs NBA iconiques. Choisissez votre position, draftez des joueurs légendaires et volez les skills qui définissent votre joueur personnalisé." },
+  seoBlockP2: { en: "Every choice changes your Hooper's 13-skill profile. Build a dominant scorer, elite playmaker, defensive specialist, or create a completely unique combination of skills.", "zh-CN": "每个选择都会改变 Hooper 的 13 项技能画像。打造得分霸主、精英组织者、防守专家，或创造完全独特的技能组合。", fr: "Chaque choix modifie le profil de 13 skills de votre Hooper. Créez un scoreur dominant, un meneur d'élite, un spécialiste défensif, ou une combinaison de skills totalement unique." },
+  seoBlockP3: { en: "Once your Hooper is complete, simulate a full NBA season and see how your custom player performs.", "zh-CN": "完成你的 Hooper 后，模拟完整 NBA 赛季，看看你的自定义球员表现如何。", fr: "Une fois votre Hooper terminé, simulez une saison NBA complète et voyez comment votre joueur personnalisé performe." },
+  buildAnotherTitle: { en: "Build Another Hooper", "zh-CN": "再打造一个 Hooper", fr: "Créer un autre Hooper" },
+  buildAnotherDesc: { en: "Want to build another Hooper?", "zh-CN": "想再打造一个 Hooper？", fr: "Envie de créer un autre Hooper ?" },
+  buildAnotherCta: { en: "Build a Hooper", "zh-CN": "Build a Hooper", fr: "Build a Hooper" },
+  moreHoopers: { en: "More Hoopers to Build", "zh-CN": "更多可打造的 Hooper", fr: "Plus de Hoopers à créer" },
+  buildTarget: { en: "Build Target", "zh-CN": "构建目标", fr: "Objectif de build" },
+  targetLabel: { en: "Target", "zh-CN": "目标", fr: "Objectif" },
+  actualLabel: { en: "Your Build", "zh-CN": "实际成果", fr: "Votre build" },
+  targetAchieved: { en: "Target Achieved", "zh-CN": "目标达成", fr: "Objectif atteint" },
+  differentResult: { en: "Different Result", "zh-CN": "不同结果", fr: "Résultat différent" },
+  targetAchievedBody: { en: "You built the archetype you aimed for.", "zh-CN": "你成功打造出了目标球风。", fr: "Vous avez créé l'archétype visé." },
+  differentResultBody: { en: "Your skill choices created a different player identity.", "zh-CN": "你的技能选择塑造了另一种球员身份。", fr: "Vos choix de skills ont créé une identité de joueur différente." },
+  buildAgain: { en: "Build Again", "zh-CN": "再构建一次", fr: "Reconstruire" },
+  exploreArchetype: { en: "Explore This Archetype", "zh-CN": "查看该球风", fr: "Explorer cet archétype" },
+  strengthsHeader: { en: "Strengths", "zh-CN": "优势项", fr: "Points forts" },
+  weaknessesHeader: { en: "Weaknesses", "zh-CN": "短板项", fr: "Points faibles" },
+  eliteTag: { en: "Elite", "zh-CN": "精英", fr: "Élite" },
+  holeTag: { en: "Hole", "zh-CN": "薄弱", fr: "Faible" },
+  linkScoring: { en: "Build a Scoring Hooper", "zh-CN": "打造得分型 Hooper", fr: "Créer un Hooper scoreur" },
+  linkDefensive: { en: "Build a Defensive Hooper", "zh-CN": "打造防守型 Hooper", fr: "Créer un Hooper défensif" },
+  linkPlaymaking: { en: "Build a Playmaking Hooper", "zh-CN": "打造组织型 Hooper", fr: "Créer un Hooper meneur" },
+  linkThreePt: { en: "Build a 3PT Hooper", "zh-CN": "打造三分型 Hooper", fr: "Créer un Hooper à 3 points" },
 } as const;
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
   return UI[key][lang];
 }
 
@@ -284,7 +328,7 @@ function buildAttributesFromHistory(
   return attrs;
 }
 
-export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" | "zh-CN" }) {
+export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" | "zh-CN" | "fr" }) {
   const [data, setData] = useState<HooperApiData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -392,7 +436,7 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
   }, [attributes]);
   const archetypeName = effectiveSimResult?.archetype || computedArchetypeName;
 
-  const archetype = ARCHETYPES.find(a => a.name === archetypeName) || { name: archetypeName, icon: Dices, desc: "A solid foundation with room to grow." };
+  const archetype = ARCHETYPES.find(a => a.name === archetypeName) || { name: archetypeName, icon: Dices };
 
   // Rule-based strengths/weaknesses (lib/build-analysis): thresholds are
   // absolute so the same build always renders the same readout.
@@ -400,7 +444,7 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
   const strengths = useMemo(() => computeStrengths(attrMap), [attrMap]);
   const weaknesses = useMemo(() => computeWeaknesses(attrMap), [attrMap]);
   const attrLabel = (key: keyof AttributeMap) =>
-    lang === "zh-CN" ? ATTRIBUTE_LABELS_ZH[key] : ATTRIBUTE_LABELS[key as Attribute];
+    lang === "zh-CN" ? ATTRIBUTE_LABELS_ZH[key] : lang === "fr" ? ATTRIBUTE_LABELS_FR[key as Attribute] : ATTRIBUTE_LABELS[key as Attribute];
 
   // V2.3: archetype target feedback (Content → Builder entry). Target rides in via
   // ?target=<archetypeId> from /build/preset through simulate; never changes the
@@ -440,8 +484,12 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
     if (typeof document === "undefined") return;
     if (!effectiveSimResult) return;
 
-    const title = `Build a Hooper: ${playerName} — ${overall} OVR ${archetypeName} | HooperVault`;
-    const desc = `Check out this ${overall} OVR ${archetypeName} build in HooperVault. Build a Hooper from legendary NBA skills and simulate a full season.`;
+    const title = lang === "fr"
+      ? `Créez votre Hooper : ${playerName} — ${overall} OVR ${archetypeName} | HooperVault`
+      : `Build a Hooper: ${playerName} — ${overall} OVR ${archetypeName} | HooperVault`;
+    const desc = lang === "fr"
+      ? `Découvrez cette build ${overall} OVR ${archetypeName} sur HooperVault. Créez votre Hooper à partir de skills NBA légendaires et simulez une saison complète.`
+      : `Check out this ${overall} OVR ${archetypeName} build in HooperVault. Build a Hooper from legendary NBA skills and simulate a full season.`;
     const url = typeof window !== "undefined" ? window.location.href : "";
 
     const setMeta = (property: string, content: string) => {
@@ -460,7 +508,7 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
     setMeta("og:url", url);
     setMeta("twitter:title", title);
     setMeta("twitter:description", desc);
-  }, [effectiveSimResult, playerName, overall, archetypeName]);
+  }, [effectiveSimResult, playerName, overall, archetypeName, lang]);
 
   // Analytics: track result view once loaded
   useEffect(() => {
@@ -495,16 +543,16 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
   }, [attributes]);
 
   const badges = useMemo(() => {
-    const list: { name: string; desc: string; icon: React.ComponentType<{ className?: string }> }[] = [];
-    if (overall >= 92) list.push({ name: "Generational Talent", desc: "A once-in-a-generation build.", icon: Crown });
-    if (isChampion) list.push({ name: "NBA Champion", desc: "Won the title in their rookie season.", icon: Trophy });
-    if (attributes.clutch >= 88) list.push({ name: "Clutch Killer", desc: "Raises their game in the biggest moments.", icon: Flame });
-    if (attributes.shooting >= 88 && attributes.mid_range >= 80) list.push({ name: "Shot Creator", desc: "Elite scorer from all three levels.", icon: Star });
-    if (attributes.finishing >= 85 && attributes.dunk >= 80) list.push({ name: "Rim Terror", desc: "Defenses collapse at the rim.", icon: Swords });
-    if (attributes.passing >= 85 && attributes.ball_handle >= 80) list.push({ name: "Floor General", desc: "Dictates the tempo for the whole offense.", icon: Zap });
-    if (attributes.perimeter_defense >= 85 || attributes.interior_defense >= 85) list.push({ name: "Lockdown Defender", desc: "Neutralizes opposing stars.", icon: Shield });
-    if (attributes.block >= 85 && attributes.rebound >= 80) list.push({ name: "Paint Protector", desc: "Anchors the defense inside.", icon: Medal });
-    if (list.length === 0) list.push({ name: "Rising Prospect", desc: "A solid foundation with room to grow.", icon: Dices });
+    const list: { name: string; icon: React.ComponentType<{ className?: string }> }[] = [];
+    if (overall >= 92) list.push({ name: "Generational Talent", icon: Crown });
+    if (isChampion) list.push({ name: "NBA Champion", icon: Trophy });
+    if (attributes.clutch >= 88) list.push({ name: "Clutch Killer", icon: Flame });
+    if (attributes.shooting >= 88 && attributes.mid_range >= 80) list.push({ name: "Shot Creator", icon: Star });
+    if (attributes.finishing >= 85 && attributes.dunk >= 80) list.push({ name: "Rim Terror", icon: Swords });
+    if (attributes.passing >= 85 && attributes.ball_handle >= 80) list.push({ name: "Floor General", icon: Zap });
+    if (attributes.perimeter_defense >= 85 || attributes.interior_defense >= 85) list.push({ name: "Lockdown Defender", icon: Shield });
+    if (attributes.block >= 85 && attributes.rebound >= 80) list.push({ name: "Paint Protector", icon: Medal });
+    if (list.length === 0) list.push({ name: "Rising Prospect", icon: Dices });
     return list.slice(0, 5);
   }, [attributes, overall, isChampion]);
 
@@ -623,7 +671,7 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
             card below keeps its own visual hierarchy. */}
         <div className="max-w-6xl mx-auto pt-4 md:pt-6">
           <h1 className="font-[family-name:var(--font-anton)] text-lg md:text-2xl text-white uppercase tracking-wide">
-            Build a Hooper: {playerName}
+            {lang === "fr" ? "Créez votre Hooper" : "Build a Hooper"}: {playerName}
           </h1>
           <p className="text-[#A8A8B3] text-xs md:text-sm mt-1">{t("seoSubtitle", lang)}</p>
         </div>
@@ -662,7 +710,11 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
                     {position}
                   </span>
                   <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white text-sm">
-                    {mode === "blind" ? "Blind Draft" : mode === "chaos" ? "Chaos Draft" : "Classic Draft"}
+                    {mode === "blind"
+                      ? lang === "fr" ? "Draft aveugle" : "Blind Draft"
+                      : mode === "chaos"
+                      ? lang === "fr" ? "Draft chaos" : "Chaos Draft"
+                      : lang === "fr" ? "Draft classique" : "Classic Draft"}
                   </span>
                   {isChampion && (
                     <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F2CA50]/20 border border-[#F2CA50]/50 text-[#F2CA50] font-bold text-sm">
@@ -816,7 +868,7 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
                     </div>
                     <div>
                       <p className="text-white font-bold text-sm">{badge.name}</p>
-                      <p className="text-[#A8A8B3] text-xs">{badge.desc}</p>
+                      <p className="text-[#A8A8B3] text-xs">{badgeDesc(badge.name, lang)}</p>
                     </div>
                   </div>
                 ))}
@@ -839,11 +891,11 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
           <div className="legendary-card rounded-2xl p-5 md:p-6 mb-6">
             <h2 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase mb-4 flex items-center gap-2">
               <Trophy className="w-4 h-4 text-[#F2CA50]" />
-              Season Stats
+              {lang === "fr" ? "Statistiques de saison" : "Season Stats"}
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
               <div className="bg-[#111317] rounded-xl p-3 text-center border border-white/5">
-                <p className="text-[#A8A8B3] text-xs uppercase tracking-wider mb-1">Record</p>
+                <p className="text-[#A8A8B3] text-xs uppercase tracking-wider mb-1">{lang === "fr" ? "Bilan" : "Record"}</p>
                 <p className="text-white font-bold text-lg">{effectiveSimResult!.season.wins}-{effectiveSimResult!.season.losses}</p>
               </div>
               <div className="bg-[#111317] rounded-xl p-3 text-center border border-white/5">
@@ -870,7 +922,7 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
             <div className="legendary-card rounded-2xl p-5 md:p-6 mb-6">
               <h2 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase mb-4 flex items-center gap-2">
                 <Trophy className="w-4 h-4 text-[#F2CA50]" />
-                Playoff Journey
+                {lang === "fr" ? "Parcours en playoffs" : "Playoff Journey"}
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {effectiveSimResult.playoffs.series.map((series, idx) => (
@@ -880,7 +932,7 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
                       <p className="text-[#F2CA50] font-bold text-sm">{series.round}</p>
                     </div>
                     <p className="text-white font-bold text-sm">{series.result}</p>
-                    <p className="text-[#A8A8B3] text-xs">vs {series.opponent}</p>
+                    <p className="text-[#A8A8B3] text-xs">{lang === "fr" ? "contre" : "vs"} {series.opponent}</p>
                     <p className="text-[#A8A8B3] text-xs mt-1">{series.wins}-{series.losses}</p>
                   </div>
                 ))}
@@ -893,7 +945,7 @@ export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" 
             <Link href={`/${lang}/build/position`}>
               <Button variant="primary">
                 <RefreshCw className="w-4 h-4 mr-2" />
-                Build Another
+                {lang === "fr" ? "Créer un autre" : "Build Another"}
               </Button>
             </Link>
             <Button variant="primary" onClick={handleShare}>

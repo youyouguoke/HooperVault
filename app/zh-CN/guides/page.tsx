@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   keywords: ["hoopervault 指南", "篮球构建指南", "如何打造 hooper", "草拟指南", "篮球模拟器指南"],
   alternates: {
     canonical: "/zh-CN/guides",
-    languages: { en: "/en/guides", "zh-CN": "/zh-CN/guides", "x-default": "/en/guides" },
+    languages: { en: "/en/guides", "zh-CN": "/zh-CN/guides", fr: "/fr/guides", "x-default": "/en/guides" },
   },
   openGraph: {
     type: "website",

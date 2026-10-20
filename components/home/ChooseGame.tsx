@@ -18,10 +18,11 @@ type GameDef = {
   accent: string;
 };
 
-export function ChooseGame({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
+export function ChooseGame({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
   const isZh = lang === "zh-CN";
 
-  const games: GameDef[] = isZh
+  const games: GameDef[] =
+    lang === "zh-CN"
     ? [
         {
           id: "builder",
@@ -43,6 +44,31 @@ export function ChooseGame({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
           description: "每天一道固定种子的选秀题目，所有人解同一道题——提交你的答案，上排行榜对比。",
           cta: "玩今日挑战",
           href: "/zh-CN/challenge",
+          accent: "#FF5E07",
+        },
+      ]
+    : lang === "fr"
+    ? [
+        {
+          id: "builder",
+          icon: Hammer,
+          title: "Créateur de Joueur",
+          tagline: "Créer",
+          steps: [{ label: "Créer" }, { label: "Build votre Hooper" }, { label: "Simuler" }],
+          description: "Draftez des légendes, volez leurs skills et disputez une saison complète de 82 matchs. Votre build, votre héritage.",
+          cta: "Commencer à build",
+          href: "/fr/build/mode",
+          accent: "#F2CA50",
+        },
+        {
+          id: "bucket",
+          icon: Target,
+          title: "Build a Bucket",
+          tagline: "Défi",
+          steps: [{ label: "Défi" }, { label: "Résolvez un problème de scoring" }, { label: "Comparez" }],
+          description: "Un prompt de draft quotidien avec une seed fixe. Tout le monde résout le même puzzle — soumettez votre réponse et comparez sur le classement.",
+          cta: "Jouer au défi du jour",
+          href: "/fr/challenge",
           accent: "#FF5E07",
         },
       ]
@@ -76,10 +102,10 @@ export function ChooseGame({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
       <div className="max-w-5xl mx-auto px-4">
         <div className="text-center mb-8">
           <div className="font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-[0.2em] text-[#F2CA50] mb-2">
-            {isZh ? "选择玩法" : "Choose Your Game"}
+            {isZh ? "选择玩法" : lang === "fr" ? "Choisissez votre jeu" : "Choose Your Game"}
           </div>
           <h2 className="font-[family-name:var(--font-anton)] text-3xl md:text-4xl text-white uppercase tracking-wide">
-            {isZh ? "两种玩法" : "Two Ways to Play"}
+            {isZh ? "两种玩法" : lang === "fr" ? "Deux façons de jouer" : "Two Ways to Play"}
           </h2>
         </div>
         <div className="grid gap-6 md:grid-cols-2">

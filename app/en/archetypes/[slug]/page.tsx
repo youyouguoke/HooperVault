@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       languages: {
         en: `/en/archetypes/${archetype.id}`,
         "zh-CN": `/zh-CN/archetypes/${archetype.id}`,
+        fr: `/fr/archetypes/${archetype.id}`,
         "x-default": `/en/archetypes/${archetype.id}`,
       },
     },

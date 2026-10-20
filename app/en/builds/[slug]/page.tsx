@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       languages: {
         en: `/en/builds/${build.slug}`,
         "zh-CN": `/zh-CN/builds/${build.slug}`,
+        fr: `/fr/builds/${build.slug}`,
         "x-default": `/en/builds/${build.slug}`,
       },
     },

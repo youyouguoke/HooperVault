@@ -42,28 +42,29 @@ type Entry = {
 };
 
 const UI = {
-  title: { en: "Daily Challenge", "zh-CN": "每日挑战" },
-  subtitle: { en: "Every player gets the same seed. Build, simulate 82 games, compete.", "zh-CN": "所有玩家共享同一个种子。构建、模拟82场比赛、一决高下。" },
-  loading: { en: "Loading challenge...", "zh-CN": "正在加载挑战..." },
-  noChallenge: { en: "No challenge today. Check back tomorrow!", "zh-CN": "今天没有挑战，明天再来！" },
-  startChallenge: { en: "Start Challenge", "zh-CN": "开始挑战" },
-  seed: { en: "Seed", "zh-CN": "种子" },
-  playersJoined: { en: "Players Joined", "zh-CN": "已参与" },
-  podium: { en: "Today's Podium", "zh-CN": "今日领奖台" },
-  noEntries: { en: "No entries yet. Be the first!", "zh-CN": "暂无提交，成为第一个！" },
-  rank: { en: "Rank", "zh-CN": "排名" },
-  score: { en: "Score", "zh-CN": "分数" },
-  record: { en: "Record", "zh-CN": "战绩" },
-  champion: { en: "Champion", "zh-CN": "冠军" },
-  remaining: { en: "Remaining", "zh-CN": "剩余时间" },
-  today: { en: "Today's Challenge", "zh-CN": "今日挑战" },
-  dynastyBuilder: { en: "Dynasty Builder", "zh-CN": "王朝建造者" },
-  seedLocked: { en: "Seed Locked", "zh-CN": "种子锁定" },
-  simulationRequired: { en: "82-Game Simulation Required", "zh-CN": "需要模拟82场比赛" },
-  simulationDesc: { en: "Build quality is proven through full season simulation.", "zh-CN": "构建质量通过完整赛季模拟来验证。" },
+  title: { en: "Daily Challenge", "zh-CN": "每日挑战", fr: "Défi quotidien" },
+  subtitle: { en: "Every player gets the same seed. Build, simulate 82 games, compete.", "zh-CN": "所有玩家共享同一个种子。构建、模拟82场比赛、一决高下。", fr: "Chaque joueur reçoit la même seed. Buildez, simulez 82 matchs, rivalisez." },
+  loading: { en: "Loading challenge...", "zh-CN": "正在加载挑战...", fr: "Chargement du défi..." },
+  noChallenge: { en: "No challenge today. Check back tomorrow!", "zh-CN": "今天没有挑战，明天再来！", fr: "Pas de défi aujourd'hui. Revenez demain !" },
+  startChallenge: { en: "Start Challenge", "zh-CN": "开始挑战", fr: "Commencer le défi" },
+  seed: { en: "Seed", "zh-CN": "种子", fr: "Seed" },
+  playersJoined: { en: "Players Joined", "zh-CN": "已参与", fr: "Joueurs inscrits" },
+  podium: { en: "Today's Podium", "zh-CN": "今日领奖台", fr: "Podium du jour" },
+  noEntries: { en: "No entries yet. Be the first!", "zh-CN": "暂无提交，成为第一个！", fr: "Pas encore de participations. Soyez le premier !" },
+  rank: { en: "Rank", "zh-CN": "排名", fr: "Rang" },
+  score: { en: "Score", "zh-CN": "分数", fr: "Score" },
+  record: { en: "Record", "zh-CN": "战绩", fr: "Bilan" },
+  champion: { en: "Champion", "zh-CN": "冠军", fr: "Champion" },
+  remaining: { en: "Remaining", "zh-CN": "剩余时间", fr: "Restant" },
+  today: { en: "Today's Challenge", "zh-CN": "今日挑战", fr: "Défi du jour" },
+  dynastyBuilder: { en: "Dynasty Builder", "zh-CN": "王朝建造者", fr: "Bâtisseur de dynastie" },
+  seedLocked: { en: "Seed Locked", "zh-CN": "种子锁定", fr: "Seed verrouillée" },
+  simulationRequired: { en: "82-Game Simulation Required", "zh-CN": "需要模拟82场比赛", fr: "Simulation de 82 matchs requise" },
+  simulationDesc: { en: "Build quality is proven through full season simulation.", "zh-CN": "构建质量通过完整赛季模拟来验证。", fr: "La qualité du build est prouvée par la simulation complète de la saison." },
+  newChallengeDaily: { en: "Build, simulate, compete. New challenge every day.", "zh-CN": "构建、模拟、竞争。每天一个新挑战。", fr: "Buildez, simulez, rivalisez. Nouveau défi chaque jour." },
 } as const;
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
   return UI[key][lang];
 }
 
@@ -164,7 +165,7 @@ function formatTime(ms: number): string {
   return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
 }
 
-export function Challenge({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
+export function Challenge({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [total, setTotal] = useState(0);
@@ -424,7 +425,7 @@ export function Challenge({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
               {[
                 { title: t("seedLocked", lang), body: t("subtitle", lang) },
                 { title: t("simulationRequired", lang), body: t("simulationDesc", lang) },
-                { title: t("dynastyBuilder", lang), body: "Build, simulate, compete. New challenge every day." },
+                { title: t("dynastyBuilder", lang), body: t("newChallengeDaily", lang) },
               ].map((item) => (
                 <div key={item.title} className="glass-card rounded-xl p-6">
                   <h3 className="font-[family-name:var(--font-space-grotesk)] text-sm uppercase tracking-wider text-[#F2CA50] mb-2">{item.title}</h3>

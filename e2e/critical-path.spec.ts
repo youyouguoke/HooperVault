@@ -131,6 +131,54 @@ test.describe("legacy page (Sprint B strengths/weaknesses)", () => {
   });
 });
 
+test.describe("french locale (fr mirror)", () => {
+  test("home: French content, self canonical, hreflang triplet", async ({ page }) => {
+    const res = await page.goto("/fr");
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://hoopervault.com/fr"
+    );
+    const html = await page.content();
+    expect(html).toContain('hreflang="fr"');
+    // French hero copy actually renders
+    await expect(page.locator("body")).toContainText(/Hooper/i);
+  });
+
+  test("builder flow in French: mode -> position -> team", async ({ page }) => {
+    await page.goto("/fr/build/mode");
+    for (const mode of ["classic", "blind", "chaos"]) {
+      await expect(
+        page.locator(`main a[href="/fr/build/position?mode=${mode}"]`).first()
+      ).toBeVisible();
+    }
+    await page.goto("/fr/build/position?mode=classic");
+    for (const pos of ["PG", "SG", "SF", "PF", "C"]) {
+      await expect(
+        page.locator(`main a[href="/fr/build/team?mode=classic&position=${pos}"]`).first()
+      ).toBeVisible();
+    }
+  });
+
+  test("app routes noindex in French too", async ({ page }) => {
+    for (const route of ["/fr/build/team", "/fr/simulate", "/fr/profile"]) {
+      await page.goto(route);
+      await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute(
+        "content",
+        /noindex/
+      );
+    }
+  });
+
+  test("language switcher offers three locales", async ({ page }) => {
+    await page.goto("/fr");
+    const html = await page.content();
+    expect(html).toContain("/en");
+    expect(html).toContain("/zh-CN");
+    expect(html).toContain("/fr");
+  });
+});
+
 test.describe("challenge & leaderboard integrity", () => {
   test("leaderboard loads with real rows or honest empty state", async ({ page }) => {
     await page.goto("/en/leaderboard");

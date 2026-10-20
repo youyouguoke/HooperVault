@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   alternates: {
     canonical: "/zh-CN/build/draft",
-    languages: { en: "/en/build/draft", "zh-CN": "/zh-CN/build/draft", "x-default": "/en/build/draft" },
+    languages: {en: "/en/build/draft", "zh-CN": "/zh-CN/build/draft", fr: "/fr/build/draft", "x-default": "/en/build/draft"},
   },
   robots: { index: false, follow: true },
 };

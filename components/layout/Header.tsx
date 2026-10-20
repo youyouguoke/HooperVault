@@ -8,17 +8,22 @@ import { Button } from "@/components/ui/Button";
 import { Menu, X, Globe, ChevronDown, LogOut, User } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
 
-function useLang() {
+type Lang = "en" | "zh-CN" | "fr";
+
+function useLang(): Lang {
   const pathname = usePathname();
-  return pathname?.startsWith("/zh-CN") ? "zh-CN" : "en";
+  if (pathname?.startsWith("/zh-CN")) return "zh-CN";
+  if (pathname?.startsWith("/fr")) return "fr";
+  return "en";
 }
 
-function localizedHref(path: string, lang: "en" | "zh-CN") {
-  if (path.startsWith("/en/") || path === "/en") {
-    return lang === "zh-CN" ? path.replace(/^\/en/, "/zh-CN") : path;
-  }
-  if (path.startsWith("/zh-CN/") || path === "/zh-CN") {
-    return lang === "en" ? path.replace(/^\/zh-CN/, "/en") : path;
+const LOCALES: Lang[] = ["en", "zh-CN", "fr"];
+
+function localizedHref(path: string, lang: Lang) {
+  for (const locale of LOCALES) {
+    if (path === `/${locale}` || path.startsWith(`/${locale}/`)) {
+      return path.replace(/^\/(en|zh-CN|fr)/, `/${lang}`);
+    }
   }
   return path;
 }
@@ -41,8 +46,9 @@ const UI = {
       ],
     },
     cta: "Start Building",
-    switchLang: "EN",
-    switchLabel: "Switch to 中文",
+    profile: "Profile",
+    signIn: "Sign In",
+    signOut: "Sign Out",
   },
   "zh-CN": {
     nav: [
@@ -61,12 +67,34 @@ const UI = {
       ],
     },
     cta: "开始构建",
-    switchLang: "中文",
-    switchLabel: "Switch to English",
+    profile: "个人资料",
+    signIn: "登录",
+    signOut: "退出登录",
+  },
+  fr: {
+    nav: [
+      { href: "/fr/build/mode", label: "Constructeur" },
+      { href: "/fr/leaderboard", label: "Classement" },
+      { href: "/fr/challenge", label: "Défi quotidien" },
+    ],
+    explore: {
+      label: "Explorer",
+      items: [
+        { href: "/fr/guides", label: "Guides" },
+        { href: "/fr/builds", label: "Guides de build" },
+        { href: "/fr/archetypes", label: "Archétypes" },
+        { href: "/fr/legends", label: "Compétences de légende" },
+        { href: "/fr/about", label: "À propos" },
+      ],
+    },
+    cta: "Commencer à créer",
+    profile: "Profil",
+    signIn: "Se connecter",
+    signOut: "Se déconnecter",
   },
 };
 
-function ExploreDropdown({ lang }: { lang: "en" | "zh-CN" }) {
+function ExploreDropdown({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   const ui = UI[lang];
 
@@ -98,9 +126,10 @@ function ExploreDropdown({ lang }: { lang: "en" | "zh-CN" }) {
   );
 }
 
-function UserMenu({ lang }: { lang: "en" | "zh-CN" }) {
+function UserMenu({ lang }: { lang: Lang }) {
   const { user, loading, signOut } = useAuth();
   const [open, setOpen] = useState(false);
+  const ui = UI[lang];
 
   if (loading) return null;
 
@@ -111,7 +140,7 @@ function UserMenu({ lang }: { lang: "en" | "zh-CN" }) {
         className="flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 hover:from-amber-400 hover:via-orange-400 hover:to-orange-500 transition-all px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm hover:shadow-md"
       >
         <GoogleIcon className="w-4 h-4" />
-        <span>SIGN IN</span>
+        <span>{ui.signIn}</span>
       </a>
     );
   }
@@ -137,19 +166,19 @@ function UserMenu({ lang }: { lang: "en" | "zh-CN" }) {
       {open && (
         <div className="absolute right-0 mt-2 w-44 rounded-xl border border-white/10 bg-[#111317]/95 backdrop-blur-xl p-2 shadow-xl z-50">
           <Link
-            href={lang === "zh-CN" ? "/zh-CN/profile" : "/en/profile"}
+            href={`/${lang}/profile`}
             onClick={() => setOpen(false)}
             className="w-full flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#A8A8B3] hover:bg-white/5 hover:text-white transition-colors"
           >
             <User className="h-4 w-4" />
-            {lang === "zh-CN" ? "个人资料" : "Profile"}
+            {ui.profile}
           </Link>
           <button
             onClick={() => { setOpen(false); signOut(); }}
             className="w-full flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#A8A8B3] hover:bg-white/5 hover:text-white transition-colors"
           >
             <LogOut className="h-4 w-4" />
-            {lang === "zh-CN" ? "退出登录" : "Sign Out"}
+            {ui.signOut}
           </button>
         </div>
       )}
@@ -169,13 +198,56 @@ function GoogleIcon({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
+const LANG_OPTIONS: { id: Lang; label: string }[] = [
+  { id: "en", label: "EN" },
+  { id: "zh-CN", label: "中文" },
+  { id: "fr", label: "FR" },
+];
+
+function LangSwitcher({ lang, pathname }: { lang: Lang; pathname: string }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="relative" onMouseLeave={() => setOpen(false)}>
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-[#A8A8B3] transition-colors hover:bg-white/5 hover:text-white"
+        aria-label="Language"
+      >
+        <Globe className="h-4 w-4" />
+        <span>{LANG_OPTIONS.find((l) => l.id === lang)?.label}</span>
+        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <div className="absolute right-0 top-full pt-2 w-32 z-50">
+          <div className="rounded-xl border border-white/10 bg-[#111317]/95 backdrop-blur-xl p-1.5 shadow-xl">
+            {LANG_OPTIONS.map((l) => (
+              <Link
+                key={l.id}
+                href={localizedHref(pathname, l.id)}
+                onClick={() => setOpen(false)}
+                className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
+                  l.id === lang
+                    ? "bg-[#F2CA50]/10 font-semibold text-[#F2CA50]"
+                    : "text-[#A8A8B3] hover:bg-white/5 hover:text-white"
+                }`}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const lang = useLang();
-  const otherLang = lang === "zh-CN" ? "en" : "zh-CN";
   const ui = UI[lang];
-  const homeHref = lang === "zh-CN" ? "/zh-CN" : "/en";
-  const switchHref = localizedHref(usePathname() || "/en", otherLang);
+  const pathname = usePathname() || "/en";
+  const homeHref = `/${lang}`;
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/8 bg-[#0B0B12]/80 backdrop-blur-xl">
@@ -211,13 +283,7 @@ export function Header() {
             <Button asChild size="sm">
               <Link href={ui.nav[0].href}>{ui.cta}</Link>
             </Button>
-            <Link
-              href={switchHref}
-              className="flex items-center gap-1.5 text-sm font-medium text-[#A8A8B3] transition-colors hover:text-white"
-            >
-              <Globe className="h-4 w-4" />
-              <span>{ui.switchLang}</span>
-            </Link>
+            <LangSwitcher lang={lang} pathname={pathname} />
             <UserMenu lang={lang} />
           </div>
 
@@ -266,14 +332,22 @@ export function Header() {
                     {ui.cta}
                   </Link>
                 </Button>
-                <Link
-                  href={switchHref}
-                  className="flex items-center justify-center gap-2 text-sm font-medium text-[#A8A8B3]"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <Globe className="h-4 w-4" />
-                  <span>{ui.switchLabel}</span>
-                </Link>
+                <div className="flex items-center justify-center gap-2">
+                  {LANG_OPTIONS.map((l) => (
+                    <Link
+                      key={l.id}
+                      href={localizedHref(pathname, l.id)}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex-1 rounded-lg border px-3 py-2 text-center text-sm font-semibold transition-colors ${
+                        l.id === lang
+                          ? "border-[#F2CA50]/50 bg-[#F2CA50]/10 text-[#F2CA50]"
+                          : "border-white/10 text-[#A8A8B3] hover:bg-white/5 hover:text-white"
+                      }`}
+                    >
+                      {l.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
             </nav>
           </Container>

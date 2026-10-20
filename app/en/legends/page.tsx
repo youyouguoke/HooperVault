@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     languages: {
       en: "/en/legends",
       "zh-CN": "/zh-CN/legends",
+      fr: "/fr/legends",
       "x-default": "/en/legends",
     },
   },

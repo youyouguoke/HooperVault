@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     languages: {
       en: "/en",
       "zh-CN": "/zh-CN",
+      fr: "/fr",
       "x-default": "/en",
     },
   },

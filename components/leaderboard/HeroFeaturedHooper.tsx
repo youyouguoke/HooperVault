@@ -57,23 +57,28 @@ function displayName(h: HeroHooper): string {
   return h.slug.split("-")[0].toUpperCase() + " Builder";
 }
 
-const POSITIONS: Record<string, { en: string; zh: string }> = {
-  pg: { en: "Point Guard", zh: "控球后卫" },
-  sg: { en: "Shooting Guard", zh: "得分后卫" },
-  sf: { en: "Small Forward", zh: "小前锋" },
-  pf: { en: "Power Forward", zh: "大前锋" },
-  c: { en: "Center", zh: "中锋" },
+const POSITIONS: Record<string, { en: string; zh: string; fr: string }> = {
+  pg: { en: "Point Guard", zh: "控球后卫", fr: "Meneur" },
+  sg: { en: "Shooting Guard", zh: "得分后卫", fr: "Arrière" },
+  sf: { en: "Small Forward", zh: "小前锋", fr: "Ailier" },
+  pf: { en: "Power Forward", zh: "大前锋", fr: "Ailier fort" },
+  c: { en: "Center", zh: "中锋", fr: "Pivot" },
 };
 
-function getTier(overall: number, isZh: boolean): { label: string; color: string } {
-  if (overall >= 95) return { label: isZh ? "传奇级别" : "Legendary Tier", color: "#F2CA50" };
-  if (overall >= 90) return { label: isZh ? "精英级别" : "Elite Tier", color: "#6CB9FF" };
-  if (overall >= 80) return { label: isZh ? "球星级别" : "Star Tier", color: "#FF5E07" };
-  return { label: isZh ? "潜力新星" : "Rising", color: "#A8A8B3" };
+function pickLang(lang: "en" | "zh-CN" | "fr"): "en" | "zh" | "fr" {
+  return lang === "zh-CN" ? "zh" : lang;
 }
 
-export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
-  const isZh = lang === "zh-CN";
+function getTier(overall: number, lang: "en" | "zh-CN" | "fr"): { label: string; color: string } {
+  const L = pickLang(lang);
+  if (overall >= 95) return { label: { zh: "传奇级别", fr: "Palier Légendaire", en: "Legendary Tier" }[L], color: "#F2CA50" };
+  if (overall >= 90) return { label: { zh: "精英级别", fr: "Palier Élite", en: "Elite Tier" }[L], color: "#6CB9FF" };
+  if (overall >= 80) return { label: { zh: "球星级别", fr: "Palier Star", en: "Star Tier" }[L], color: "#FF5E07" };
+  return { label: { zh: "潜力新星", fr: "En ascension", en: "Rising" }[L], color: "#A8A8B3" };
+}
+
+export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
+  const L = pickLang(lang);
   const [hooper, setHooper] = useState<HeroHooper | null>(null);
 
   useEffect(() => {
@@ -115,8 +120,8 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
     );
   }
 
-  const tier = getTier(hooper.overall, isZh);
-  const pos = POSITIONS[hooper.position?.toLowerCase()] || { en: hooper.position, zh: hooper.position };
+  const tier = getTier(hooper.overall, lang);
+  const pos = POSITIONS[hooper.position?.toLowerCase()] || { en: hooper.position, zh: hooper.position, fr: hooper.position };
   const record =
     hooper.season_wins != null && hooper.season_losses != null
       ? `${hooper.season_wins}-${hooper.season_losses}`
@@ -127,7 +132,13 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
       href={`/${lang}/hooper?slug=${hooper.slug}`}
       prefetch={false}
       className={`${wrapperClasses} block group`}
-      aria-label={isZh ? `查看 ${displayName(hooper)} 的传奇生涯` : `View ${displayName(hooper)}'s legacy`}
+      aria-label={
+        L === "zh"
+          ? `查看 ${displayName(hooper)} 的传奇生涯`
+          : L === "fr"
+            ? `Voir l'héritage de ${displayName(hooper)}`
+            : `View ${displayName(hooper)}'s legacy`
+      }
       onClick={() => trackEvent("featured_hooper_click", { slug: hooper.slug, overall: hooper.overall, lang })}
     >
       <div className="relative h-80 rounded-lg overflow-hidden mb-4 border border-white/10 bg-gradient-to-br from-[#333539] to-[#1a1c20]">
@@ -144,7 +155,7 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
         {hooper.championship ? (
           <div className="absolute top-4 left-4 flex items-center gap-1.5 bg-[#F2CA50]/90 text-[#0B0B12] font-[family-name:var(--font-space-grotesk)] text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded">
             <Trophy className="h-3.5 w-3.5" />
-            {isZh ? "总冠军" : "Champion"}
+            {L === "zh" ? "总冠军" : L === "fr" ? "Champion" : "Champion"}
           </div>
         ) : null}
       </div>
@@ -155,7 +166,7 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
           </h3>
           <div className="flex items-center gap-2 mt-1 flex-wrap">
             <span className="bg-[#333539] text-[#D0C5AF] font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded">
-              {isZh ? pos.zh : pos.en}
+              {L === "zh" ? pos.zh : L === "fr" ? pos.fr : pos.en}
             </span>
             <span className="bg-[#333539] text-[#D0C5AF] font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-wider px-2 py-1 rounded">
               {hooper.archetype}
@@ -170,23 +181,23 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
         </div>
         <div className="grid grid-cols-3 gap-2 pt-4 border-t border-white/10">
           <div className="bg-[#1a1c20] p-2 rounded flex flex-col items-center">
-            <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-wider text-[#A8A8B3]">{isZh ? "战绩" : "Record"}</span>
+            <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-wider text-[#A8A8B3]">{L === "zh" ? "战绩" : L === "fr" ? "Bilan" : "Record"}</span>
             <span className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-[#6CB9FF]">{record}</span>
           </div>
           <div className="bg-[#1a1c20] p-2 rounded flex flex-col items-center">
-            <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-wider text-[#A8A8B3]">{isZh ? "场均得分" : "PPG"}</span>
+            <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-wider text-[#A8A8B3]">{L === "zh" ? "场均得分" : L === "fr" ? "PTS/M" : "PPG"}</span>
             <span className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-[#F2CA50]">{hooper.ppg ?? "—"}</span>
           </div>
           <div className="bg-[#1a1c20] p-2 rounded flex flex-col items-center">
-            <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-wider text-[#A8A8B3]">{isZh ? "冠军" : "Title"}</span>
+            <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-wider text-[#A8A8B3]">{L === "zh" ? "冠军" : L === "fr" ? "Titre" : "Title"}</span>
             <span className="font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-[#F2CA50]">
-              {hooper.championship ? (isZh ? "是" : "Yes") : "—"}
+              {hooper.championship ? (L === "zh" ? "是" : L === "fr" ? "Oui" : "Yes") : "—"}
             </span>
           </div>
         </div>
         <div className="pt-1 text-center">
           <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#F2CA50] uppercase tracking-wider">
-            {isZh ? "查看传奇生涯" : "View Legacy"}
+            {L === "zh" ? "查看传奇生涯" : L === "fr" ? "Voir l'héritage" : "View Legacy"}
             <Trophy className="h-4 w-4" />
           </span>
         </div>

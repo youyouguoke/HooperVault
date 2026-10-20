@@ -67,25 +67,25 @@ type ShareModalProps = {
   legacyStory?: string;
   customImage?: string | null;
   shareUrl?: string;
-  lang?: "en" | "zh-CN";
+  lang?: "en" | "zh-CN" | "fr";
   cardRef?: React.RefObject<HTMLDivElement | null>;
 };
 
 const UI = {
-  title: { en: "Share Your Legacy", "zh-CN": "分享你的传奇" },
-  copyLink: { en: "Copy Link", "zh-CN": "复制链接" },
-  copied: { en: "Copied!", "zh-CN": "已复制!" },
-  twitter: { en: "Share on X", "zh-CN": "分享到 X" },
-  reddit: { en: "Share on Reddit", "zh-CN": "分享到 Reddit" },
-  discord: { en: "Copy for Discord", "zh-CN": "复制到 Discord" },
-  wechat: { en: "Share to WeChat", "zh-CN": "转发到微信" },
-  wechatHint: { en: "Text copied, paste in WeChat", "zh-CN": "已复制，去微信粘贴发送" },
-  download: { en: "Download Image", "zh-CN": "下载图片" },
-  downloading: { en: "Generating...", "zh-CN": "生成中..." },
-  close: { en: "Close", "zh-CN": "关闭" },
+  title: { en: "Share Your Legacy", "zh-CN": "分享你的传奇", fr: "Partagez votre légende" },
+  copyLink: { en: "Copy Link", "zh-CN": "复制链接", fr: "Copier le lien" },
+  copied: { en: "Copied!", "zh-CN": "已复制!", fr: "Copié !" },
+  twitter: { en: "Share on X", "zh-CN": "分享到 X", fr: "Partager sur X" },
+  reddit: { en: "Share on Reddit", "zh-CN": "分享到 Reddit", fr: "Partager sur Reddit" },
+  discord: { en: "Copy for Discord", "zh-CN": "复制到 Discord", fr: "Copier pour Discord" },
+  wechat: { en: "Share to WeChat", "zh-CN": "转发到微信", fr: "Partager sur WeChat" },
+  wechatHint: { en: "Text copied, paste in WeChat", "zh-CN": "已复制，去微信粘贴发送", fr: "Texte copié, collez dans WeChat" },
+  download: { en: "Download Image", "zh-CN": "下载图片", fr: "Télécharger l'image" },
+  downloading: { en: "Generating...", "zh-CN": "生成中...", fr: "Génération..." },
+  close: { en: "Close", "zh-CN": "关闭", fr: "Fermer" },
 };
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
   return UI[key][lang];
 }
 
@@ -198,6 +198,8 @@ export function ShareModal({
 
   const shareText = lang === "zh-CN"
     ? `我在 HooperVault 打造了一名 ${overall} OVR 的${archetype}！${stats?.ppg ? ` 场均${stats.ppg}分` : ""}${champion ? " 🏆 冠军" : ""} 来挑战我吧 👉 ${url}`
+    : lang === "fr"
+    ? `J'ai créé un ${archetype} ${overall} OVR sur HooperVault !${stats?.ppg ? ` ${stats.ppg} pts/match` : ""}${champion ? " 🏆 Champion" : ""} Saurez-vous faire mieux ? 👉 ${url}`
     : `I built a ${overall} OVR ${archetype} in HooperVault!${stats?.ppg ? ` ${stats.ppg} PPG` : ""}${champion ? " 🏆 Champion" : ""} Can you beat mine? 👉 ${url}`;
 
   const discordText = `🏀 **HooperVault** — ${playerName}\n\n⭐ ${overall} OVR · ${archetype}${stats?.ppg ? `\n📊 ${stats.ppg} PPG · ${stats.rpg} RPG · ${stats.apg} APG` : ""}${champion ? "\n🏆 **NBA Champion**" : ""}${awards.length > 0 ? `\n🎖️ ${awards.join(" · ")}` : ""}\n\n🔗 ${url}`;
@@ -232,6 +234,8 @@ export function ShareModal({
 
   const redditTitle = lang === "zh-CN"
     ? `${overall} OVR ${archetype} — 我在 HooperVault 打造的传奇球员`
+    : lang === "fr"
+    ? `${overall} OVR ${archetype} — Ma légende HooperVault`
     : `${overall} OVR ${archetype} — My HooperVault Legacy Build`;
 
   const redditBody = lang === "zh-CN"
@@ -257,6 +261,31 @@ export function ShareModal({
           .join(" · ")}` : null,
         "",
         "来 HooperVault 打造你的传奇球员，看你能走多远！",
+        "🔗 hoopervault.com",
+      ].filter(Boolean).join("\n")
+    : lang === "fr"
+    ? [
+        `🏀 **${playerName}** — ${position ? `${position} · ` : ""}${overall} OVR · Niveau ${tier}`,
+        "",
+        season ? `📊 **Bilan de saison :** ${season.wins}V-${season.losses}D` : null,
+        season ? `   ${season.ppg} PPG · ${season.rpg} RPG · ${season.apg} APG` : null,
+        playoffs?.qualified ? `🏀 **Seed playoffs :** #${playoffs.seed}` : null,
+        playoffs?.series && playoffs.series.length > 0
+          ? playoffs.series.map(s => {
+              const emoji = s.round === "NBA Finals" ? "🏆" : s.round === "Conference Finals" ? "⚡" : s.round === "Conference Semifinals" ? "🔥" : "🏀";
+              return `   ${emoji} ${s.round} : ${s.wins}-${s.losses} vs ${s.opponent} (${s.result === "W" ? "V" : "D"})`;
+            }).join("\n")
+          : null,
+        champion ? "\n🏆 **Champion NBA !**" : null,
+        awards.length > 0 ? `\n🎖️ ${awards.join(" · ")}` : null,
+        "",
+        attributes ? `Points forts : ${Object.entries(attributes)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3)
+          .map(([k, v]) => `${ATTR_LABELS[k] || k.toUpperCase()} ${v}`)
+          .join(" · ")}` : null,
+        "",
+        "Créez votre propre légende sur HooperVault — jusqu'où ira votre build ?",
         "🔗 hoopervault.com",
       ].filter(Boolean).join("\n")
     : [
@@ -287,8 +316,10 @@ export function ShareModal({
   const [redditGuide, setRedditGuide] = useState(false);
 
   const wechatText = lang === "zh-CN"
-    ? `🏀 HooperVault — ${playerName}\n\n⭐ ${overall} OVR · ${archetype}${stats?.ppg ? `\n📊 ${stats.ppg} PPG · ${stats.rpg} RPG · ${stats.apg} APG` : ""}${champion ? "\n🏆 NBA Champion" : ""}${awards.length > 0 ? `\n🎖️ ${awards.join(" · ")}` : ""}\n\n🔗 ${url}`
-    : `🏀 HooperVault — ${playerName}\n\n⭐ ${overall} OVR · ${archetype}${stats?.ppg ? `\n📊 ${stats.ppg} PPG · ${stats.rpg} RPG · ${stats.apg} APG` : ""}${champion ? "\n🏆 NBA Champion" : ""}\n\n🔗 ${url}`;
+    ? `🏀 HooperVault — ${playerName}\n\n⭐ ${overall} OVR · ${archetype}${stats?.ppg ? `\n📊 ${stats.ppg} PPG · ${stats.rpg} RPG · ${stats.apg} APG` : ""}${champion ? `\n🏆 NBA Champion` : ""}${awards.length > 0 ? `\n🎖️ ${awards.join(" · ")}` : ""}\n\n🔗 ${url}`
+    : lang === "fr"
+    ? `🏀 HooperVault — ${playerName}\n\n⭐ ${overall} OVR · ${archetype}${stats?.ppg ? `\n📊 ${stats.ppg} PPG · ${stats.rpg} RPG · ${stats.apg} APG` : ""}${champion ? `\n🏆 Champion NBA` : ""}${awards.length > 0 ? `\n🎖️ ${awards.join(" · ")}` : ""}\n\n🔗 ${url}`
+    : `🏀 HooperVault — ${playerName}\n\n⭐ ${overall} OVR · ${archetype}${stats?.ppg ? `\n📊 ${stats.ppg} PPG · ${stats.rpg} RPG · ${stats.apg} APG` : ""}${champion ? `\n🏆 NBA Champion` : ""}\n\n🔗 ${url}`;
 
   const handleWechat = useCallback(async () => {
     try {
@@ -813,7 +844,7 @@ export function ShareModal({
             <div>
               <div className="text-white text-sm font-medium">{t("twitter", lang)}</div>
               <div className="text-[10px] text-[#A8A8B3] mt-0.5">
-                {lang === "zh-CN" ? "发布到你的 X 时间线" : "Post to your X timeline"}
+                {lang === "zh-CN" ? "发布到你的 X 时间线" : lang === "fr" ? "Publiez sur votre fil X" : "Post to your X timeline"}
               </div>
             </div>
           </button>
@@ -829,7 +860,7 @@ export function ShareModal({
             <div>
               <div className="text-white text-sm font-medium">{copiedDiscord ? t("copied", lang) : t("discord", lang)}</div>
               <div className="text-[10px] text-[#A8A8B3] mt-0.5">
-                {lang === "zh-CN" ? "复制格式化文本到 Discord" : "Copy formatted text for Discord"}
+                {lang === "zh-CN" ? "复制格式化文本到 Discord" : lang === "fr" ? "Copiez le texte formaté pour Discord" : "Copy formatted text for Discord"}
               </div>
             </div>
           </button>
@@ -845,7 +876,7 @@ export function ShareModal({
             <div>
               <div className="text-white text-sm font-medium">{t("reddit", lang)}</div>
               <div className="text-[10px] text-[#A8A8B3] mt-0.5">
-                {lang === "zh-CN" ? "发布到 r/basketball 等社区" : "Post to r/basketball and more"}
+                {lang === "zh-CN" ? "发布到 r/basketball 等社区" : lang === "fr" ? "Publiez sur r/basketball et plus" : "Post to r/basketball and more"}
               </div>
             </div>
           </button>
@@ -860,9 +891,9 @@ export function ShareModal({
               {copiedWechat ? <Check className="h-5 w-5 text-green-400" /> : <WechatIcon className="h-5 w-5 text-[#07C160]" />}
             </div>
             <div>
-              <div className="text-white text-sm font-medium">{lang === "zh-CN" ? "发给微信好友" : "Share to WeChat Chat"}</div>
+              <div className="text-white text-sm font-medium">{lang === "zh-CN" ? "发给微信好友" : lang === "fr" ? "Partager en conversation WeChat" : "Share to WeChat Chat"}</div>
               <div className="text-[10px] text-[#A8A8B3] mt-0.5">
-                {lang === "zh-CN" ? "自动下载图片并复制文字" : "Auto-download image + copy text"}
+                {lang === "zh-CN" ? "自动下载图片并复制文字" : lang === "fr" ? "Télécharge l'image et copie le texte automatiquement" : "Auto-download image + copy text"}
               </div>
             </div>
           </button>
@@ -881,9 +912,9 @@ export function ShareModal({
               </svg>
             </div>
             <div>
-              <div className="text-white text-sm font-medium">{lang === "zh-CN" ? "分享到朋友圈" : "Share to Moments"}</div>
+              <div className="text-white text-sm font-medium">{lang === "zh-CN" ? "分享到朋友圈" : lang === "fr" ? "Partager sur Moments" : "Share to Moments"}</div>
               <div className="text-[10px] text-[#A8A8B3] mt-0.5">
-                {lang === "zh-CN" ? "生成方形卡片图，保存后发朋友圈" : "Square card image for Moments"}
+                {lang === "zh-CN" ? "生成方形卡片图，保存后发朋友圈" : lang === "fr" ? "Image carrée pour Moments" : "Square card image for Moments"}
               </div>
             </div>
           </button>
@@ -910,8 +941,8 @@ export function ShareModal({
             <div className="flex items-center justify-between mb-3">
               <h4 className="text-sm font-bold text-[#07C160]">
                 {wechatGuide === "chat"
-                  ? (lang === "zh-CN" ? "📱 图片已下载，文字已复制" : "📱 Image saved, text copied")
-                  : (lang === "zh-CN" ? "📱 方形卡片图已下载" : "📱 Square card image saved")
+                  ? (lang === "zh-CN" ? "📱 图片已下载，文字已复制" : lang === "fr" ? "📱 Image enregistrée, texte copié" : "📱 Image saved, text copied")
+                  : (lang === "zh-CN" ? "📱 方形卡片图已下载" : lang === "fr" ? "📱 Image carrée enregistrée" : "📱 Square card image saved")
                 }
               </h4>
               <button onClick={() => setWechatGuide(null)} className="text-[#A8A8B3] hover:text-white">
@@ -920,17 +951,17 @@ export function ShareModal({
             </div>
             {wechatGuide === "chat" ? (
               <ol className="text-xs text-[#A8A8B3] space-y-1.5 list-decimal list-inside">
-                <li>{lang === "zh-CN" ? "打开微信，进入聊天" : "Open WeChat, go to a chat"}</li>
-                <li>{lang === "zh-CN" ? "长按输入框 → 粘贴文字" : "Long press input → Paste text"}</li>
-                <li>{lang === "zh-CN" ? "点击 + → 相册 → 选择刚下载的图片" : "Tap + → Album → Select the saved image"}</li>
-                <li>{lang === "zh-CN" ? "发送！" : "Send!"}</li>
+                <li>{lang === "zh-CN" ? "打开微信，进入聊天" : lang === "fr" ? "Ouvrez WeChat, allez dans une conversation" : "Open WeChat, go to a chat"}</li>
+                <li>{lang === "zh-CN" ? "长按输入框 → 粘贴文字" : lang === "fr" ? "Appui long sur le champ → Coller le texte" : "Long press input → Paste text"}</li>
+                <li>{lang === "zh-CN" ? "点击 + → 相册 → 选择刚下载的图片" : lang === "fr" ? "Appuyez sur + → Album → Sélectionnez l'image enregistrée" : "Tap + → Album → Select the saved image"}</li>
+                <li>{lang === "zh-CN" ? "发送！" : lang === "fr" ? "Envoyez !" : "Send!"}</li>
               </ol>
             ) : (
               <ol className="text-xs text-[#A8A8B3] space-y-1.5 list-decimal list-inside">
-                <li>{lang === "zh-CN" ? "打开微信 → 发现 → 朋友圈" : "Open WeChat → Discover → Moments"}</li>
-                <li>{lang === "zh-CN" ? "点右上角相机图标" : "Tap the camera icon (top right)"}</li>
-                <li>{lang === "zh-CN" ? "选择刚下载的方形卡片图" : "Select the square card image"}</li>
-                <li>{lang === "zh-CN" ? "可选：添加文字描述，然后发表" : "Optional: add text, then post"}</li>
+                <li>{lang === "zh-CN" ? "打开微信 → 发现 → 朋友圈" : lang === "fr" ? "Ouvrez WeChat → Découvrir → Moments" : "Open WeChat → Discover → Moments"}</li>
+                <li>{lang === "zh-CN" ? "点右上角相机图标" : lang === "fr" ? "Appuyez sur l'icône appareil photo (en haut à droite)" : "Tap the camera icon (top right)"}</li>
+                <li>{lang === "zh-CN" ? "选择刚下载的方形卡片图" : lang === "fr" ? "Sélectionnez l'image carrée enregistrée" : "Select the square card image"}</li>
+                <li>{lang === "zh-CN" ? "可选：添加文字描述，然后发表" : lang === "fr" ? "Optionnel : ajoutez du texte, puis publiez" : "Optional: add text, then post"}</li>
               </ol>
             )}
           </div>
@@ -941,17 +972,17 @@ export function ShareModal({
           <div className="mt-4 p-4 rounded-xl bg-[#FF4500]/10 border border-[#FF4500]/30">
             <div className="flex items-center justify-between mb-3">
               <h4 className="text-sm font-bold text-[#FF4500]">
-                {lang === "zh-CN" ? "📷 图片已下载，描述已复制" : "📷 Image saved, description copied"}
+                {lang === "zh-CN" ? "📷 图片已下载，描述已复制" : lang === "fr" ? "📷 Image enregistrée, description copiée" : "📷 Image saved, description copied"}
               </h4>
               <button onClick={() => setRedditGuide(false)} className="text-[#A8A8B3] hover:text-white">
                 <X className="h-4 w-4" />
               </button>
             </div>
             <ol className="text-xs text-[#A8A8B3] space-y-1.5 list-decimal list-inside">
-              <li>{lang === "zh-CN" ? "在 Reddit 发帖页面选择 \"Image\" 标签" : "On the Reddit submit page, select the \"Image\" tab"}</li>
-              <li>{lang === "zh-CN" ? "上传刚下载的图片" : "Upload the saved image"}</li>
-              <li>{lang === "zh-CN" ? "标题已自动填好，描述文字已复制到剪贴板" : "Title is pre-filled, description copied to clipboard"}</li>
-              <li>{lang === "zh-CN" ? "粘贴描述文字到正文，然后发表！" : "Paste the description into the body, then post!"}</li>
+              <li>{lang === "zh-CN" ? "在 Reddit 发帖页面选择 \"Image\" 标签" : lang === "fr" ? "Sur la page de publication Reddit, sélectionnez l'onglet \"Image\"" : "On the Reddit submit page, select the \"Image\" tab"}</li>
+              <li>{lang === "zh-CN" ? "上传刚下载的图片" : lang === "fr" ? "Téléversez l'image enregistrée" : "Upload the saved image"}</li>
+              <li>{lang === "zh-CN" ? "标题已自动填好，描述文字已复制到剪贴板" : lang === "fr" ? "Le titre est pré-rempli, la description est copiée dans le presse-papiers" : "Title is pre-filled, description copied to clipboard"}</li>
+              <li>{lang === "zh-CN" ? "粘贴描述文字到正文，然后发表！" : lang === "fr" ? "Collez la description dans le corps du post, puis publiez !" : "Paste the description into the body, then post!"}</li>
             </ol>
           </div>
         )}

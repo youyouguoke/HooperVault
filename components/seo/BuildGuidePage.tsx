@@ -28,31 +28,32 @@ const ATTRIBUTE_LABELS: Record<Attribute, string> = {
 };
 
 const UI = {
-  potential: { en: "Potential OVR", "zh-CN": "潜力总评" },
-  position: { en: "Position", "zh-CN": "位置" },
-  archetype: { en: "Archetype", "zh-CN": "球风" },
-  attributeProfile: { en: "Attribute Profile", "zh-CN": "属性配置" },
-  recommendedSkills: { en: "Recommended Skills", "zh-CN": "推荐技能" },
-  howToBuild: { en: "How to Build This Hooper", "zh-CN": "如何构建这个 Hooper" },
-  tryThisBuild: { en: "Use This Build", "zh-CN": "使用这个构建" },
-  readyTitle: { en: "Ready to test this build?", "zh-CN": "准备好验证这个构建了吗？" },
-  readyBody: { en: "Take this build into the Player Builder and simulate a full season.", "zh-CN": "把这个构建带进球员打造器，模拟完整赛季。" },
-  relatedArchetypes: { en: "Related Archetypes", "zh-CN": "相关球风" },
-  relatedLegends: { en: "Related Legend Skills", "zh-CN": "相关传奇技能" },
-  disclaimer: { en: "Player names and skill references are used for entertainment and informational purposes only.", "zh-CN": "球员名称及技能参考仅用于娱乐和信息展示。" },
+  potential: { en: "Potential OVR", "zh-CN": "潜力总评", fr: "OVR Potentiel" },
+  position: { en: "Position", "zh-CN": "位置", fr: "Poste" },
+  archetype: { en: "Archetype", "zh-CN": "球风", fr: "Archétype" },
+  attributeProfile: { en: "Attribute Profile", "zh-CN": "属性配置", fr: "Profil d'attributs" },
+  recommendedSkills: { en: "Recommended Skills", "zh-CN": "推荐技能", fr: "Compétences recommandées" },
+  howToBuild: { en: "How to Build This Hooper", "zh-CN": "如何构建这个 Hooper", fr: "Comment construire ce Hooper" },
+  tryThisBuild: { en: "Use This Build", "zh-CN": "使用这个构建", fr: "Utiliser ce build" },
+  readyTitle: { en: "Ready to test this build?", "zh-CN": "准备好验证这个构建了吗？", fr: "Prêt à tester ce build ?" },
+  readyBody: { en: "Take this build into the Player Builder and simulate a full season.", "zh-CN": "把这个构建带进球员打造器，模拟完整赛季。", fr: "Emmenez ce build dans le Player Builder et simulez une saison complète." },
+  relatedArchetypes: { en: "Related Archetypes", "zh-CN": "相关球风", fr: "Archétypes associés" },
+  relatedLegends: { en: "Related Legend Skills", "zh-CN": "相关传奇技能", fr: "Compétences légendaires associées" },
+  disclaimer: { en: "Player names and skill references are used for entertainment and informational purposes only.", "zh-CN": "球员名称及技能参考仅用于娱乐和信息展示。", fr: "Les noms de joueurs et les références de compétences sont utilisés uniquement à des fins de divertissement et d'information." },
 };
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
   return UI[key][lang];
 }
 
-export function BuildGuidePage({ build, lang }: { build: BuildTarget; lang: "en" | "zh-CN" }) {
+export function BuildGuidePage({ build, lang }: { build: BuildTarget; lang: "en" | "zh-CN" | "fr" }) {
   const isZh = lang === "zh-CN";
-  const title = isZh ? build.titleZh : build.title;
-  const description = isZh ? build.descriptionZh : build.description;
-  const archetype = isZh ? build.archetypeZh : build.archetype;
-  const position = isZh ? build.positionZh : build.position;
-  const summary = isZh ? build.summaryZh : build.summary;
+  const isFr = lang === "fr";
+  const title = isFr ? build.titleFr : isZh ? build.titleZh : build.title;
+  const description = isFr ? build.descriptionFr : isZh ? build.descriptionZh : build.description;
+  const archetype = isFr ? build.archetypeFr : isZh ? build.archetypeZh : build.archetype;
+  const position = isFr ? build.positionFr : isZh ? build.positionZh : build.position;
+  const summary = isFr ? build.summaryFr : isZh ? build.summaryZh : build.summary;
 
   const attributeBars = (Object.entries(build.targetAttrs) as [Attribute, number][])
     .sort((a, b) => b[1] - a[1])
@@ -64,12 +65,12 @@ export function BuildGuidePage({ build, lang }: { build: BuildTarget; lang: "en"
 
   const relatedArchetypeLinks = ARCHETYPES.slice(0, 3).map((a) => ({
     href: `/${lang}/archetypes/${a.id}`,
-    label: isZh ? a.nameZh : a.name,
+    label: isFr ? a.nameFr : isZh ? a.nameZh : a.name,
   }));
 
   const relatedLegendLinks = LEGEND_SKILL_PAGES.slice(0, 3).map((l) => ({
     href: `/${lang}/legends/${l.id}`,
-    label: isZh ? l.displayNameZh : l.displayName,
+    label: isFr ? l.displayNameFr : isZh ? l.displayNameZh : l.displayName,
   }));
 
   return (

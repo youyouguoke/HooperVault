@@ -64,14 +64,18 @@ function getDisplayName(h: Hooper): string {
   return h.slug.split("-")[0].toUpperCase() + " Builder";
 }
 
-function getTier(overall: number): { label: string; color: string } {
-  if (overall >= 95) return { label: "Legendary", color: "#F2CA50" };
-  if (overall >= 90) return { label: "Elite", color: "#6CB9FF" };
-  if (overall >= 80) return { label: "Star", color: "#FF5E07" };
-  return { label: "Rising", color: "#A8A8B3" };
+function getTier(overall: number, lang: "en" | "zh-CN" | "fr"): { label: string; color: string } {
+  if (overall >= 95) return { label: lang === "zh-CN" ? "传奇" : lang === "fr" ? "Légendaire" : "Legendary", color: "#F2CA50" };
+  if (overall >= 90) return { label: lang === "zh-CN" ? "精英" : lang === "fr" ? "Élite" : "Elite", color: "#6CB9FF" };
+  if (overall >= 80) return { label: lang === "zh-CN" ? "球星" : lang === "fr" ? "Star" : "Star", color: "#FF5E07" };
+  return { label: lang === "zh-CN" ? "潜力新星" : lang === "fr" ? "En ascension" : "Rising", color: "#A8A8B3" };
 }
 
-export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
+const UI = {
+  viewLeaderboard: { en: "View Leaderboard", "zh-CN": "查看排行榜", fr: "Voir le classement" },
+} as const;
+
+export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
   const [hoopers, setHoopers] = useState<Hooper[]>([]);
 
   useEffect(() => {
@@ -94,7 +98,7 @@ export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
     <>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {hoopers.map((hooper, i) => {
-          const tier = getTier(hooper.overall);
+          const tier = getTier(hooper.overall, lang);
           const name = getDisplayName(hooper);
           return (
             <Link
@@ -145,7 +149,7 @@ export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
           href={`/${lang}/leaderboard`}
           className="inline-flex items-center justify-center w-full rounded-xl border border-[#F2CA50]/30 bg-[#F2CA50]/5 px-6 py-3 text-sm font-bold text-[#F2CA50] hover:bg-[#F2CA50]/10 transition-colors"
         >
-          View Leaderboard
+          {UI.viewLeaderboard[lang]}
         </Link>
       </div>
     </>

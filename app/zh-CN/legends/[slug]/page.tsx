@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       languages: {
         en: `/en/legends/${legend.id}`,
         "zh-CN": `/zh-CN/legends/${legend.id}`,
+        fr: `/fr/legends/${legend.id}`,
         "x-default": `/en/legends/${legend.id}`,
       },
     },

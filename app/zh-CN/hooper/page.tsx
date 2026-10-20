@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     languages: {
       en: "/en/hooper",
       "zh-CN": "/zh-CN/hooper",
+      fr: "/fr/hooper",
     },
   },
   openGraph: {

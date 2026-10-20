@@ -14,6 +14,6 @@ const HeroPlayDemo = dynamic(() => import("./HeroPlayDemo").then((m) => m.HeroPl
   ),
 });
 
-export function HeroPlayDemoDeferred({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
+export function HeroPlayDemoDeferred({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
   return <HeroPlayDemo lang={lang} />;
 }

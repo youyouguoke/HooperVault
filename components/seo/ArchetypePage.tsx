@@ -17,29 +17,30 @@ const ICONS: Record<string, typeof Swords> = {
 };
 
 const UI = {
-  strengths: { en: "Strengths", "zh-CN": "优势" },
-  weaknesses: { en: "Weaknesses", "zh-CN": "劣势" },
-  keyAttributes: { en: "Key Attributes", "zh-CN": "核心属性" },
-  recommendedPosition: { en: "Recommended Position", "zh-CN": "推荐位置" },
-  potentialOvr: { en: "Potential OVR", "zh-CN": "潜力总评" },
-  inspiration: { en: "Legendary Inspiration", "zh-CN": "传奇灵感" },
-  buildThis: { en: "Build This Archetype", "zh-CN": "以此球风打造" },
-  relatedBuilds: { en: "Related Builds", "zh-CN": "相关构建" },
-  relatedLegends: { en: "Related Legend Skills", "zh-CN": "相关传奇技能" },
-  disclaimer: { en: "Player names and skill references are used for entertainment and informational purposes only.", "zh-CN": "球员名称及技能参考仅用于娱乐和信息展示。" },
+  strengths: { en: "Strengths", "zh-CN": "优势", fr: "Points forts" },
+  weaknesses: { en: "Weaknesses", "zh-CN": "劣势", fr: "Points faibles" },
+  keyAttributes: { en: "Key Attributes", "zh-CN": "核心属性", fr: "Attributs clés" },
+  recommendedPosition: { en: "Recommended Position", "zh-CN": "推荐位置", fr: "Poste recommandé" },
+  potentialOvr: { en: "Potential OVR", "zh-CN": "潜力总评", fr: "OVR Potentiel" },
+  inspiration: { en: "Legendary Inspiration", "zh-CN": "传奇灵感", fr: "Inspiration légendaire" },
+  buildThis: { en: "Build This Archetype", "zh-CN": "以此球风打造", fr: "Construire cet archétype" },
+  relatedBuilds: { en: "Related Builds", "zh-CN": "相关构建", fr: "Builds associés" },
+  relatedLegends: { en: "Related Legend Skills", "zh-CN": "相关传奇技能", fr: "Compétences légendaires associées" },
+  disclaimer: { en: "Player names and skill references are used for entertainment and informational purposes only.", "zh-CN": "球员名称及技能参考仅用于娱乐和信息展示。", fr: "Les noms de joueurs et les références de compétences sont utilisés uniquement à des fins de divertissement et d'information." },
 };
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
   return UI[key][lang];
 }
 
-export function ArchetypePage({ archetype, lang }: { archetype: Archetype; lang: "en" | "zh-CN" }) {
+export function ArchetypePage({ archetype, lang }: { archetype: Archetype; lang: "en" | "zh-CN" | "fr" }) {
   const isZh = lang === "zh-CN";
-  const name = isZh ? archetype.nameZh : archetype.name;
-  const description = isZh ? archetype.descriptionZh : archetype.description;
-  const strengths = isZh ? archetype.strengthsZh : archetype.strengths;
-  const weaknesses = isZh ? archetype.weaknessesZh : archetype.weaknesses;
-  const position = isZh ? archetype.recommendedPositionZh : archetype.recommendedPosition;
+  const isFr = lang === "fr";
+  const name = isFr ? archetype.nameFr : isZh ? archetype.nameZh : archetype.name;
+  const description = isFr ? archetype.descriptionFr : isZh ? archetype.descriptionZh : archetype.description;
+  const strengths = isFr ? archetype.strengthsFr : isZh ? archetype.strengthsZh : archetype.strengths;
+  const weaknesses = isFr ? archetype.weaknessesFr : isZh ? archetype.weaknessesZh : archetype.weaknesses;
+  const position = isFr ? archetype.recommendedPositionFr : isZh ? archetype.recommendedPositionZh : archetype.recommendedPosition;
   const Icon = ICONS[archetype.id] || Sparkles;
 
   const ctaHref = `/${lang}/build/mode?target=${archetype.id}`;
@@ -49,12 +50,12 @@ export function ArchetypePage({ archetype, lang }: { archetype: Archetype; lang:
 
   const relatedBuildLinks = BUILDS.slice(0, 4).map((b) => ({
     href: `/${lang}/builds/${b.slug}`,
-    label: isZh ? b.titleZh : b.title,
+    label: isFr ? b.titleFr : isZh ? b.titleZh : b.title,
   }));
 
   const relatedLegendLinks = LEGEND_SKILL_PAGES.slice(0, 3).map((l) => ({
     href: `/${lang}/legends/${l.id}`,
-    label: isZh ? l.displayNameZh : l.displayName,
+    label: isFr ? l.displayNameFr : isZh ? l.displayNameZh : l.displayName,
   }));
 
   return (
@@ -120,7 +121,9 @@ export function ArchetypePage({ archetype, lang }: { archetype: Archetype; lang:
             {t("inspiration", lang)}
           </h2>
           <p className="text-[#A8A8B3] text-lg leading-relaxed">
-            {isZh
+            {isFr
+              ? `L'archétype ${name} s'inspire des techniques et des styles de jeu vus à travers l'histoire du basketball. Il reflète l'esprit de joueurs légendaires sans revendiquer d'affiliation officielle.`
+              : isZh
               ? `${name} 球风灵感来源于篮球历史上一些最具代表性的球员所展现出的技术和比赛风格。`
               : `The ${name} archetype draws inspiration from the techniques and play styles seen across basketball history. It reflects the spirit of legendary players without claiming official affiliation.`}
           </p>

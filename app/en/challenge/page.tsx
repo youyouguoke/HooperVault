@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     languages: {
       en: "/en/challenge",
       "zh-CN": "/zh-CN/challenge",
+      fr: "/fr/challenge",
     },
   },
   robots: { index: true, follow: true },

@@ -20,46 +20,47 @@ import { getBuildBySlug, getArchetypeById } from "@/data/seo-content";
 
 type ResolvedSkill = PlayerSkill & { player: LegendaryPlayer; team: HistoricTeam };
 
-const ATTR_LABELS: Record<Attribute, { en: string; zh: string }> = {
-  shooting: { en: "3PT", zh: "三分" },
-  mid_range: { en: "Mid", zh: "中投" },
-  finishing: { en: "Finishing", zh: "终结" },
-  dunk: { en: "Dunk", zh: "扣篮" },
-  passing: { en: "Passing", zh: "传球" },
-  ball_handle: { en: "Handle", zh: "控球" },
-  perimeter_defense: { en: "Perim D", zh: "外线防" },
-  interior_defense: { en: "Interior D", zh: "内线防" },
-  block: { en: "Block", zh: "盖帽" },
-  rebound: { en: "Rebound", zh: "篮板" },
-  speed: { en: "Speed", zh: "速度" },
-  strength: { en: "Strength", zh: "力量" },
-  clutch: { en: "Clutch", zh: "关键球" },
+const ATTR_LABELS: Record<Attribute, { en: string; zh: string; fr: string }> = {
+  shooting: { en: "3PT", zh: "三分", fr: "3PT" },
+  mid_range: { en: "Mid", zh: "中投", fr: "Mid" },
+  finishing: { en: "Finishing", zh: "终结", fr: "Finition" },
+  dunk: { en: "Dunk", zh: "扣篮", fr: "Dunk" },
+  passing: { en: "Passing", zh: "传球", fr: "Passe" },
+  ball_handle: { en: "Handle", zh: "控球", fr: "Dribble" },
+  perimeter_defense: { en: "Perim D", zh: "外线防", fr: "Déf. ext." },
+  interior_defense: { en: "Interior D", zh: "内线防", fr: "Déf. int." },
+  block: { en: "Block", zh: "盖帽", fr: "Contre" },
+  rebound: { en: "Rebound", zh: "篮板", fr: "Rebond" },
+  speed: { en: "Speed", zh: "速度", fr: "Vitesse" },
+  strength: { en: "Strength", zh: "力量", fr: "Force" },
+  clutch: { en: "Clutch", zh: "关键球", fr: "Clutch" },
 };
 
 const UI = {
-  presetLoaded: { en: "PRESET LOADED", zh: "预置已加载" },
-  targetLoaded: { en: "TARGET ARCHETYPE", zh: "目标球风" },
-  recommendedLoaded: { en: "recommended skills loaded. Customize anything before starting.", zh: "个推荐技能已加载，开赛前可以随意调整。" },
-  targetHint: { en: "Build your 13 skills toward this identity.", zh: "以这个球员身份为目标，亲手选择 13 项技能。" },
-  presetModified: { en: "Preset modified", zh: "已修改预置" },
-  chooseSkill: { en: "Choose skill", zh: "选择技能" },
-  change: { en: "Change", zh: "更换" },
-  chaosLocked: { en: "Chaos Locked", zh: "混沌锁定" },
-  skillsSelected: { en: "skills selected", zh: "已选技能" },
-  startSeason: { en: "Start Season", zh: "开始赛季" },
-  unavailableTitle: { en: "BUILD PRESET UNAVAILABLE", zh: "预置构建不可用" },
-  unavailableBody: { en: "This build preset could not be loaded.", zh: "这个构建预置无法加载。" },
-  startNew: { en: "Start a New Build", zh: "重新开始构建" },
-  unknownSkill: { en: "Unknown skill", zh: "未知技能" },
-  targetLabel: { en: "Target", zh: "目标" },
+  presetLoaded: { en: "PRESET LOADED", zh: "预置已加载", fr: "PRÉRÉGLAGE CHARGÉ" },
+  targetLoaded: { en: "TARGET ARCHETYPE", zh: "目标球风", fr: "ARCHÉTYPE CIBLE" },
+  recommendedLoaded: { en: "recommended skills loaded. Customize anything before starting.", zh: "个推荐技能已加载，开赛前可以随意调整。", fr: "compétences recommandées chargées. Personnalisez tout avant de commencer." },
+  targetHint: { en: "Build your 13 skills toward this identity.", zh: "以这个球员身份为目标，亲手选择 13 项技能。", fr: "Construisez vos 13 compétences vers cette identité." },
+  presetModified: { en: "Preset modified", zh: "已修改预置", fr: "Préréglage modifié" },
+  chooseSkill: { en: "Choose skill", zh: "选择技能", fr: "Choisir une compétence" },
+  change: { en: "Change", zh: "更换", fr: "Modifier" },
+  chaosLocked: { en: "Chaos Locked", zh: "混沌锁定", fr: "Verrouillé par le chaos" },
+  skillsSelected: { en: "skills selected", zh: "已选技能", fr: "compétences sélectionnées" },
+  startSeason: { en: "Start Season", zh: "开始赛季", fr: "Lancer la saison" },
+  unavailableTitle: { en: "BUILD PRESET UNAVAILABLE", zh: "预置构建不可用", fr: "PRÉRÉGLAGE INDISPONIBLE" },
+  unavailableBody: { en: "This build preset could not be loaded.", zh: "这个构建预置无法加载。", fr: "Ce préréglage de build n'a pas pu être chargé." },
+  startNew: { en: "Start a New Build", zh: "重新开始构建", fr: "Lancer un nouveau build" },
+  unknownSkill: { en: "Unknown skill", zh: "未知技能", fr: "Compétence inconnue" },
+  targetLabel: { en: "Target", zh: "目标", fr: "Cible" },
 };
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN"): string {
-  return UI[key][lang === "zh-CN" ? "zh" : "en"];
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
+  return UI[key][lang === "zh-CN" ? "zh" : lang === "fr" ? "fr" : "en"];
 }
 
-function attrLabel(attr: Attribute, lang: "en" | "zh-CN"): string {
-  return ATTR_LABELS[attr][lang === "zh-CN" ? "zh" : "en"];
+function attrLabel(attr: Attribute, lang: "en" | "zh-CN" | "fr"): string {
+  const l = ATTR_LABELS[attr];
+  return lang === "zh-CN" ? l.zh : lang === "fr" ? l.fr : l.en;
 }
 
 // All draftable skills grouped by attribute, bonus desc, legend name asc.
@@ -85,7 +86,7 @@ const RARITY_CLASS: Record<string, string> = {
   rare: "text-[#A8A8B3]",
 };
 
-export function PresetBuilder({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
+export function PresetBuilder({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-[#0B0B12]" />}>
       <PresetBuilderInner lang={lang} />
@@ -93,7 +94,7 @@ export function PresetBuilder({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   );
 }
 
-function PresetBuilderInner({ lang }: { lang: "en" | "zh-CN" }) {
+function PresetBuilderInner({ lang }: { lang: "en" | "zh-CN" | "fr" }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const presetSlug = searchParams.get("preset") || "";
@@ -246,7 +247,13 @@ function PresetBuilderInner({ lang }: { lang: "en" | "zh-CN" }) {
                 {t("presetLoaded", lang)}
               </p>
               <h1 className="font-[family-name:var(--font-anton)] text-3xl md:text-4xl uppercase tracking-wide mb-2">
-                {buildGuide ? (lang === "zh-CN" ? buildGuide.titleZh : buildGuide.title) : preset.slug}
+                {buildGuide
+                  ? lang === "zh-CN"
+                    ? buildGuide.titleZh
+                    : lang === "fr"
+                      ? buildGuide.titleFr
+                      : buildGuide.title
+                  : preset.slug}
               </h1>
               <p className="text-[#A8A8B3]">
                 {preset.skillIds.length} {t("recommendedLoaded", lang)}
@@ -263,7 +270,11 @@ function PresetBuilderInner({ lang }: { lang: "en" | "zh-CN" }) {
                 {t("targetLoaded", lang)} — {t("targetLabel", lang)}
               </p>
               <h1 className="font-[family-name:var(--font-anton)] text-3xl md:text-4xl uppercase tracking-wide mb-2">
-                {lang === "zh-CN" ? targetArchetype.nameZh : targetArchetype.name}
+                {lang === "zh-CN"
+                  ? targetArchetype.nameZh
+                  : lang === "fr"
+                    ? targetArchetype.nameFr
+                    : targetArchetype.name}
               </h1>
               <p className="text-[#A8A8B3]">{t("targetHint", lang)}</p>
             </>
@@ -273,7 +284,7 @@ function PresetBuilderInner({ lang }: { lang: "en" | "zh-CN" }) {
                 BUILD A HOOPER
               </p>
               <h1 className="font-[family-name:var(--font-anton)] text-3xl md:text-4xl uppercase tracking-wide">
-                {lang === "zh-CN" ? "选择你的 13 项技能" : "Pick Your 13 Skills"}
+                {lang === "zh-CN" ? "选择你的 13 项技能" : lang === "fr" ? "Choisissez vos 13 compétences" : "Pick Your 13 Skills"}
               </h1>
             </>
           )}
@@ -409,7 +420,7 @@ function PresetBuilderInner({ lang }: { lang: "en" | "zh-CN" }) {
   );
 }
 
-function HeaderBar({ lang }: { lang: "en" | "zh-CN" }) {
+function HeaderBar({ lang }: { lang: "en" | "zh-CN" | "fr" }) {
   return (
     <header className="h-14 border-b border-white/8 bg-[#0B0B12] flex items-center justify-between px-4 sm:px-6 lg:px-10 shrink-0">
       <a
@@ -424,9 +435,12 @@ function HeaderBar({ lang }: { lang: "en" | "zh-CN" }) {
           className="hidden sm:inline-flex items-center gap-1 text-xs uppercase tracking-wider text-[#A8A8B3] hover:text-white"
         >
           <RefreshCw className="h-3.5 w-3.5" />
-          {lang === "zh-CN" ? "改为抽选模式" : "Draft instead"}
+          {lang === "zh-CN" ? "改为抽选模式" : lang === "fr" ? "Plutôt une draft" : "Draft instead"}
         </a>
-        <SoundToggle onLabel={lang === "zh-CN" ? "开启声音" : undefined} offLabel={lang === "zh-CN" ? "关闭声音" : undefined} />
+        <SoundToggle
+          onLabel={lang === "zh-CN" ? "开启声音" : lang === "fr" ? "Activer le son" : undefined}
+          offLabel={lang === "zh-CN" ? "关闭声音" : lang === "fr" ? "Couper le son" : undefined}
+        />
       </div>
     </header>
   );
