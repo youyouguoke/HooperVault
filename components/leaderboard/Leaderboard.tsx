@@ -477,9 +477,61 @@ export function Leaderboard({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
           </div>
 
           {loading && !tableData ? (
-            <div className="text-center py-20">
-              <div className="inline-block w-8 h-8 border-2 border-[#F2CA50]/30 border-t-[#F2CA50] rounded-full animate-spin" />
-              <p className="mt-4 text-sm text-[#A8A8B3]">{t("loading", lang)}</p>
+            /* Skeleton reserves the loaded table's vertical space so the
+               async swap doesn't shift layout (CLS). Mirrors header + 20
+               rows (PAGE_SIZE) + pagination bar. */
+            <div aria-busy="true" aria-label={t("loading", lang)}>
+              {/* Table header */}
+              <div className="flex items-center gap-3 px-4 py-2 text-[10px] uppercase tracking-wider text-[#A8A8B3]/60">
+                <div className="w-8 text-center">#</div>
+                <div className="w-44">Player</div>
+                <div className="flex-1 grid grid-cols-6 text-center">
+                  <span>Record</span>
+                  <span>Win%</span>
+                  <span>PPG</span>
+                  <span>RPG</span>
+                  <span>APG</span>
+                  <span>Playoff</span>
+                </div>
+                <div className="hidden sm:block w-20 text-right">User</div>
+                <div className="flex items-center gap-2 sm:w-32 sm:justify-end"><span>Tier</span><span className="w-8 text-right">OVR</span></div>
+              </div>
+              <div className="space-y-2">
+                {Array.from({ length: 20 }).map((_, i) => (
+                  <div
+                    key={i}
+                    aria-hidden="true"
+                    className="flex items-center gap-3 rounded-xl border border-white/5 bg-[#111317]/50 px-4 py-3 animate-pulse"
+                  >
+                    <div className="w-8 h-4 rounded bg-white/5" />
+                    <div className="flex items-center gap-2.5 w-44 min-w-0">
+                      <div className="w-8 h-8 rounded-full bg-white/5 flex-shrink-0" />
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="h-3 rounded bg-white/5 w-3/4" />
+                        <div className="h-2 rounded bg-white/5 w-1/2" />
+                      </div>
+                    </div>
+                    <div className="flex-1 grid grid-cols-6 gap-2">
+                      {Array.from({ length: 6 }).map((__, j) => (
+                        <div key={j} className="h-3 rounded bg-white/5 mx-auto w-2/3" />
+                      ))}
+                    </div>
+                    <div className="hidden sm:block w-20 h-3 rounded bg-white/5 ml-auto" />
+                    <div className="flex items-center gap-2 sm:w-32 sm:justify-end">
+                      <div className="h-4 w-12 rounded-full bg-white/5" />
+                      <div className="w-8 h-5 rounded bg-white/5" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {/* Pagination placeholder */}
+              <div className="flex items-center justify-between gap-3 mt-8 pt-6 border-t border-white/5 animate-pulse">
+                <div className="flex items-center gap-1.5">
+                  <div className="h-7 w-24 rounded-lg bg-white/5" />
+                  <div className="h-7 w-16 rounded-lg bg-white/5" />
+                </div>
+                <div className="h-7 w-32 rounded-lg bg-white/5" />
+              </div>
             </div>
           ) : error ? (
             <div className="text-center py-20">

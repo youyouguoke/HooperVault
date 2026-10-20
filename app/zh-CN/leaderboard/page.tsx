@@ -28,7 +28,8 @@ export default function LeaderboardPage() {
   return (
     <>
       <PageEvent event="leaderboard_view" data={{ lang: "zh-CN" }} />
-      <Suspense fallback={<div className="text-center py-20"><div className="inline-block w-8 h-8 border-2 border-[#F2CA50]/30 border-t-[#F2CA50] rounded-full animate-spin" /></div>}><Leaderboard lang="zh-CN" /></Suspense>
+      {/* Fallback reserves full leaderboard height to prevent layout shift */}
+      <Suspense fallback={<div className="min-h-[1450px]" />}><Leaderboard lang="zh-CN" /></Suspense>
     </>
   );
 }

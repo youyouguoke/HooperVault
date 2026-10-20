@@ -90,7 +90,7 @@ const LABELS = {
 
 export function ModeCards({ lang = "en" }: { lang?: "en" | "zh-CN" }) {
   return (
-    <Suspense fallback={<div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto" />}>
+    <Suspense fallback={<div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto min-h-[420px]" />}>
       <ModeCardsInner lang={lang} />
     </Suspense>
   );

@@ -59,8 +59,8 @@
 
 ## F. 遗留项（诚实清单）
 
-1. **P2**：leaderboard CLS 0.265 超标（异步注入未预留空间）——基线报告记录，建议下批做 skeleton min-height
-2. Playwright 1 个时序 flaky（客户端 fetch 渲染等待），retry 配置内通过
+1. /en 首页 CLS 0.126 临界（阈值 0.1）——源为首页下方 Deferred 模块（TopHoopersToday 等）异步注入，预存在；leaderboard/mode 已修复达标
+2. Playwright legacy 测试已改 waitForResponse 消除时序 flaky（根因：FAQ 静态文本含 "archetype" 导致断言提前命中）
 3. TTFB 未代表真实用户（测试机跨洋）；接 RUM 才有真实 CWV
 4. GUILDFIX 类裁决项：zh-CN/basketball-player-builder noindex 取舍维持现状
 5. GSC 数据观察期（2 周建议）

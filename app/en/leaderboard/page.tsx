@@ -31,7 +31,9 @@ export default function LeaderboardPage() {
     <>
       <PageEvent event="leaderboard_view" data={{ lang: "en" }} />
       <JsonLd data={buildBreadcrumbList([{ name: "Home", href: "/en" }, { name: "Leaderboard", href: "/en/leaderboard" }])} />
-      <Suspense fallback={<div className="text-center py-20"><div className="inline-block w-8 h-8 border-2 border-[#F2CA50]/30 border-t-[#F2CA50] rounded-full animate-spin" /></div>}>
+      {/* Fallback reserves the full leaderboard height (filter + table header +
+          20 rows + pagination) so hydration + data swap don't shift layout */}
+      <Suspense fallback={<div className="min-h-[1450px]" />}>
         <Leaderboard lang="en" />
       </Suspense>
     </>

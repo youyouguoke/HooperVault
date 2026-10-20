@@ -113,8 +113,13 @@ test.describe("legacy page (Sprint B strengths/weaknesses)", () => {
     expect(slug, "leaderboard returned at least one hooper").toBeTruthy();
 
     await page.goto(`/en/hooper?slug=${slug}`);
-    // wait for the client-side fetch + render before asserting
-    await expect(page.locator("body")).toContainText("Archetype", { timeout: 15_000 });
+    // wait for the detail fetch to complete (the FAQ section contains the
+    // word "archetype" statically, so text assertions alone race the fetch)
+    await page.waitForResponse(
+      (r) => r.url().includes(`/api/hoopers/${slug}`) && r.status() === 200,
+      { timeout: 15_000 }
+    );
+    await page.waitForTimeout(500); // allow render commit
     const bodyText = await page.locator("body").innerText();
     // headers render uppercase via CSS — innerText returns transformed text
     const hasStrengths = /strengths/i.test(bodyText);

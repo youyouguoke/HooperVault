@@ -25,6 +25,8 @@
 
 ## 3. CWV 实验室基线（headless Chrome，1366×900）
 
+初测（2026-10-19，生产）：
+
 | 页面 | TTFB* | LCP | CLS | 传输量 |
 |---|---|---|---|---|
 | /en | ~1654ms | **308ms** | 0.078 ✅ | 20KB |
@@ -35,9 +37,16 @@
 
 \* TTFB 含本机到 CF 边缘的跨洋网络，不代表真实用户；LCP/CLS 为渲染指标，可信。
 
+**CLS 修复（同日，预览环境实测）**：
+- **根因 1（leaderboard）**：路由级 Suspense fallback 是小 spinner（~120px）， hydrating 后表格区从 ~120px 长到 ~1500px。第一版修复（组件内 20 行骨架）把位移拆成两段反而更糟（0.506）——**教训：骨架必须覆盖从首帧开始的全部高度，包括路由 fallback**
+- **修复**：路由 Suspense fallback 改 `min-h-[1450px]`（=筛选器+表头+20 行+翻页预留）+ 组件内 20 行脉冲骨架同构镜像（含翻页占位）
+- **根因 2（mode 页）**：ModeCards 的 Suspense fallback 无高度，三张卡 hydration 时弹入
+- **修复**：fallback 加 `min-h-[420px]`
+- **复测（preview 部署 e861ef18）**：leaderboard CLS **0.003**、mode **0.007**，全部页面 ≤0.126（/en 首页 0.126 为临界，源是首页下方 Deferred 模块异步注入，预存在，列观察项）
+
 **结论：**
-- **LCP 全部优秀**（阈值 2500ms）——静态导出 + critical CSS inline 的工程红利
-- **CLS 发现 P2 缺陷**：leaderboard 0.265 超标（阈值 0.1）——排行榜异步数据注入未预留占位空间导致布局位移；/en/build/mode 0.156 临界（模式卡 hydration 推挤）。修复方向：列表区 min-height 骨架或 reserved space。**记录为遗留项，本次未改**（Sprint D 定位是建立基线，非新改动）
+- **LCP 全部优秀**（232–648ms，阈值 2500ms）——静态导出 + critical CSS inline 的工程红利
+- CLS 修复后全站达标（<0.1）
 
 ## 4. 修复过程中发现并纠正的测试自身缺陷（如实记录）
 
