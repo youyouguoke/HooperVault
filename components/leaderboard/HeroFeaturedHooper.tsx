@@ -57,27 +57,27 @@ function displayName(h: HeroHooper): string {
   return h.slug.split("-")[0].toUpperCase() + " Builder";
 }
 
-const POSITIONS: Record<string, { en: string; zh: string; fr: string }> = {
-  pg: { en: "Point Guard", zh: "控球后卫", fr: "Meneur" },
-  sg: { en: "Shooting Guard", zh: "得分后卫", fr: "Arrière" },
-  sf: { en: "Small Forward", zh: "小前锋", fr: "Ailier" },
-  pf: { en: "Power Forward", zh: "大前锋", fr: "Ailier fort" },
-  c: { en: "Center", zh: "中锋", fr: "Pivot" },
+const POSITIONS: Record<string, { en: string; zh: string; fr: string; de: string }> = {
+  pg: { en: "Point Guard", zh: "控球后卫", fr: "Meneur", de: "Point Guard" },
+  sg: { en: "Shooting Guard", zh: "得分后卫", fr: "Arrière", de: "Shooting Guard" },
+  sf: { en: "Small Forward", zh: "小前锋", fr: "Ailier", de: "Small Forward" },
+  pf: { en: "Power Forward", zh: "大前锋", fr: "Ailier fort", de: "Power Forward" },
+  c: { en: "Center", zh: "中锋", fr: "Pivot", de: "Center" },
 };
 
-function pickLang(lang: "en" | "zh-CN" | "fr"): "en" | "zh" | "fr" {
+function pickLang(lang: "en" | "zh-CN" | "fr" | "de"): "en" | "zh" | "fr" | "de" {
   return lang === "zh-CN" ? "zh" : lang;
 }
 
-function getTier(overall: number, lang: "en" | "zh-CN" | "fr"): { label: string; color: string } {
+function getTier(overall: number, lang: "en" | "zh-CN" | "fr" | "de"): { label: string; color: string } {
   const L = pickLang(lang);
-  if (overall >= 95) return { label: { zh: "传奇级别", fr: "Palier Légendaire", en: "Legendary Tier" }[L], color: "#F2CA50" };
-  if (overall >= 90) return { label: { zh: "精英级别", fr: "Palier Élite", en: "Elite Tier" }[L], color: "#6CB9FF" };
-  if (overall >= 80) return { label: { zh: "球星级别", fr: "Palier Star", en: "Star Tier" }[L], color: "#FF5E07" };
-  return { label: { zh: "潜力新星", fr: "En ascension", en: "Rising" }[L], color: "#A8A8B3" };
+  if (overall >= 95) return { label: { zh: "传奇级别", fr: "Palier Légendaire", en: "Legendary Tier", de: "Legendäres Level" }[L], color: "#F2CA50" };
+  if (overall >= 90) return { label: { zh: "精英级别", fr: "Palier Élite", en: "Elite Tier", de: "Elite-Level" }[L], color: "#6CB9FF" };
+  if (overall >= 80) return { label: { zh: "球星级别", fr: "Palier Star", en: "Star Tier", de: "Star-Level" }[L], color: "#FF5E07" };
+  return { label: { zh: "潜力新星", fr: "En ascension", en: "Rising", de: "Auf dem Vormarsch" }[L], color: "#A8A8B3" };
 }
 
-export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
+export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" | "de" }) {
   const L = pickLang(lang);
   const [hooper, setHooper] = useState<HeroHooper | null>(null);
 
@@ -121,7 +121,7 @@ export function HeroFeaturedHooper({ lang = "en" }: { lang?: "en" | "zh-CN" | "f
   }
 
   const tier = getTier(hooper.overall, lang);
-  const pos = POSITIONS[hooper.position?.toLowerCase()] || { en: hooper.position, zh: hooper.position, fr: hooper.position };
+  const pos = POSITIONS[hooper.position?.toLowerCase()] || { en: hooper.position, zh: hooper.position, fr: hooper.position, de: hooper.position };
   const record =
     hooper.season_wins != null && hooper.season_losses != null
       ? `${hooper.season_wins}-${hooper.season_losses}`

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   keywords: ["build a hooper", "篮球球员生成器", "NBA 球员生成器", "自定义篮球球员", "打造篮球球员"],
   alternates: {
     canonical: "/zh-CN/build/mode",
-    languages: {en: "/en/build/mode", "zh-CN": "/zh-CN/build/mode", fr: "/fr/build/mode", "x-default": "/en/build/mode"},
+    languages: {en: "/en/build/mode", "zh-CN": "/zh-CN/build/mode", fr: "/fr/build/mode", de: "/de/build/mode", "x-default": "/en/build/mode"},
   },
 };
 

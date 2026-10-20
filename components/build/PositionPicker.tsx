@@ -80,13 +80,36 @@ const COPY = {
       C: "Pivot de la raquette. Contres et puissance brute.",
     },
   },
+  de: {
+    back: "Zurück zu den Modi",
+    eyebrow: "Schritt 2 von 2",
+    title: "Wähle deine Position",
+    subtitle:
+      "Deine Position prägt die Identität deines Hoopers: Attribut-Boni werden auf den finalen Build angewendet und beeinflussen die generierten Namen.",
+    note: "Boni werden nach dem Stehlen aller 13 Skills hinzugefügt.",
+    start: "Draft starten",
+    names: {
+      PG: "Point Guard",
+      SG: "Shooting Guard",
+      SF: "Small Forward",
+      PF: "Power Forward",
+      C: "Center",
+    },
+    blurbs: {
+      PG: "Floor General. Elite-Passing und Handles.",
+      SG: "Perimeter-Scorer. Wurf und Tempo.",
+      SF: "Zwei-Wege-Flügel. Finishing und Verteidigung.",
+      PF: "Kraft in der Zone. Rebounds und Stärke.",
+      C: "Rim-Protector. Blocks und reine Kraft.",
+    },
+  },
 } as const;
 
-type Lang = "en" | "zh-CN" | "fr";
+type Lang = "en" | "zh-CN" | "fr" | "de";
 
 function bonusLine(position: string, lang: Lang): string {
   const mods = POSITION_MODIFIERS[position] || {};
-  const sign = lang === "zh-CN" ? "加成" : "bonus";
+  const sign = lang === "zh-CN" ? "加成" : lang === "de" ? "Bonus" : "bonus";
   const parts = Object.entries(mods).map(([attr, v]) => {
     const label =
       lang === "zh-CN"

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
       en: "/en/archetypes",
       "zh-CN": "/zh-CN/archetypes",
       fr: "/fr/archetypes",
+      de: "/de/archetypes",
       "x-default": "/en/archetypes",
     },
   },

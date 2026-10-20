@@ -14,6 +14,7 @@ export const metadata: Metadata = {
       en: "/en/leaderboard",
       "zh-CN": "/zh-CN/leaderboard",
       fr: "/fr/leaderboard",
+      de: "/de/leaderboard",
     },
   },
   openGraph: {

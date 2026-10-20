@@ -19,6 +19,7 @@ export const metadata: Metadata = {
       en: "/en/hooper",
       "zh-CN": "/zh-CN/hooper",
       fr: "/fr/hooper",
+      de: "/de/hooper",
     },
   },
   openGraph: {

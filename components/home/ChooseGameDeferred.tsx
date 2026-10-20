@@ -9,7 +9,7 @@ const ChooseGameInner = dynamic(
 );
 
 /** Below-hero section: chunk + mount deferred until the hero has loaded. */
-export function ChooseGameDeferred({ lang }: { lang: "en" | "zh-CN" | "fr" }) {
+export function ChooseGameDeferred({ lang }: { lang: "en" | "zh-CN" | "fr" | "de" }) {
   return (
     <DeferredSection minHeight={320}>
       <ChooseGameInner lang={lang} />

@@ -28,20 +28,20 @@ const ATTR_SHORT: Record<string, string> = {
 };
 
 const UI = {
-  kicker: { en: "Try the draft — no signup needed", "zh-CN": "试玩选秀 — 无需注册", fr: "Essayez la draft — sans inscription" },
-  spin: { en: "Spin a Legendary Team", "zh-CN": "抽取传奇球队", fr: "Tirez une équipe légendaire" },
-  spinning: { en: "Spinning...", "zh-CN": "抽取中...", fr: "Tirage..." },
-  pickPlayer: { en: "Pick a player", "zh-CN": "选择球员", fr: "Choisissez un joueur" },
-  stealHint: { en: "Steal 1 skill", "zh-CN": "偷取 1 项技能", fr: "Volez 1 skill" },
-  stolen: { en: "Skill Stolen!", "zh-CN": "技能偷取成功！", fr: "Skill volé !" },
-  from: { en: "from", "zh-CN": "来自", fr: "de" },
-  buildNow: { en: "Build Your Hooper", "zh-CN": "打造你的 Hooper", fr: "Buildez votre Hooper" },
-  again: { en: "Spin Again", "zh-CN": "再抽一次", fr: "Tirer à nouveau" },
-  teaser: { en: "Spin a team. Steal one skill. Then build the other 12.", "zh-CN": "抽一支球队，偷一项技能，再去集齐其余 12 项。", fr: "Tirez une équipe. Volez un skill. Puis buildez les 12 autres." },
-  demoNote: { en: "Demo — your real draft has 13 rounds", "zh-CN": "演示 — 正式选秀共 13 轮", fr: "Démo — votre vraie draft compte 13 tours" },
+  kicker: { en: "Try the draft — no signup needed", "zh-CN": "试玩选秀 — 无需注册", fr: "Essayez la draft — sans inscription", de: "Probiere den Draft — keine Anmeldung nötig" },
+  spin: { en: "Spin a Legendary Team", "zh-CN": "抽取传奇球队", fr: "Tirez une équipe légendaire", de: "Ziehe ein legendäres Team" },
+  spinning: { en: "Spinning...", "zh-CN": "抽取中...", fr: "Tirage...", de: "Zieht..." },
+  pickPlayer: { en: "Pick a player", "zh-CN": "选择球员", fr: "Choisissez un joueur", de: "Wähle einen Spieler" },
+  stealHint: { en: "Steal 1 skill", "zh-CN": "偷取 1 项技能", fr: "Volez 1 skill", de: "Klaue 1 Skill" },
+  stolen: { en: "Skill Stolen!", "zh-CN": "技能偷取成功！", fr: "Skill volé !", de: "Skill geklaut!" },
+  from: { en: "from", "zh-CN": "来自", fr: "de", de: "von" },
+  buildNow: { en: "Build Your Hooper", "zh-CN": "打造你的 Hooper", fr: "Buildez votre Hooper", de: "Baue deinen Hooper" },
+  again: { en: "Spin Again", "zh-CN": "再抽一次", fr: "Tirer à nouveau", de: "Nochmal ziehen" },
+  teaser: { en: "Spin a team. Steal one skill. Then build the other 12.", "zh-CN": "抽一支球队，偷一项技能，再去集齐其余 12 项。", fr: "Tirez une équipe. Volez un skill. Puis buildez les 12 autres.", de: "Ziehe ein Team. Klaue einen Skill. Dann baue die anderen 12." },
+  demoNote: { en: "Demo — your real draft has 13 rounds", "zh-CN": "演示 — 正式选秀共 13 轮", fr: "Démo — votre vraie draft compte 13 tours", de: "Demo — dein echter Draft hat 13 Runden" },
 } as const;
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr" | "de"): string {
   return UI[key][lang];
 }
 
@@ -63,7 +63,7 @@ function teamLogoPath(team: HistoricTeam): string {
   return `/images/team-logos/${team.teamShortName.toLowerCase()}.png`;
 }
 
-export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
+export function HeroPlayDemo({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" | "de" }) {
   const [stage, setStage] = useState<Stage>("idle");
   const [holding, setHolding] = useState(false);
   const [displayIndex, setDisplayIndex] = useState(0);

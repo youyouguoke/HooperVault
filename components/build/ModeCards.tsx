@@ -116,16 +116,49 @@ const MODES_FR: ModeDef[] = [
   },
 ];
 
+const MODES_DE: ModeDef[] = [
+  {
+    id: "classic",
+    title: "Klassischer Draft",
+    description: "Sieh deine Optionen. Bau mit Strategie.",
+    details: "Wähle legendäre Skills mit voller Transparenz. Perfekt für Neulinge und strategische Builder.",
+    icon: Eye,
+    badge: "Empfohlen",
+    difficulty: "Normal",
+    href: "/de/build/position?mode=classic",
+  },
+  {
+    id: "blind",
+    title: "Blind-Draft",
+    description: "Wähle nach Fähigkeit, nicht nach Ruf.",
+    details: "Legendennamen sind versteckt. Konzentriere dich rein auf Skill-Boni und überraschende Synergien.",
+    icon: EyeOff,
+    badge: "Herausforderung",
+    difficulty: "Schwer",
+    href: "/de/build/position?mode=blind",
+  },
+  {
+    id: "chaos",
+    title: "Chaos-Draft",
+    description: "Unerwartete Einschränkungen. Jeder Draft anders.",
+    details: "Zwei Attribute werden für den gesamten Draft gesperrt, und eine zufällige Runde wird zum blinden Glücksspiel. Passe dich an oder scheitere.",
+    icon: Zap,
+    badge: "Challenge-Modus",
+    difficulty: "Chaos",
+    href: "/de/build/position?mode=chaos",
+  },
+];
+
 const LABELS = {
-  startPrefix: { en: "Start", zhCN: "开始", fr: "Commencer" },
-  difficulty: { en: "Difficulty", zhCN: "难度", fr: "Difficulté" },
+  startPrefix: { en: "Start", zhCN: "开始", fr: "Commencer", de: "Start" },
+  difficulty: { en: "Difficulty", zhCN: "难度", fr: "Difficulté", de: "Schwierigkeit" },
 };
 
-function pickLabel(dict: { en: string; zhCN: string; fr: string }, lang: "en" | "zh-CN" | "fr"): string {
-  return lang === "zh-CN" ? dict.zhCN : lang === "fr" ? dict.fr : dict.en;
+function pickLabel(dict: { en: string; zhCN: string; fr: string; de: string }, lang: "en" | "zh-CN" | "fr" | "de"): string {
+  return lang === "zh-CN" ? dict.zhCN : lang === "fr" ? dict.fr : lang === "de" ? dict.de : dict.en;
 }
 
-export function ModeCards({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
+export function ModeCards({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" | "de" }) {
   return (
     <Suspense fallback={<div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto min-h-[420px]" />}>
       <ModeCardsInner lang={lang} />
@@ -133,13 +166,13 @@ export function ModeCards({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
   );
 }
 
-function ModeCardsInner({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
+function ModeCardsInner({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" | "de" }) {
   const searchParams = useSearchParams();
   // Builder Entry Context (V2.3): a Build Guide preset or Archetype target rides along
   // through mode selection into /build/preset.
   const preset = searchParams.get("preset") || "";
   const target = searchParams.get("target") || "";
-  const modes = (lang === "zh-CN" ? MODES_ZH : lang === "fr" ? MODES_FR : MODES_EN).map((m) => {
+  const modes = (lang === "zh-CN" ? MODES_ZH : lang === "fr" ? MODES_FR : lang === "de" ? MODES_DE : MODES_EN).map((m) => {
     if (!preset && !target) return m;
     const params = new URLSearchParams({ mode: m.id });
     if (preset) params.set("preset", preset);

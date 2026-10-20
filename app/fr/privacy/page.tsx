@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: "Politique de confidentialité de HooperVault. Découvrez comment nous collectons, utilisons et protégeons vos informations personnelles sur notre simulateur de build basketball.",
   alternates: {
     canonical: "/fr/privacy",
-    languages: { en: "/en/privacy", "zh-CN": "/zh-CN/privacy", fr: "/fr/privacy", "x-default": "/en/privacy" },
+    languages: { en: "/en/privacy", "zh-CN": "/zh-CN/privacy", fr: "/fr/privacy", de: "/de/privacy", "x-default": "/en/privacy" },
   },
   robots: { index: false, follow: true },
 };

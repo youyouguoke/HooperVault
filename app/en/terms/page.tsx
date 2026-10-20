@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: "HooperVault terms of use. Review the rules and guidelines for using our basketball build simulator platform.",
   alternates: {
     canonical: "/en/terms",
-    languages: { en: "/en/terms", "zh-CN": "/zh-CN/terms", fr: "/fr/terms", "x-default": "/en/terms" },
+    languages: { en: "/en/terms", "zh-CN": "/zh-CN/terms", fr: "/fr/terms", de: "/de/terms", "x-default": "/en/terms" },
   },
   robots: { index: false, follow: true },
 };

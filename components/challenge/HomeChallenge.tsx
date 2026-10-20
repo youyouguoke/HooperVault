@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Flame, Calendar, ChevronRight, Users, Clock, Trophy } from "lucide-react";
 
-export function HomeChallenge({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
+export function HomeChallenge({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" | "de" }) {
   const [data, setData] = useState<{
     title: string;
     theme: string | null;
@@ -30,13 +30,13 @@ export function HomeChallenge({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" })
       .catch(() => {});
   }, []);
 
-  const label = lang === "zh-CN" ? "每日挑战" : lang === "fr" ? "Défi quotidien" : "Daily Challenge";
-  const title = lang === "zh-CN" ? "今日挑战" : lang === "fr" ? "Défi du jour" : "Today's Challenge";
-  const tryLabel = lang === "zh-CN" ? "参加挑战" : lang === "fr" ? "Commencer le défi" : "Start Challenge";
-  const guidesLabel = lang === "zh-CN" ? "指南" : lang === "fr" ? "Guides" : "Guides";
-  const joinedLabel = lang === "zh-CN" ? "已参与" : lang === "fr" ? "Joueurs inscrits" : "Players Joined";
-  const seedLabel = lang === "zh-CN" ? "种子" : lang === "fr" ? "Seed" : "Seed";
-  const remainingLabel = lang === "zh-CN" ? "剩余" : lang === "fr" ? "Restant" : "Remaining";
+  const label = lang === "zh-CN" ? "每日挑战" : lang === "fr" ? "Défi quotidien" : lang === "de" ? "Tägliche Challenge" : "Daily Challenge";
+  const title = lang === "zh-CN" ? "今日挑战" : lang === "fr" ? "Défi du jour" : lang === "de" ? "Challenge des Tages" : "Today's Challenge";
+  const tryLabel = lang === "zh-CN" ? "参加挑战" : lang === "fr" ? "Commencer le défi" : lang === "de" ? "Challenge starten" : "Start Challenge";
+  const guidesLabel = lang === "zh-CN" ? "指南" : lang === "fr" ? "Guides" : lang === "de" ? "Guides" : "Guides";
+  const joinedLabel = lang === "zh-CN" ? "已参与" : lang === "fr" ? "Joueurs inscrits" : lang === "de" ? "Mitspieler" : "Players Joined";
+  const seedLabel = lang === "zh-CN" ? "种子" : lang === "fr" ? "Seed" : lang === "de" ? "Seed" : "Seed";
+  const remainingLabel = lang === "zh-CN" ? "剩余" : lang === "fr" ? "Restant" : lang === "de" ? "Verbleibend" : "Remaining";
 
   const formatTime = (ms: number) => {
     const hours = Math.floor(ms / (1000 * 60 * 60));
@@ -69,11 +69,11 @@ export function HomeChallenge({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" })
                 <span>{remainingLabel}</span>
               </p>
             )}
-            <p className="text-white font-medium">{data.theme || (lang === "zh-CN" ? "构建、模拟82场比赛、一决高下。" : lang === "fr" ? "Buildez, simulez 82 matchs, rivalisez." : "Build, simulate 82 games, compete.")}</p>
+            <p className="text-white font-medium">{data.theme || (lang === "zh-CN" ? "构建、模拟82场比赛、一决高下。" : lang === "fr" ? "Buildez, simulez 82 matchs, rivalisez." : lang === "de" ? "Baue, simuliere 82 Spiele, trete an." : "Build, simulate 82 games, compete.")}</p>
           </>
         ) : (
           <p className="text-[#A8A8B3] mb-4">
-            {lang === "zh-CN" ? "每天一个全新挑战，与社区一较高下。" : lang === "fr" ? "Un nouveau défi chaque jour. Affrontez la communauté." : "A fresh challenge every day. Compete with the community."}
+            {lang === "zh-CN" ? "每天一个全新挑战，与社区一较高下。" : lang === "fr" ? "Un nouveau défi chaque jour. Affrontez la communauté." : lang === "de" ? "Jeden Tag eine neue Challenge. Tritt gegen die Community an." : "A fresh challenge every day. Compete with the community."}
           </p>
         )}
       </div>

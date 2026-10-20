@@ -101,7 +101,7 @@ const ARCHETYPE_DESCS: Record<string, { en: string; fr: string }> = {
   "Rising Prospect": { en: "A solid foundation with room to grow.", fr: "Des bases solides avec du potentiel." },
 };
 
-function archetypeDesc(name: string, lang: "en" | "zh-CN" | "fr"): string {
+function archetypeDesc(name: string, lang: "en" | "zh-CN" | "fr" | "de"): string {
   const d = ARCHETYPE_DESCS[name];
   if (!d) return "";
   return lang === "fr" ? d.fr : d.en;
@@ -119,7 +119,7 @@ const BADGE_DESCS: Record<string, { en: string; fr: string }> = {
   "Rising Prospect": { en: "A solid foundation with room to grow.", fr: "Des bases solides avec du potentiel." },
 };
 
-function badgeDesc(name: string, lang: "en" | "zh-CN" | "fr"): string {
+function badgeDesc(name: string, lang: "en" | "zh-CN" | "fr" | "de"): string {
   const d = BADGE_DESCS[name];
   if (!d) return "";
   return lang === "fr" ? d.fr : d.en;
@@ -242,61 +242,61 @@ function parseHistory(history: string): (PlayerSkill & { player: LegendaryPlayer
 }
 
 const UI = {
-  legendSecured: { en: "Legend Secured", "zh-CN": "传奇已锁定", fr: "Légende assurée" },
-  yourHooperLegacy: { en: "Your Hooper Legacy", "zh-CN": "你的 Hooper 传奇", fr: "Votre légende Hooper" },
-  loading: { en: "Loading Hooper legacy...", "zh-CN": "正在加载 Hooper 传奇...", fr: "Chargement de la légende Hooper..." },
-  noBuild: { en: "Build a Hooper", "zh-CN": "Build a Hooper", fr: "Build a Hooper" },
-  noBuildDesc: { en: "No Hooper build found here yet. Build your Hooper first, and your legacy card will appear on this page.", "zh-CN": "这里还没有找到 Hooper 构建。先打造你的 Hooper，传奇卡会显示在此页面。", fr: "Aucune build Hooper trouvée ici pour le moment. Créez d'abord votre Hooper, et votre carte de légende apparaîtra sur cette page." },
-  notFound: { en: "Hooper Not Found", "zh-CN": "未找到 Hooper", fr: "Hooper introuvable" },
-  notFoundDesc: { en: "We couldn't find a build with that slug in the vault.", "zh-CN": "在 Vault 中找不到该编号的构建。", fr: "Impossible de trouver une build avec ce slug dans le Vault." },
-  buildAnother: { en: "Build Another", "zh-CN": "重新构建", fr: "Créer un autre" },
-  errorLoading: { en: "Error Loading Legacy", "zh-CN": "加载传奇时出错", fr: "Erreur lors du chargement de la légende" },
-  tryAgain: { en: "Try Again", "zh-CN": "重试", fr: "Réessayer" },
-  ovr: { en: "OVR", "zh-CN": "总评", fr: "OVR" },
-  archetype: { en: "Archetype", "zh-CN": "球风", fr: "Archétype" },
-  fin: { en: "FIN", "zh-CN": "终结", fr: "FIN" },
-  sht: { en: "SHT", "zh-CN": "投射", fr: "TIR" },
-  ply: { en: "PLY", "zh-CN": "组织", fr: "JEU" },
-  def: { en: "DEF", "zh-CN": "防守", fr: "DEF" },
-  legacyStory: { en: "Legacy Story", "zh-CN": "传奇故事", fr: "Histoire de légende" },
-  hofBadges: { en: "Hall of Fame Badges", "zh-CN": "名人堂徽章", fr: "Badges du Hall of Fame" },
-  attributeRadar: { en: "Attribute Radar", "zh-CN": "属性雷达", fr: "Radar des attributs" },
-  noBadges: { en: "No badges earned. Build again for greatness.", "zh-CN": "尚未获得徽章。再次构建，追求卓越。", fr: "Aucun badge obtenu. Reconstruisez pour atteindre la grandeur." },
-  shareLegacy: { en: "Share Legacy", "zh-CN": "分享传奇", fr: "Partager la légende" },
-  emergedAs: { en: "emerged as a", "zh-CN": "成长为一名", fr: "s'est imposé comme un" },
-  blending: { en: "blending the", "zh-CN": "融合了", fr: "alliant l'héritage de" },
-  ofGreatest: { en: "of the greatest to ever play. With a", "zh-CN": "等伟大球员的特质。总评", fr: "parmi les plus grands de tous les temps. Avec un" },
-  statusMark: { en: "OVR rating and", "zh-CN": "分，", fr: "OVR et un statut" },
-  permanentMark: { en: "status, this build leaves a permanent mark on the HooperVault archives.", "zh-CN": "级别，这一构建将在 HooperVault 档案中留下永久印记。", fr: ", cette build laisse une empreinte permanente dans les archives de HooperVault." },
-  seoSubtitle: { en: "Your custom basketball player built from legendary NBA skills.", "zh-CN": "你的自定义篮球球员，由传奇 NBA 技能打造而成。", fr: "Votre joueur de basket personnalisé, construit à partir de skills légendaires NBA." },
-  seoBlockTitle: { en: "Build a Hooper", "zh-CN": "Build a Hooper", fr: "Build a Hooper" },
-  seoBlockP1: { en: "Build a Hooper by combining legendary basketball skills from iconic NBA players. Choose your position, draft legendary players, and steal the skills that define your custom basketball player.", "zh-CN": "通过组合 NBA 标志性传奇球员的篮球技能来 Build a Hooper。选择你的位置，选秀传奇球员，偷师定义你自定义篮球球员的技能。", fr: "Construisez un Hooper en combinant des skills de basket légendaires de joueurs NBA iconiques. Choisissez votre position, draftez des joueurs légendaires et volez les skills qui définissent votre joueur personnalisé." },
-  seoBlockP2: { en: "Every choice changes your Hooper's 13-skill profile. Build a dominant scorer, elite playmaker, defensive specialist, or create a completely unique combination of skills.", "zh-CN": "每个选择都会改变 Hooper 的 13 项技能画像。打造得分霸主、精英组织者、防守专家，或创造完全独特的技能组合。", fr: "Chaque choix modifie le profil de 13 skills de votre Hooper. Créez un scoreur dominant, un meneur d'élite, un spécialiste défensif, ou une combinaison de skills totalement unique." },
-  seoBlockP3: { en: "Once your Hooper is complete, simulate a full NBA season and see how your custom player performs.", "zh-CN": "完成你的 Hooper 后，模拟完整 NBA 赛季，看看你的自定义球员表现如何。", fr: "Une fois votre Hooper terminé, simulez une saison NBA complète et voyez comment votre joueur personnalisé performe." },
-  buildAnotherTitle: { en: "Build Another Hooper", "zh-CN": "再打造一个 Hooper", fr: "Créer un autre Hooper" },
-  buildAnotherDesc: { en: "Want to build another Hooper?", "zh-CN": "想再打造一个 Hooper？", fr: "Envie de créer un autre Hooper ?" },
-  buildAnotherCta: { en: "Build a Hooper", "zh-CN": "Build a Hooper", fr: "Build a Hooper" },
-  moreHoopers: { en: "More Hoopers to Build", "zh-CN": "更多可打造的 Hooper", fr: "Plus de Hoopers à créer" },
-  buildTarget: { en: "Build Target", "zh-CN": "构建目标", fr: "Objectif de build" },
-  targetLabel: { en: "Target", "zh-CN": "目标", fr: "Objectif" },
-  actualLabel: { en: "Your Build", "zh-CN": "实际成果", fr: "Votre build" },
-  targetAchieved: { en: "Target Achieved", "zh-CN": "目标达成", fr: "Objectif atteint" },
-  differentResult: { en: "Different Result", "zh-CN": "不同结果", fr: "Résultat différent" },
-  targetAchievedBody: { en: "You built the archetype you aimed for.", "zh-CN": "你成功打造出了目标球风。", fr: "Vous avez créé l'archétype visé." },
-  differentResultBody: { en: "Your skill choices created a different player identity.", "zh-CN": "你的技能选择塑造了另一种球员身份。", fr: "Vos choix de skills ont créé une identité de joueur différente." },
-  buildAgain: { en: "Build Again", "zh-CN": "再构建一次", fr: "Reconstruire" },
-  exploreArchetype: { en: "Explore This Archetype", "zh-CN": "查看该球风", fr: "Explorer cet archétype" },
-  strengthsHeader: { en: "Strengths", "zh-CN": "优势项", fr: "Points forts" },
-  weaknessesHeader: { en: "Weaknesses", "zh-CN": "短板项", fr: "Points faibles" },
-  eliteTag: { en: "Elite", "zh-CN": "精英", fr: "Élite" },
-  holeTag: { en: "Hole", "zh-CN": "薄弱", fr: "Faible" },
-  linkScoring: { en: "Build a Scoring Hooper", "zh-CN": "打造得分型 Hooper", fr: "Créer un Hooper scoreur" },
-  linkDefensive: { en: "Build a Defensive Hooper", "zh-CN": "打造防守型 Hooper", fr: "Créer un Hooper défensif" },
-  linkPlaymaking: { en: "Build a Playmaking Hooper", "zh-CN": "打造组织型 Hooper", fr: "Créer un Hooper meneur" },
-  linkThreePt: { en: "Build a 3PT Hooper", "zh-CN": "打造三分型 Hooper", fr: "Créer un Hooper à 3 points" },
+  legendSecured: { en: "Legend Secured", "zh-CN": "传奇已锁定", fr: "Légende assurée" , de: "Legende gesichert"},
+  yourHooperLegacy: { en: "Your Hooper Legacy", "zh-CN": "你的 Hooper 传奇", fr: "Votre légende Hooper" , de: "Dein Hooper-Vermächtnis"},
+  loading: { en: "Loading Hooper legacy...", "zh-CN": "正在加载 Hooper 传奇...", fr: "Chargement de la légende Hooper..." , de: "Hooper-Vermächtnis wird geladen..."},
+  noBuild: { en: "Build a Hooper", "zh-CN": "Build a Hooper", fr: "Build a Hooper" , de: "Build a Hooper"},
+  noBuildDesc: { en: "No Hooper build found here yet. Build your Hooper first, and your legacy card will appear on this page.", "zh-CN": "这里还没有找到 Hooper 构建。先打造你的 Hooper，传奇卡会显示在此页面。", fr: "Aucune build Hooper trouvée ici pour le moment. Créez d'abord votre Hooper, et votre carte de légende apparaîtra sur cette page." , de: "Hier wurde noch kein Hooper-Build gefunden. Erstelle zuerst deinen Hooper, und deine Legenden-Karte erscheint auf dieser Seite."},
+  notFound: { en: "Hooper Not Found", "zh-CN": "未找到 Hooper", fr: "Hooper introuvable" , de: "Hooper nicht gefunden"},
+  notFoundDesc: { en: "We couldn't find a build with that slug in the vault.", "zh-CN": "在 Vault 中找不到该编号的构建。", fr: "Impossible de trouver une build avec ce slug dans le Vault." , de: "Wir konnten keinen Build mit diesem Slug im Vault finden."},
+  buildAnother: { en: "Build Another", "zh-CN": "重新构建", fr: "Créer un autre" , de: "Neuen erstellen"},
+  errorLoading: { en: "Error Loading Legacy", "zh-CN": "加载传奇时出错", fr: "Erreur lors du chargement de la légende" , de: "Fehler beim Laden des Vermächtnisses"},
+  tryAgain: { en: "Try Again", "zh-CN": "重试", fr: "Réessayer" , de: "Erneut versuchen"},
+  ovr: { en: "OVR", "zh-CN": "总评", fr: "OVR" , de: "OVR"},
+  archetype: { en: "Archetype", "zh-CN": "球风", fr: "Archétype" , de: "Archetyp"},
+  fin: { en: "FIN", "zh-CN": "终结", fr: "FIN" , de: "FIN"},
+  sht: { en: "SHT", "zh-CN": "投射", fr: "TIR" , de: "WUR"},
+  ply: { en: "PLY", "zh-CN": "组织", fr: "JEU" , de: "SPI"},
+  def: { en: "DEF", "zh-CN": "防守", fr: "DEF" , de: "DEF"},
+  legacyStory: { en: "Legacy Story", "zh-CN": "传奇故事", fr: "Histoire de légende" , de: "Legenden-Story"},
+  hofBadges: { en: "Hall of Fame Badges", "zh-CN": "名人堂徽章", fr: "Badges du Hall of Fame" , de: "Hall-of-Fame-Badges"},
+  attributeRadar: { en: "Attribute Radar", "zh-CN": "属性雷达", fr: "Radar des attributs" , de: "Attributs-Radar"},
+  noBadges: { en: "No badges earned. Build again for greatness.", "zh-CN": "尚未获得徽章。再次构建，追求卓越。", fr: "Aucun badge obtenu. Reconstruisez pour atteindre la grandeur." , de: "Keine Badges erhalten. Baue erneut, um Größe zu erreichen."},
+  shareLegacy: { en: "Share Legacy", "zh-CN": "分享传奇", fr: "Partager la légende" , de: "Legende teilen"},
+  emergedAs: { en: "emerged as a", "zh-CN": "成长为一名", fr: "s'est imposé comme un" , de: "hat sich als"},
+  blending: { en: "blending the", "zh-CN": "融合了", fr: "alliant l'héritage de" , de: "etabliert und verbindet das Erbe von"},
+  ofGreatest: { en: "of the greatest to ever play. With a", "zh-CN": "等伟大球员的特质。总评", fr: "parmi les plus grands de tous les temps. Avec un" , de: "von den größten Spielern aller Zeiten. Mit einem"},
+  statusMark: { en: "OVR rating and", "zh-CN": "分，", fr: "OVR et un statut" , de: "OVR und dem Status"},
+  permanentMark: { en: "status, this build leaves a permanent mark on the HooperVault archives.", "zh-CN": "级别，这一构建将在 HooperVault 档案中留下永久印记。", fr: ", cette build laisse une empreinte permanente dans les archives de HooperVault." , de: "hinterlässt dieser Build einen bleibenden Eindruck in den Archiven von HooperVault."},
+  seoSubtitle: { en: "Your custom basketball player built from legendary NBA skills.", "zh-CN": "你的自定义篮球球员，由传奇 NBA 技能打造而成。", fr: "Votre joueur de basket personnalisé, construit à partir de skills légendaires NBA." , de: "Dein eigener Basketballspieler, gebaut aus legendären NBA-Skills."},
+  seoBlockTitle: { en: "Build a Hooper", "zh-CN": "Build a Hooper", fr: "Build a Hooper" , de: "Build a Hooper"},
+  seoBlockP1: { en: "Build a Hooper by combining legendary basketball skills from iconic NBA players. Choose your position, draft legendary players, and steal the skills that define your custom basketball player.", "zh-CN": "通过组合 NBA 标志性传奇球员的篮球技能来 Build a Hooper。选择你的位置，选秀传奇球员，偷师定义你自定义篮球球员的技能。", fr: "Construisez un Hooper en combinant des skills de basket légendaires de joueurs NBA iconiques. Choisissez votre position, draftez des joueurs légendaires et volez les skills qui définissent votre joueur personnalisé." , de: "Baue einen Hooper, indem du legendäre Basketball-Skills ikonischer NBA-Spieler kombinierst. Wähle deine Position, drafte legendäre Spieler und stiehl die Skills, die deinen eigenen Basketballspieler definieren."},
+  seoBlockP2: { en: "Every choice changes your Hooper's 13-skill profile. Build a dominant scorer, elite playmaker, defensive specialist, or create a completely unique combination of skills.", "zh-CN": "每个选择都会改变 Hooper 的 13 项技能画像。打造得分霸主、精英组织者、防守专家，或创造完全独特的技能组合。", fr: "Chaque choix modifie le profil de 13 skills de votre Hooper. Créez un scoreur dominant, un meneur d'élite, un spécialiste défensif, ou une combinaison de skills totalement unique." , de: "Jede Wahl verändert das 13-Skill-Profil deines Hoopers. Baue einen dominanten Scorer, einen Elite-Playmaker, einen Defensivspezialisten oder eine völlig einzigartige Skill-Kombination."},
+  seoBlockP3: { en: "Once your Hooper is complete, simulate a full NBA season and see how your custom player performs.", "zh-CN": "完成你的 Hooper 后，模拟完整 NBA 赛季，看看你的自定义球员表现如何。", fr: "Une fois votre Hooper terminé, simulez une saison NBA complète et voyez comment votre joueur personnalisé performe." , de: "Sobald dein Hooper fertig ist, simuliere eine komplette NBA-Saison und sieh nach, wie dein eigener Spieler abschneidet."},
+  buildAnotherTitle: { en: "Build Another Hooper", "zh-CN": "再打造一个 Hooper", fr: "Créer un autre Hooper" , de: "Einen weiteren Hooper bauen"},
+  buildAnotherDesc: { en: "Want to build another Hooper?", "zh-CN": "想再打造一个 Hooper？", fr: "Envie de créer un autre Hooper ?" , de: "Lust, einen weiteren Hooper zu bauen?"},
+  buildAnotherCta: { en: "Build a Hooper", "zh-CN": "Build a Hooper", fr: "Build a Hooper" , de: "Build a Hooper"},
+  moreHoopers: { en: "More Hoopers to Build", "zh-CN": "更多可打造的 Hooper", fr: "Plus de Hoopers à créer" , de: "Mehr Hoopers zum Bauen"},
+  buildTarget: { en: "Build Target", "zh-CN": "构建目标", fr: "Objectif de build" , de: "Build-Ziel"},
+  targetLabel: { en: "Target", "zh-CN": "目标", fr: "Objectif" , de: "Ziel"},
+  actualLabel: { en: "Your Build", "zh-CN": "实际成果", fr: "Votre build" , de: "Dein Build"},
+  targetAchieved: { en: "Target Achieved", "zh-CN": "目标达成", fr: "Objectif atteint" , de: "Ziel erreicht"},
+  differentResult: { en: "Different Result", "zh-CN": "不同结果", fr: "Résultat différent" , de: "Anderes Ergebnis"},
+  targetAchievedBody: { en: "You built the archetype you aimed for.", "zh-CN": "你成功打造出了目标球风。", fr: "Vous avez créé l'archétype visé." , de: "Du hast den angestrebten Archetyp gebaut."},
+  differentResultBody: { en: "Your skill choices created a different player identity.", "zh-CN": "你的技能选择塑造了另一种球员身份。", fr: "Vos choix de skills ont créé une identité de joueur différente." , de: "Deine Skill-Wahl hat eine andere Spieler-Identität erschaffen."},
+  buildAgain: { en: "Build Again", "zh-CN": "再构建一次", fr: "Reconstruire" , de: "Erneut bauen"},
+  exploreArchetype: { en: "Explore This Archetype", "zh-CN": "查看该球风", fr: "Explorer cet archétype" , de: "Diesen Archetyp erkunden"},
+  strengthsHeader: { en: "Strengths", "zh-CN": "优势项", fr: "Points forts" , de: "Stärken"},
+  weaknessesHeader: { en: "Weaknesses", "zh-CN": "短板项", fr: "Points faibles" , de: "Schwächen"},
+  eliteTag: { en: "Elite", "zh-CN": "精英", fr: "Élite" , de: "Elite"},
+  holeTag: { en: "Hole", "zh-CN": "薄弱", fr: "Faible" , de: "Schwach"},
+  linkScoring: { en: "Build a Scoring Hooper", "zh-CN": "打造得分型 Hooper", fr: "Créer un Hooper scoreur" , de: "Baue einen Scoring-Hooper"},
+  linkDefensive: { en: "Build a Defensive Hooper", "zh-CN": "打造防守型 Hooper", fr: "Créer un Hooper défensif" , de: "Baue einen Defensive-Hooper"},
+  linkPlaymaking: { en: "Build a Playmaking Hooper", "zh-CN": "打造组织型 Hooper", fr: "Créer un Hooper meneur" , de: "Baue einen Playmaking-Hooper"},
+  linkThreePt: { en: "Build a 3PT Hooper", "zh-CN": "打造三分型 Hooper", fr: "Créer un Hooper à 3 points" , de: "Baue einen 3PT-Hooper"},
 } as const;
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr" | "de"): string {
   return UI[key][lang];
 }
 
@@ -328,7 +328,7 @@ function buildAttributesFromHistory(
   return attrs;
 }
 
-export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" | "zh-CN" | "fr" }) {
+export function HooperResult({ slug, lang = "en" }: { slug: string; lang?: "en" | "zh-CN" | "fr" | "de" }) {
   const [data, setData] = useState<HooperApiData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

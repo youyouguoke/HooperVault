@@ -8,6 +8,7 @@ function useLang() {
   const pathname = usePathname();
   if (pathname?.startsWith("/zh-CN")) return "zh-CN";
   if (pathname?.startsWith("/fr")) return "fr";
+  if (pathname?.startsWith("/de")) return "de";
   return "en";
 }
 
@@ -116,6 +117,41 @@ const UI = {
     ],
     disclaimer: "HooperVault est un projet de fan indépendant de basketball, non affilié à, approuvé par ou lié à la NBA, la NBPA, 2K, Take-Two Interactive ou toute organisation de basketball. Les noms de joueurs et les références de compétences sont utilisés uniquement à des fins de divertissement et d'information.",
     copyright: "Tous droits réservés.",
+  },
+  de: {
+    tagline: "Baue deinen Traum-Hooper mit legendären Skills, simuliere deine Karriere und erschaffe dein Basketball-Erbe.",
+    groups: [
+      {
+        title: "Builder",
+        links: [
+          { label: "Jetzt bauen", href: "/de/build/mode" },
+          { label: "Rangliste", href: "/de/leaderboard" },
+          { label: "Tägliche Challenge", href: "/de/challenge" },
+          { label: "Spieler-Builder", href: "/de/basketball-player-builder" },
+          { label: "Build-a-Bucket-Spiel", href: "/de/build-a-bucket-nba-game" },
+        ],
+      },
+      {
+        title: "Entdecken",
+        links: [
+          { label: "Guides", href: "/de/guides" },
+          { label: "Build-Guides", href: "/de/builds" },
+          { label: "Archetypen", href: "/de/archetypes" },
+          { label: "Legendäre Skills", href: "/de/legends" },
+          { label: "Blog", href: "/de/blog" },
+        ],
+      },
+      {
+        title: "Rechtliches",
+        links: [
+          { label: "Datenschutzrichtlinie", href: "/de/privacy" },
+          { label: "Nutzungsbedingungen", href: "/de/terms" },
+          { label: "Über uns", href: "/de/about" },
+        ],
+      },
+    ],
+    disclaimer: "HooperVault ist ein unabhängiges Fan-Projekt zum Thema Basketball und steht in keiner Verbindung zur NBA, NBPA, 2K, Take-Two Interactive oder einer anderen Basketball-Organisation, wird von diesen nicht unterstützt und ist nicht mit ihnen verbunden. Spielernamen und Skill-Referenzen dienen nur Unterhaltungs- und Informationszwecken.",
+    copyright: "Alle Rechte vorbehalten.",
   },
 };
 

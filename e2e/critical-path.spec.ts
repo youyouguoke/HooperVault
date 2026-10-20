@@ -179,6 +179,36 @@ test.describe("french locale (fr mirror)", () => {
   });
 });
 
+test.describe("german locale (de mirror)", () => {
+  test("home: German content, self canonical, 5-slot hreflang", async ({ page }) => {
+    const res = await page.goto("/de");
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/de$/);
+    const langs = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((els) => els.map((e) => e.getAttribute("hreflang")));
+    expect(langs).toEqual(["en", "zh-CN", "fr", "de", "x-default"]);
+    await expect(page.locator("h1")).toContainText(/NBA/i);
+  });
+  test("builder flow in de: position picker, team draft, canonical noindex", async ({ page }) => {
+    await page.goto("/de/build/mode");
+    const pickerLink = page.locator('a[href*="/de/build/position"]').first();
+    await expect(pickerLink).toBeVisible();
+    await page.goto("/de/build/team?mode=classic&position=PG");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/de\/build\/team$/);
+  });
+  test("de app routes stay noindex", async ({ page }) => {
+    for (const p of ["/de/build/team", "/de/build/position"]) {
+      const res = await page.goto(p);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${p}$`));
+    }
+  });
+  test("header lang switcher offers DE", async ({ page }) => {
+    await page.goto("/de");
+    await expect(page.getByRole("button", { name: /DE|Deutsch/i })).toBeVisible();
+  });
+});
+
 test.describe("challenge & leaderboard integrity", () => {
   test("leaderboard loads with real rows or honest empty state", async ({ page }) => {
     await page.goto("/en/leaderboard");

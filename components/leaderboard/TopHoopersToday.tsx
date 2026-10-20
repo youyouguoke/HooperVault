@@ -68,11 +68,11 @@ function displayName(h: HooperLite): string {
 const RANK_COLORS = ["#F2CA50", "#C0C0C8", "#CD7F32"];
 
 const UI = {
-  todayTop: { en: "Today's Top Hoopers", "zh-CN": "今日最佳球员", fr: "Meilleurs Hoopers du jour" },
-  live: { en: "· Live", "zh-CN": "· 实时数据", fr: "· En direct" },
+  todayTop: { en: "Today's Top Hoopers", "zh-CN": "今日最佳球员", fr: "Meilleurs Hoopers du jour", de: "Top Hoopers des Tages" },
+  live: { en: "· Live", "zh-CN": "· 实时数据", fr: "· En direct", de: "· Live" },
 } as const;
 
-export function TopHoopersToday({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" }) {
+export function TopHoopersToday({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" | "de" }) {
   const [hoopers, setHoopers] = useState<HooperLite[]>([]);
 
   useEffect(() => {

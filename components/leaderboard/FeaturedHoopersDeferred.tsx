@@ -9,7 +9,7 @@ const FeaturedHoopersInner = dynamic(
 );
 
 /** Below-hero section: chunk + mount deferred until the hero has loaded. */
-export function FeaturedHoopersDeferred({ lang }: { lang: "en" | "zh-CN" | "fr" }) {
+export function FeaturedHoopersDeferred({ lang }: { lang: "en" | "zh-CN" | "fr" | "de" }) {
   return (
     <DeferredSection minHeight={420}>
       <FeaturedHoopersInner lang={lang} />

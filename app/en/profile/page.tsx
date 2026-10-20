@@ -121,9 +121,31 @@ const UI = {
     noBuilds: "Pas encore de builds. Commencez à créer votre premier Hooper !",
     startBuilding: "Commencer à créer",
   },
+  de: {
+    title: "Profil",
+    loading: "Profil wird geladen...",
+    signIn: "Bitte melde dich an, um dein Profil zu sehen.",
+    signInBtn: "Mit Google anmelden",
+    stats: "Saisonstatistiken",
+    totalBuilds: "Builds gesamt",
+    bestOvr: "Bester OVR",
+    championships: "Meisterschaften",
+    challenges: "Challenge-Einträge",
+    modeDistribution: "Modus-Verteilung",
+    classic: "Klassisch",
+    blind: "Blind",
+    chaos: "Chaos",
+    recentRuns: "Letzte Runs",
+    freeNote: "Kostenlose Profile zeigen die 50 neuesten Builds.",
+    record: "Bilanz",
+    ovr: "OVR",
+    viewBuild: "Build ansehen",
+    noBuilds: "Noch keine Builds. Erstelle deinen ersten Hooper!",
+    startBuilding: "Jetzt bauen",
+  },
 };
 
-function t(key: keyof typeof UI.en, lang: "en" | "zh-CN" | "fr"): string {
+function t(key: keyof typeof UI.en, lang: "en" | "zh-CN" | "fr" | "de"): string {
   return UI[lang][key];
 }
 
@@ -139,7 +161,7 @@ export function ProfilePageFr() {
   return <ProfilePageInner lang="fr" />;
 }
 
-export function ProfilePageInner({ lang }: { lang: "en" | "zh-CN" | "fr" }) {
+export function ProfilePageInner({ lang }: { lang: "en" | "zh-CN" | "fr" | "de" }) {
   const [data, setData] = useState<ProfileData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

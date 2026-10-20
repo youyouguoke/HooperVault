@@ -67,25 +67,25 @@ type ShareModalProps = {
   legacyStory?: string;
   customImage?: string | null;
   shareUrl?: string;
-  lang?: "en" | "zh-CN" | "fr";
+  lang?: "en" | "zh-CN" | "fr" | "de";
   cardRef?: React.RefObject<HTMLDivElement | null>;
 };
 
 const UI = {
-  title: { en: "Share Your Legacy", "zh-CN": "分享你的传奇", fr: "Partagez votre légende" },
-  copyLink: { en: "Copy Link", "zh-CN": "复制链接", fr: "Copier le lien" },
-  copied: { en: "Copied!", "zh-CN": "已复制!", fr: "Copié !" },
-  twitter: { en: "Share on X", "zh-CN": "分享到 X", fr: "Partager sur X" },
-  reddit: { en: "Share on Reddit", "zh-CN": "分享到 Reddit", fr: "Partager sur Reddit" },
-  discord: { en: "Copy for Discord", "zh-CN": "复制到 Discord", fr: "Copier pour Discord" },
-  wechat: { en: "Share to WeChat", "zh-CN": "转发到微信", fr: "Partager sur WeChat" },
-  wechatHint: { en: "Text copied, paste in WeChat", "zh-CN": "已复制，去微信粘贴发送", fr: "Texte copié, collez dans WeChat" },
-  download: { en: "Download Image", "zh-CN": "下载图片", fr: "Télécharger l'image" },
-  downloading: { en: "Generating...", "zh-CN": "生成中...", fr: "Génération..." },
-  close: { en: "Close", "zh-CN": "关闭", fr: "Fermer" },
+  title: { en: "Share Your Legacy", "zh-CN": "分享你的传奇", fr: "Partagez votre légende", de: "Teile deine Legende" },
+  copyLink: { en: "Copy Link", "zh-CN": "复制链接", fr: "Copier le lien", de: "Link kopieren" },
+  copied: { en: "Copied!", "zh-CN": "已复制!", fr: "Copié !", de: "Kopiert!" },
+  twitter: { en: "Share on X", "zh-CN": "分享到 X", fr: "Partager sur X", de: "Auf X teilen" },
+  reddit: { en: "Share on Reddit", "zh-CN": "分享到 Reddit", fr: "Partager sur Reddit", de: "Auf Reddit teilen" },
+  discord: { en: "Copy for Discord", "zh-CN": "复制到 Discord", fr: "Copier pour Discord", de: "Für Discord kopieren" },
+  wechat: { en: "Share to WeChat", "zh-CN": "转发到微信", fr: "Partager sur WeChat", de: "Auf WeChat teilen" },
+  wechatHint: { en: "Text copied, paste in WeChat", "zh-CN": "已复制，去微信粘贴发送", fr: "Texte copié, collez dans WeChat", de: "Text kopiert, in WeChat einfügen" },
+  download: { en: "Download Image", "zh-CN": "下载图片", fr: "Télécharger l'image", de: "Bild herunterladen" },
+  downloading: { en: "Generating...", "zh-CN": "生成中...", fr: "Génération...", de: "Wird generiert..." },
+  close: { en: "Close", "zh-CN": "关闭", fr: "Fermer", de: "Schließen" },
 };
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr" | "de"): string {
   return UI[key][lang];
 }
 

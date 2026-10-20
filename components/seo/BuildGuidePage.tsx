@@ -28,32 +28,33 @@ const ATTRIBUTE_LABELS: Record<Attribute, string> = {
 };
 
 const UI = {
-  potential: { en: "Potential OVR", "zh-CN": "潜力总评", fr: "OVR Potentiel" },
-  position: { en: "Position", "zh-CN": "位置", fr: "Poste" },
-  archetype: { en: "Archetype", "zh-CN": "球风", fr: "Archétype" },
-  attributeProfile: { en: "Attribute Profile", "zh-CN": "属性配置", fr: "Profil d'attributs" },
-  recommendedSkills: { en: "Recommended Skills", "zh-CN": "推荐技能", fr: "Compétences recommandées" },
-  howToBuild: { en: "How to Build This Hooper", "zh-CN": "如何构建这个 Hooper", fr: "Comment construire ce Hooper" },
-  tryThisBuild: { en: "Use This Build", "zh-CN": "使用这个构建", fr: "Utiliser ce build" },
-  readyTitle: { en: "Ready to test this build?", "zh-CN": "准备好验证这个构建了吗？", fr: "Prêt à tester ce build ?" },
-  readyBody: { en: "Take this build into the Player Builder and simulate a full season.", "zh-CN": "把这个构建带进球员打造器，模拟完整赛季。", fr: "Emmenez ce build dans le Player Builder et simulez une saison complète." },
-  relatedArchetypes: { en: "Related Archetypes", "zh-CN": "相关球风", fr: "Archétypes associés" },
-  relatedLegends: { en: "Related Legend Skills", "zh-CN": "相关传奇技能", fr: "Compétences légendaires associées" },
-  disclaimer: { en: "Player names and skill references are used for entertainment and informational purposes only.", "zh-CN": "球员名称及技能参考仅用于娱乐和信息展示。", fr: "Les noms de joueurs et les références de compétences sont utilisés uniquement à des fins de divertissement et d'information." },
+  potential: { en: "Potential OVR", "zh-CN": "潜力总评", fr: "OVR Potentiel", de: "Potenzial-OVR" },
+  position: { en: "Position", "zh-CN": "位置", fr: "Poste", de: "Position" },
+  archetype: { en: "Archetype", "zh-CN": "球风", fr: "Archétype", de: "Archetyp" },
+  attributeProfile: { en: "Attribute Profile", "zh-CN": "属性配置", fr: "Profil d'attributs", de: "Attributsprofil" },
+  recommendedSkills: { en: "Recommended Skills", "zh-CN": "推荐技能", fr: "Compétences recommandées", de: "Empfohlene Skills" },
+  howToBuild: { en: "How to Build This Hooper", "zh-CN": "如何构建这个 Hooper", fr: "Comment construire ce Hooper", de: "So baust du diesen Hooper" },
+  tryThisBuild: { en: "Use This Build", "zh-CN": "使用这个构建", fr: "Utiliser ce build", de: "Diesen Build nutzen" },
+  readyTitle: { en: "Ready to test this build?", "zh-CN": "准备好验证这个构建了吗？", fr: "Prêt à tester ce build ?", de: "Bereit, diesen Build zu testen?" },
+  readyBody: { en: "Take this build into the Player Builder and simulate a full season.", "zh-CN": "把这个构建带进球员打造器，模拟完整赛季。", fr: "Emmenez ce build dans le Player Builder et simulez une saison complète.", de: "Nimm diesen Build in den Player Builder und simuliere eine komplette Saison." },
+  relatedArchetypes: { en: "Related Archetypes", "zh-CN": "相关球风", fr: "Archétypes associés", de: "Verwandte Archetypen" },
+  relatedLegends: { en: "Related Legend Skills", "zh-CN": "相关传奇技能", fr: "Compétences légendaires associées", de: "Verwandte legendäre Skills" },
+  disclaimer: { en: "Player names and skill references are used for entertainment and informational purposes only.", "zh-CN": "球员名称及技能参考仅用于娱乐和信息展示。", fr: "Les noms de joueurs et les références de compétences sont utilisés uniquement à des fins de divertissement et d'information.", de: "Spielernamen und Skill-Referenzen werden nur zu Unterhaltungs- und Informationszwecken verwendet." },
 };
 
-function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr"): string {
+function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr" | "de"): string {
   return UI[key][lang];
 }
 
-export function BuildGuidePage({ build, lang }: { build: BuildTarget; lang: "en" | "zh-CN" | "fr" }) {
+export function BuildGuidePage({ build, lang }: { build: BuildTarget; lang: "en" | "zh-CN" | "fr" | "de" }) {
   const isZh = lang === "zh-CN";
   const isFr = lang === "fr";
-  const title = isFr ? build.titleFr : isZh ? build.titleZh : build.title;
-  const description = isFr ? build.descriptionFr : isZh ? build.descriptionZh : build.description;
-  const archetype = isFr ? build.archetypeFr : isZh ? build.archetypeZh : build.archetype;
-  const position = isFr ? build.positionFr : isZh ? build.positionZh : build.position;
-  const summary = isFr ? build.summaryFr : isZh ? build.summaryZh : build.summary;
+  const isDe = lang === "de";
+  const title = isDe ? build.titleDe : isFr ? build.titleFr : isZh ? build.titleZh : build.title;
+  const description = isDe ? build.descriptionDe : isFr ? build.descriptionFr : isZh ? build.descriptionZh : build.description;
+  const archetype = isDe ? build.archetypeDe : isFr ? build.archetypeFr : isZh ? build.archetypeZh : build.archetype;
+  const position = isDe ? build.positionDe : isFr ? build.positionFr : isZh ? build.positionZh : build.position;
+  const summary = isDe ? build.summaryDe : isFr ? build.summaryFr : isZh ? build.summaryZh : build.summary;
 
   const attributeBars = (Object.entries(build.targetAttrs) as [Attribute, number][])
     .sort((a, b) => b[1] - a[1])
@@ -65,12 +66,12 @@ export function BuildGuidePage({ build, lang }: { build: BuildTarget; lang: "en"
 
   const relatedArchetypeLinks = ARCHETYPES.slice(0, 3).map((a) => ({
     href: `/${lang}/archetypes/${a.id}`,
-    label: isFr ? a.nameFr : isZh ? a.nameZh : a.name,
+    label: isDe ? a.nameDe : isFr ? a.nameFr : isZh ? a.nameZh : a.name,
   }));
 
   const relatedLegendLinks = LEGEND_SKILL_PAGES.slice(0, 3).map((l) => ({
     href: `/${lang}/legends/${l.id}`,
-    label: isFr ? l.displayNameFr : isZh ? l.displayNameZh : l.displayName,
+    label: isDe ? l.displayNameDe : isFr ? l.displayNameFr : isZh ? l.displayNameZh : l.displayName,
   }));
 
   return (

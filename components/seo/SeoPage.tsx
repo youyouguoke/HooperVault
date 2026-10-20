@@ -10,7 +10,7 @@ type SeoPageHeaderProps = {
   subtitle?: string;
   ctaHref: string;
   ctaLabel: string;
-  lang: "en" | "zh-CN" | "fr";
+  lang: "en" | "zh-CN" | "fr" | "de";
   onCtaClick?: () => void;
 };
 
@@ -52,7 +52,7 @@ export function SeoSection({ title, children, className = "" }: { title?: string
   );
 }
 
-export function RelatedLinks({ links, lang }: { links: { href: string; label: string }[]; lang: "en" | "zh-CN" | "fr" }) {
+export function RelatedLinks({ links, lang }: { links: { href: string; label: string }[]; lang: "en" | "zh-CN" | "fr" | "de" }) {
   return (
     <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
       {links.map((link) => (

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   keywords: ["build a hooper", "篮球球员生成器", "NBA 球员生成器", "自定义篮球球员", "篮球赛季模拟器"],
   alternates: {
     canonical: "/zh-CN",
-    languages: { en: "/en", "zh-CN": "/zh-CN", fr: "/fr", "x-default": "/en" },
+    languages: { en: "/en", "zh-CN": "/zh-CN", fr: "/fr", de: "/de", "x-default": "/en" },
   },
   openGraph: {
     type: "website",

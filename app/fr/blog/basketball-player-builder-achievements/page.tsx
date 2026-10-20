@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   keywords: ["hooper vault", "basketball player builder", "succès hoopervault", "débloquer badges", "jeu de build NBA"],
   alternates: {
     canonical: "/fr/blog/basketball-player-builder-achievements",
-    languages: { en: "/en/blog/basketball-player-builder-achievements", "zh-CN": "/zh-CN/blog/basketball-player-builder-achievements", fr: "/fr/blog/basketball-player-builder-achievements", "x-default": "/en/blog/basketball-player-builder-achievements" },
+    languages: { en: "/en/blog/basketball-player-builder-achievements", "zh-CN": "/zh-CN/blog/basketball-player-builder-achievements", fr: "/fr/blog/basketball-player-builder-achievements", de: "/de/blog/basketball-player-builder-achievements", "x-default": "/en/blog/basketball-player-builder-achievements" },
   },
   openGraph: {
     type: "article",

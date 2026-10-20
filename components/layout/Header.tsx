@@ -8,21 +8,22 @@ import { Button } from "@/components/ui/Button";
 import { Menu, X, Globe, ChevronDown, LogOut, User } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
 
-type Lang = "en" | "zh-CN" | "fr";
+type Lang = "en" | "zh-CN" | "fr" | "de";
 
 function useLang(): Lang {
   const pathname = usePathname();
   if (pathname?.startsWith("/zh-CN")) return "zh-CN";
   if (pathname?.startsWith("/fr")) return "fr";
+  if (pathname?.startsWith("/de")) return "de";
   return "en";
 }
 
-const LOCALES: Lang[] = ["en", "zh-CN", "fr"];
+const LOCALES: Lang[] = ["en", "zh-CN", "fr", "de"];
 
 function localizedHref(path: string, lang: Lang) {
   for (const locale of LOCALES) {
     if (path === `/${locale}` || path.startsWith(`/${locale}/`)) {
-      return path.replace(/^\/(en|zh-CN|fr)/, `/${lang}`);
+      return path.replace(/^\/(en|zh-CN|fr|de)/, `/${lang}`);
     }
   }
   return path;
@@ -91,6 +92,27 @@ const UI = {
     profile: "Profil",
     signIn: "Se connecter",
     signOut: "Se déconnecter",
+  },
+  de: {
+    nav: [
+      { href: "/de/build/mode", label: "Builder" },
+      { href: "/de/leaderboard", label: "Rangliste" },
+      { href: "/de/challenge", label: "Tägliche Challenge" },
+    ],
+    explore: {
+      label: "Entdecken",
+      items: [
+        { href: "/de/guides", label: "Guides" },
+        { href: "/de/builds", label: "Build-Guides" },
+        { href: "/de/archetypes", label: "Archetypen" },
+        { href: "/de/legends", label: "Legendäre Skills" },
+        { href: "/de/about", label: "Über uns" },
+      ],
+    },
+    cta: "Jetzt bauen",
+    profile: "Profil",
+    signIn: "Anmelden",
+    signOut: "Abmelden",
   },
 };
 
@@ -202,6 +224,7 @@ const LANG_OPTIONS: { id: Lang; label: string }[] = [
   { id: "en", label: "EN" },
   { id: "zh-CN", label: "中文" },
   { id: "fr", label: "FR" },
+  { id: "de", label: "DE" },
 ];
 
 function LangSwitcher({ lang, pathname }: { lang: Lang; pathname: string }) {
