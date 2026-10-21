@@ -8,22 +8,23 @@ import { Button } from "@/components/ui/Button";
 import { Menu, X, Globe, ChevronDown, LogOut, User } from "lucide-react";
 import { useAuth } from "@/components/providers/AuthProvider";
 
-type Lang = "en" | "zh-CN" | "fr" | "de";
+type Lang = "en" | "zh-CN" | "fr" | "de" | "es";
 
 function useLang(): Lang {
   const pathname = usePathname();
   if (pathname?.startsWith("/zh-CN")) return "zh-CN";
   if (pathname?.startsWith("/fr")) return "fr";
   if (pathname?.startsWith("/de")) return "de";
+  if (pathname?.startsWith("/es")) return "es";
   return "en";
 }
 
-const LOCALES: Lang[] = ["en", "zh-CN", "fr", "de"];
+const LOCALES: Lang[] = ["en", "zh-CN", "fr", "de", "es"];
 
 function localizedHref(path: string, lang: Lang) {
   for (const locale of LOCALES) {
     if (path === `/${locale}` || path.startsWith(`/${locale}/`)) {
-      return path.replace(/^\/(en|zh-CN|fr|de)/, `/${lang}`);
+      return path.replace(/^\/(en|zh-CN|fr|de|es)/, `/${lang}`);
     }
   }
   return path;
@@ -113,6 +114,27 @@ const UI = {
     profile: "Profil",
     signIn: "Anmelden",
     signOut: "Abmelden",
+  },
+  es: {
+    nav: [
+      { href: "/es/build/mode", label: "Creador" },
+      { href: "/es/leaderboard", label: "Clasificación" },
+      { href: "/es/challenge", label: "Desafío diario" },
+    ],
+    explore: {
+      label: "Explorar",
+      items: [
+        { href: "/es/guides", label: "Guías" },
+        { href: "/es/builds", label: "Guías de build" },
+        { href: "/es/archetypes", label: "Arquetipos" },
+        { href: "/es/legends", label: "Habilidades de leyenda" },
+        { href: "/es/about", label: "Acerca de" },
+      ],
+    },
+    cta: "Empieza a crear",
+    profile: "Perfil",
+    signIn: "Iniciar sesión",
+    signOut: "Cerrar sesión",
   },
 };
 
@@ -225,6 +247,7 @@ const LANG_OPTIONS: { id: Lang; label: string }[] = [
   { id: "zh-CN", label: "中文" },
   { id: "fr", label: "FR" },
   { id: "de", label: "DE" },
+  { id: "es", label: "ES" },
 ];
 
 function LangSwitcher({ lang, pathname }: { lang: Lang; pathname: string }) {

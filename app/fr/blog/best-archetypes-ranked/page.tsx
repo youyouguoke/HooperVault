@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   keywords: ["hooper vault", "basketball player builder", "meilleur archétype hoopervault", "classement archétypes", "jeu de build NBA"],
   alternates: {
     canonical: "/fr/blog/best-archetypes-ranked",
-    languages: { en: "/en/blog/best-archetypes-ranked", "zh-CN": "/zh-CN/blog/best-archetypes-ranked", fr: "/fr/blog/best-archetypes-ranked", de: "/de/blog/best-archetypes-ranked", "x-default": "/en/blog/best-archetypes-ranked" },
+    languages: { en: "/en/blog/best-archetypes-ranked", "zh-CN": "/zh-CN/blog/best-archetypes-ranked", fr: "/fr/blog/best-archetypes-ranked", de: "/de/blog/best-archetypes-ranked", es: "/es/blog/best-archetypes-ranked", "x-default": "/en/blog/best-archetypes-ranked" },
   },
   openGraph: {
     type: "article",

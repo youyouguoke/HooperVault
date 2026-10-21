@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   keywords: ["Hooper erstellen", "Basketball-Spielergenerator", "NBA-Spielergenerator", "individueller Basketball-Spieler", "Basketball-Spieler erstellen"],
   alternates: {
     canonical: "/de/build/mode",
-    languages: { en: "/en/build/mode", "zh-CN": "/zh-CN/build/mode", fr: "/fr/build/mode", de: "/de/build/mode", "x-default": "/en/build/mode" },
+    languages: { en: "/en/build/mode", "zh-CN": "/zh-CN/build/mode", fr: "/fr/build/mode", de: "/de/build/mode", es: "/es/build/mode", "x-default": "/en/build/mode" },
   },
 };
 

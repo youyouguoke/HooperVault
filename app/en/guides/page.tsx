@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   keywords: ["hooper vault", "basketball player builder", "NBA build game", "basketball season simulator"],
   alternates: {
     canonical: "/en/guides",
-    languages: { en: "/en/guides", "zh-CN": "/zh-CN/guides", fr: "/fr/guides", de: "/de/guides", "x-default": "/en/guides" },
+    languages: { en: "/en/guides", "zh-CN": "/zh-CN/guides", fr: "/fr/guides", de: "/de/guides", es: "/es/guides", "x-default": "/en/guides" },
   },
   openGraph: {
     type: "website",

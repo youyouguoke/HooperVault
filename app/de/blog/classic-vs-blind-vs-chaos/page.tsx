@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   keywords: ["hooper vault", "basketball player builder", "draft-modi vergleich", "classic blind chaos modus", "NBA build spiel"],
   alternates: {
     canonical: "/de/blog/classic-vs-blind-vs-chaos",
-    languages: { en: "/en/blog/classic-vs-blind-vs-chaos", "zh-CN": "/zh-CN/blog/classic-vs-blind-vs-chaos", fr: "/fr/blog/classic-vs-blind-vs-chaos", de: "/de/blog/classic-vs-blind-vs-chaos", "x-default": "/en/blog/classic-vs-blind-vs-chaos" },
+    languages: { en: "/en/blog/classic-vs-blind-vs-chaos", "zh-CN": "/zh-CN/blog/classic-vs-blind-vs-chaos", fr: "/fr/blog/classic-vs-blind-vs-chaos", de: "/de/blog/classic-vs-blind-vs-chaos", es: "/es/blog/classic-vs-blind-vs-chaos", "x-default": "/en/blog/classic-vs-blind-vs-chaos" },
   },
   openGraph: {
     type: "article",

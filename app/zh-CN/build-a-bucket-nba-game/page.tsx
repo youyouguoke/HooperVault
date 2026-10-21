@@ -29,6 +29,7 @@ export const metadata: Metadata = {
       "zh-CN": "/zh-CN/build-a-bucket-nba-game",
       fr: "/fr/build-a-bucket-nba-game",
       de: "/de/build-a-bucket-nba-game",
+      es: "/es/build-a-bucket-nba-game",
       "x-default": "/en/build-a-bucket-nba-game",
     },
   },

@@ -1,0 +1,465 @@
+"use client";
+
+import { useMemo, useState, useEffect, useRef, Suspense } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+
+import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
+import { Section } from "@/components/ui/Section";
+import {
+  ATTRIBUTES,
+  type Attribute,
+  POSITION_MODIFIERS,
+} from "@/data/legends";
+import {
+  getTeamById,
+  getSkillById as getTeamSkillById,
+  type HistoricTeam,
+  type LegendaryPlayer,
+  type PlayerSkill,
+} from "@/data/teams";
+import {
+  Swords,
+  ChevronRight,
+  Trophy,
+  Zap,
+  Shield,
+  Star,
+} from "lucide-react";
+import { useAuth } from "@/components/providers/AuthProvider";
+import { deterministicIndex, generatePlayerNameParts as generatePlayerName } from "@/lib/seeded-names";
+
+const CARTOON_AVATARS = [
+  "/images/cartoon-avatars/avatar-01.jpg",
+  "/images/cartoon-avatars/avatar-02.jpg",
+  "/images/cartoon-avatars/avatar-03.jpg",
+  "/images/cartoon-avatars/avatar-04.jpg",
+  "/images/cartoon-avatars/avatar-05.jpg",
+  "/images/cartoon-avatars/avatar-06.jpg",
+  "/images/cartoon-avatars/avatar-07.jpg",
+  "/images/cartoon-avatars/avatar-08.jpg",
+  "/images/cartoon-avatars/avatar-09.jpg",
+  "/images/cartoon-avatars/avatar-10.jpg"];
+
+function generateBaseAttributes(seed: number): Record<Attribute, number> {
+  // Deterministic per-seed attribute variance: base 65..84 gives more
+  // variety across builds while keeping the same build reproducible.
+  const base: Record<Attribute, number> = {
+    shooting: 75, mid_range: 75, finishing: 75, dunk: 75, passing: 75,
+    ball_handle: 75, perimeter_defense: 75, interior_defense: 75, block: 75,
+    rebound: 75, speed: 75, strength: 75, clutch: 75,
+  };
+  (Object.keys(base) as Attribute[]).forEach((attr) => {
+    const offset = deterministicIndex(seed, attr, 20, "base");
+    base[attr] = 65 + offset;
+  });
+  return base;
+}
+
+const ATTRIBUTE_LABELS: Record<Attribute, string> = {
+  shooting: "3PT",
+  mid_range: "Mid",
+  finishing: "Finishing",
+  dunk: "Dunk",
+  passing: "Passing",
+  ball_handle: "Handle",
+  perimeter_defense: "Perim D",
+  interior_defense: "Interior D",
+  block: "Block",
+  rebound: "Rebound",
+  speed: "Speed",
+  strength: "Fuerza",
+  clutch: "Clutch",
+};
+
+const ARCHETYPE_DESCS: Record<string, { en: string; fr: string; de: string; es: string }> = {
+  "Two-Way Superstar": { en: "Elite on both ends of the floor.", fr: "D'élite des deux côtés du terrain.", de: "Auf beiden Seiten des Feldes elitär.", es: "Élite en ambos lados de la pista." },
+  "Legendary Slasher": { en: "Unstoppable at the rim.", fr: "Irrésistible près du cercle.", de: "Am Korb unaufhaltsam.", es: "Irrésistible bajo el aro." },
+  "Floor General": { en: "Controls the tempo.", fr: "Maître du tempo.", de: "Kontrolliert das Tempo.", es: "Controla el tempo." },
+  "Splash Legend": { en: "Elite perimeter threat.", fr: "Menace périphérique d'élite.", de: "Elitäre Bedrohung von der Perimeter.", es: "Amenaza perimetral de élite." },
+  "Rim Protector": { en: "Anchor of the defense.", fr: "Ancre de la défense.", de: "Anker der Verteidigung.", es: "Ancla de la defensa." },
+  "Versatile Wing": { en: "No weaknesses, all-around threat.", fr: "Sans faille, menace complète.", de: "Keine Schwächen, rundum Bedrohung.", es: "Sin debilidades, amenaza completa." },
+  "Rising Prospect": { en: "A solid foundation with room to grow.", fr: "Des bases solides avec du potentiel.", de: "Ein solides Fundament mit Luft nach oben.", es: "Una base sólida con margen de mejora." },
+};
+
+const ARCHETYPES = [
+  {
+    name: "Two-Way Superstar",
+    icon: Shield,
+    conditions: (attrs: Record<Attribute, number>) =>
+      (attrs.perimeter_defense >= 80 || attrs.interior_defense >= 80 || attrs.block >= 80) &&
+      (attrs.shooting >= 80 || attrs.finishing >= 80 || attrs.mid_range >= 80),
+  },
+  {
+    name: "Legendary Slasher",
+    icon: Swords,
+    conditions: (attrs: Record<Attribute, number>) =>
+      attrs.finishing >= 85 && attrs.dunk >= 80 && attrs.speed >= 75,
+  },
+  {
+    name: "Floor General",
+    icon: Zap,
+    conditions: (attrs: Record<Attribute, number>) =>
+      attrs.passing >= 85 && attrs.ball_handle >= 80 && attrs.speed >= 75,
+  },
+  {
+    name: "Splash Legend",
+    icon: Trophy,
+    conditions: (attrs: Record<Attribute, number>) =>
+      attrs.shooting >= 85 && attrs.mid_range >= 75,
+  },
+  {
+    name: "Rim Protector",
+    icon: Shield,
+    conditions: (attrs: Record<Attribute, number>) =>
+      attrs.block >= 85 && (attrs.interior_defense >= 80 || attrs.rebound >= 80),
+  },
+  {
+    name: "Versatile Wing",
+    icon: Swords,
+    conditions: (attrs: Record<Attribute, number>) => {
+      const vals = Object.values(attrs);
+      return vals.every((v) => v >= 70) && vals.reduce((a, b) => a + b, 0) / vals.length >= 78;
+    },
+  }];
+
+export default function PreviewPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#111317]" />}>
+      <PreviewPageInner />
+    </Suspense>
+  );
+}
+
+function PreviewPageInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const position = (searchParams.get("position") || "SG") as keyof typeof POSITION_MODIFIERS;
+  const mode = searchParams.get("mode") || "classic";
+  const teamId = searchParams.get("team") || "95-96-bulls";
+  const seedParam = parseInt(searchParams.get("seed") || "1", 10);
+  const historyParam = searchParams.get("history") || "";
+  const challengeId = searchParams.get("challenge");
+  const presetParam = searchParams.get("preset");
+  const targetParam = searchParams.get("target");
+
+  const team = useMemo(() => getTeamById(teamId), [teamId]);
+
+  const skills = useMemo(() => {
+    if (historyParam) {
+      return historyParam
+        .split(",")
+        .map((id) => getTeamSkillById(id))
+        .filter(Boolean) as (PlayerSkill & { player: LegendaryPlayer; team: HistoricTeam })[];
+    }
+    return [];
+  }, [historyParam, team]);
+
+  const [saving, setSaving] = useState(false);
+  const { user } = useAuth();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Random initial cartoon avatar
+  const [avatarIndex, setAvatarIndex] = useState(() => Math.floor(Math.random() * CARTOON_AVATARS.length));
+  const defaultImage = CARTOON_AVATARS[avatarIndex];
+  const [customImage, setCustomImage] = useState<string | null>(null);
+  const shuffleAvatar = () => { setAvatarIndex((i) => (i + 1) % CARTOON_AVATARS.length); };
+  const [customName, setCustomName] = useState("");
+
+  // Set default name from auth or generated name
+  useEffect(() => {
+    if (user?.name) {
+      setCustomName(user.name);
+    } else {
+      const generated = generatePlayerName(seedParam, position);
+      setCustomName(generated.lastName ? `${generated.firstName} ${generated.lastName}` : generated.firstName);
+    }
+  }, [user, seedParam, position]);
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        // Scale to fit 400x560 box, preserve aspect ratio, no crop
+        const maxW = 400, maxH = 840;
+        let w = img.width, h = img.height;
+        if (w > maxW || h > maxH) {
+          const ratio = Math.min(maxW / w, maxH / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d")!;
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressed = canvas.toDataURL("image/jpeg", 0.7);
+        setCustomImage(compressed);
+      };
+      img.src = reader.result as string;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const displayImage = customImage || defaultImage;
+  const displayName = customName.trim() || "Tu Hooper";
+
+  const attributes: Record<Attribute, number> = useMemo(() => {
+    const attrs = generateBaseAttributes(seedParam);
+    const modifiers = POSITION_MODIFIERS[position] || {};
+    for (const [key, value] of Object.entries(modifiers)) {
+      attrs[key as Attribute] += value;
+    }
+    skills.forEach((skill) => {
+      attrs[skill.attribute as Attribute] = Math.min(99, attrs[skill.attribute as Attribute] + skill.bonus);
+    });
+    return attrs;
+  }, [position, skills, seedParam]);
+
+  // Chaos drafts steal 11 skills (2 attributes locked), so normalize
+  // the OVR ceiling by draft length to keep cross-mode balance.
+  const ovrDenominator = (mode === "chaos" ? 11 : 13) * 10; // max skill bonus is 10; *12 capped classic OVR at ~82
+
+  const overall = useMemo(() => {
+    const totalBonus = skills.reduce((sum, s) => sum + s.bonus, 0);
+    return Math.max(0, Math.min(99, Math.round(totalBonus / ovrDenominator * 99)));
+  }, [skills]);
+
+  const archetype = useMemo(() => {
+    return ARCHETYPES.find((a) => a.conditions(attributes)) || { name: "Rising Prospect", icon: Swords };
+  }, [attributes]);
+
+
+  const positionNames: Record<string, string> = {
+    PG: "Base",
+    SG: "Escolta",
+    SF: "Alero",
+    PF: "Ala-Pívot",
+    C: "Pívot",
+  };
+
+  return (
+    <>
+      <div className="relative overflow-hidden border-b border-white/8 bg-[#111317] pt-16 pb-6">
+        <div className="stadium-glow" />
+        <Container>
+          <div className="relative z-10 text-center">
+            <p className="font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-widest text-[#F2CA50] font-bold mb-2">
+              Paso 5 de 5
+            </p>
+            <h1 className="font-[family-name:var(--font-anton)] text-3xl md:text-5xl text-white uppercase tracking-wide">
+              Vista previa del build
+            </h1>
+          </div>
+        </Container>
+      </div>
+
+      <Section className="relative">
+        <Container>
+          <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="legendary-card rounded-2xl p-6 md:p-8">
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <p className="text-[#A8A8B3] font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-wider mb-1">
+                      {positionNames[position]}
+                    </p>
+                    {team && (
+                      <p className="text-[#F2CA50] text-xs uppercase tracking-wider font-bold mb-2">
+                        {team.season} {team.teamName} · {team.record}
+                      </p>
+                    )}
+                    <h2 className="font-[family-name:var(--font-anton)] text-4xl md:text-5xl text-white uppercase tracking-wide">
+                      {archetype.name}
+                    </h2>
+                    <p className="text-[#A8A8B3] mt-2">{ARCHETYPE_DESCS[archetype.name]?.es ?? ARCHETYPE_DESCS[archetype.name]?.en ?? ""}</p>
+                  </div>
+                  <div className="text-center bg-[#F2CA50]/10 border border-[#F2CA50]/30 rounded-xl px-4 py-3">
+                    <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">OVR</div>
+                    <div className="font-[family-name:var(--font-space-grotesk)] text-4xl font-bold text-[#F2CA50]">
+                      {overall}
+                    </div>
+                  </div>
+                </div>
+                <div className="relative h-[630px] rounded-lg overflow-hidden mb-6 border border-white/10">
+                  <img
+                    src={displayImage}
+                    alt={displayName}
+                    className="absolute inset-0 w-full h-full object-cover object-top opacity-90"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#111317] via-transparent to-transparent" />
+                  <div className="absolute bottom-3 right-3 z-20 flex gap-2">
+                    <button onClick={(e) => { e.stopPropagation(); shuffleAvatar(); }} className="px-3 py-1.5 rounded-lg bg-black/60 text-white text-xs backdrop-blur-sm hover:bg-black/80 transition-colors">
+                      ↻ Aleatorio
+                    </button>
+                    <button onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }} className="px-3 py-1.5 rounded-lg bg-black/60 text-white text-xs backdrop-blur-sm hover:bg-black/80 transition-colors">
+                      📷 Subir foto
+                    </button>
+                  </div>
+                  <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
+                </div>
+
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
+                {ATTRIBUTES.map((attr) => (
+                  <div key={attr} className="bg-[#1a1c20] border border-white/5 rounded-lg p-3 text-center">
+                    <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">{ATTRIBUTE_LABELS[attr]}</div>
+                    <div
+                      className={`font-[family-name:var(--font-space-grotesk)] text-xl font-bold ${
+                        attributes[attr] >= 90 ? "text-[#F2CA50]" : attributes[attr] >= 75 ? "text-white" : "text-[#A8A8B3]"
+                      }`}
+                    >
+                      {attributes[attr]}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 space-y-6">
+              <div className="glass-card rounded-2xl p-6">
+                <h3 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">
+                  Skills drafteadas
+                </h3>
+                <div className="space-y-3 max-h-[360px] overflow-y-auto hide-scrollbar pr-1">
+                  {skills.map((skill, i) => (
+                    <div
+                      key={`${skill.id}-${i}`}
+                      className="flex items-center justify-between bg-[#1a1c20]/70 rounded-lg p-3 border border-white/5"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div
+                          className={`w-2 h-8 rounded-full ${
+                            skill.rarity === "legendary" ? "bg-[#F2CA50]" : skill.rarity === "epic" ? "bg-[#6CB9FF]" : "bg-[#A8A8B3]"
+                          }`}
+                        />
+                        <div>
+                          <div className="text-white font-medium text-sm">{skill.name}</div>
+                          <div className="text-[10px] uppercase tracking-wider text-[#A8A8B3]">
+                            {skill.player.fullName} &middot; {ATTRIBUTE_LABELS[skill.attribute as Attribute]} +{skill.bonus}
+                          </div>
+                        </div>
+                      </div>
+                      <span
+                        className={`text-[10px] uppercase tracking-wider px-2 py-1 rounded border ${
+                          skill.rarity === "legendary"
+                            ? "text-[#F2CA50] border-[#F2CA50]/30 bg-[#F2CA50]/10"
+                            : skill.rarity === "epic"
+                            ? "text-[#6CB9FF] border-[#6CB9FF]/30 bg-[#6CB9FF]/10"
+                            : "text-[#A8A8B3] border-white/10 bg-white/5"
+                        }`}
+                      >
+                        {skill.rarity}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Player Identity */}
+              <div className="glass-card rounded-2xl p-6">
+                <h3 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">
+                  Ponle un nombre a tu Hooper
+                </h3>
+                <p className="text-sm text-[#A8A8B3] mb-4">
+                  {user ? "Sesión iniciada como " + user.name + ". Personaliza el nombre de tu Hooper abajo." : "Ponle un nombre a tu Hooper. Haz clic en la imagen para subir una foto."}
+                </p>
+                <input
+                  type="text"
+                  value={customName}
+                  onChange={(e) => setCustomName(e.target.value)}
+                  placeholder="Nombre de tu Hooper"
+                  maxLength={30}
+                  className="w-full bg-[#1a1c20] border border-white/10 rounded-lg px-4 py-3 text-white font-[family-name:var(--font-space-grotesk)] text-sm placeholder:text-[#A8A8B3]/50 focus:outline-none focus:border-[#F2CA50]/50 transition-colors"
+                />
+                <p className="text-[10px] text-[#A8A8B3] mt-2">
+                  {user ? "Se usa el nombre de tu cuenta de Google. Edítalo para personalizarlo." : "Haz clic en la imagen del jugador de arriba para subir una foto personalizada."}
+                </p>
+              </div>
+
+              <div className="glass-card rounded-2xl p-6">
+                <h3 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">
+                  Guardar este build
+                </h3>
+                <p className="text-sm text-[#A8A8B3] mb-6">
+                  Guarda este Hooper en el Vault, simula la temporada y genera tu página de leyenda permanente.
+                </p>
+                <Button
+                  onClick={async () => {
+                    setSaving(true);
+                    try {
+                      // The input box has top priority: what the user typed wins over
+                      // the Google account name and the generated name. A single-word
+                      // name is stored with last_name = NULL and displays as the
+                      // first name only (no auto-assign).
+                      const trimmedName = customName.trim();
+                      let nameParts: string[];
+                      if (trimmedName) {
+                        nameParts = trimmedName.split(/\s+/);
+                      } else if (user?.name) {
+                        nameParts = user.name.trim().split(/\s+/).filter(Boolean);
+                      } else {
+                        const generated = generatePlayerName(seedParam, position);
+                        nameParts = [generated.firstName, generated.lastName];
+                      }
+                      const firstName = nameParts[0] || null;
+                      const lastName = nameParts.length > 1 ? nameParts.slice(1).join(" ") : null;
+                      const payload = {
+                        position,
+                        mode,
+                        team: teamId,
+                        seed: seedParam,
+                        history: historyParam || skills.map((s) => s.id).join(","),
+                        overall,
+                        archetype: archetype.name,
+                        firstName,
+                        lastName,
+                      };
+                      const res = await fetch("/api/hoopers", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload),
+                      });
+                      const data = await res.json();
+                      if (!res.ok || !data.slug) {
+                        console.error("Save failed:", res.status, data);
+                        return;
+                      }
+                      // Store name and image for simulate page to pick up
+                      try {
+                        localStorage.setItem("hoopervault_hooper_name", displayName);
+                        if (customImage) {
+                          localStorage.setItem("hoopervault_hooper_image", customImage);
+                        } else {
+                          localStorage.removeItem("hoopervault_hooper_image");
+                        }
+                      } catch {}
+                      const challengeParam = challengeId ? `&challenge=${challengeId}` : "";
+                      const entryParam = `${presetParam ? `&preset=${presetParam}` : ""}${targetParam ? `&target=${targetParam}` : ""}`;
+                      const redirectUrl = `/es/simulate?position=${position}&mode=${mode}&team=${teamId}&seed=${seedParam}&slug=${data.slug}&history=${encodeURIComponent(historyParam || skills.map((s) => s.id).join(","))}${challengeParam}${entryParam}`;
+                      router.push(redirectUrl);
+                    } catch (err) {
+                      console.error("Save & Simulate error:", err);
+                    } finally {
+                      setSaving(false);
+                    }
+                  }}
+                  disabled={saving}
+                  variant="secondary"
+                  fullWidth
+                  size="xl"
+                >
+                  {saving ? "Guardando..." : <><Trophy className="h-5 w-5 mr-2" /> Guardar y simular</>}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+    </>
+  );
+}

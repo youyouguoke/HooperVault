@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   keywords: ["hooper 99 overall", "meilleur overall joueur de basket", "meilleur build hoopervault", "build le mieux noté", "build 99 overall", "note max basketball player builder"],
   alternates: {
     canonical: "/fr/blog/how-to-get-99-overall",
-    languages: { en: "/en/blog/how-to-get-99-overall", "zh-CN": "/zh-CN/blog/how-to-get-99-overall", fr: "/fr/blog/how-to-get-99-overall", de: "/de/blog/how-to-get-99-overall", "x-default": "/en/blog/how-to-get-99-overall" },
+    languages: { en: "/en/blog/how-to-get-99-overall", "zh-CN": "/zh-CN/blog/how-to-get-99-overall", fr: "/fr/blog/how-to-get-99-overall", de: "/de/blog/how-to-get-99-overall", es: "/es/blog/how-to-get-99-overall", "x-default": "/en/blog/how-to-get-99-overall" },
   },
   openGraph: {
     type: "article",

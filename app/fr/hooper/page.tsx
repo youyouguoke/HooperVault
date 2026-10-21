@@ -21,6 +21,7 @@ export const metadata: Metadata = {
       "zh-CN": "/zh-CN/hooper",
       fr: "/fr/hooper",
       de: "/de/hooper",
+      es: "/es/hooper",
       "x-default": "/en/hooper",
     },
   },

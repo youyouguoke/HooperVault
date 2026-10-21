@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   keywords: ["build a bucket NBA game", "build scoreur NBA", "basketball player builder", "meilleur build shooteur", "comment build un scoreur", "simulateur de saison de basket"],
   alternates: {
     canonical: "/fr/blog/build-a-bucket-nba-game",
-    languages: { en: "/en/blog/build-a-bucket-nba-game", "zh-CN": "/zh-CN/blog/build-a-bucket-nba-game", fr: "/fr/blog/build-a-bucket-nba-game", de: "/de/blog/build-a-bucket-nba-game", "x-default": "/en/blog/build-a-bucket-nba-game" },
+    languages: { en: "/en/blog/build-a-bucket-nba-game", "zh-CN": "/zh-CN/blog/build-a-bucket-nba-game", fr: "/fr/blog/build-a-bucket-nba-game", de: "/de/blog/build-a-bucket-nba-game", es: "/es/blog/build-a-bucket-nba-game", "x-default": "/en/blog/build-a-bucket-nba-game" },
   },
   openGraph: {
     type: "article",

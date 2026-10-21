@@ -16,7 +16,7 @@ export const metadata: Metadata = {
       en: "/en/builds",
       "zh-CN": "/zh-CN/builds",
       fr: "/fr/builds",
-      de: "/de/builds",
+      de: "/de/builds", es: "/es/builds",
       "x-default": "/en/builds",
     },
   },

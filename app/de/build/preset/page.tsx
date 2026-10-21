@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
   alternates: {
     canonical: "/de/build/preset",
-    languages: { en: "/en/build/preset", "zh-CN": "/zh-CN/build/preset", fr: "/fr/build/preset", de: "/de/build/preset", "x-default": "/en/build/preset" },
+    languages: { en: "/en/build/preset", "zh-CN": "/zh-CN/build/preset", fr: "/fr/build/preset", de: "/de/build/preset", es: "/es/build/preset", "x-default": "/en/build/preset" },
   },
 };
 

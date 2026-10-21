@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   keywords: ["basketball spieler builder", "basketball spieler erstellen", "eigener basketball spieler", "nba spieler ersteller", "basketball saison simulator", "spielerbau spiel"],
   alternates: {
     canonical: "/de/basketball-player-builder",
-    languages: { en: "/en/basketball-player-builder", "zh-CN": "/zh-CN/basketball-player-builder", fr: "/fr/basketball-player-builder", de: "/de/basketball-player-builder", "x-default": "/en/basketball-player-builder" },
+    languages: { en: "/en/basketball-player-builder", "zh-CN": "/zh-CN/basketball-player-builder", fr: "/fr/basketball-player-builder", de: "/de/basketball-player-builder", es: "/es/basketball-player-builder", "x-default": "/en/basketball-player-builder" },
   },
   openGraph: {
     type: "website",

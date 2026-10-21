@@ -9,6 +9,7 @@ function useLang() {
   if (pathname?.startsWith("/zh-CN")) return "zh-CN";
   if (pathname?.startsWith("/fr")) return "fr";
   if (pathname?.startsWith("/de")) return "de";
+  if (pathname?.startsWith("/es")) return "es";
   return "en";
 }
 
@@ -152,6 +153,41 @@ const UI = {
     ],
     disclaimer: "HooperVault ist ein unabhängiges Fan-Projekt zum Thema Basketball und steht in keiner Verbindung zur NBA, NBPA, 2K, Take-Two Interactive oder einer anderen Basketball-Organisation, wird von diesen nicht unterstützt und ist nicht mit ihnen verbunden. Spielernamen und Skill-Referenzen dienen nur Unterhaltungs- und Informationszwecken.",
     copyright: "Alle Rechte vorbehalten.",
+  },
+  es: {
+    tagline: "Crea al Hooper de tus sueños con habilidades de leyenda, simula tu carrera y forja tu legado en el baloncesto.",
+    groups: [
+      {
+        title: "Creador",
+        links: [
+          { label: "Empieza a crear", href: "/es/build/mode" },
+          { label: "Clasificación", href: "/es/leaderboard" },
+          { label: "Desafío diario", href: "/es/challenge" },
+          { label: "Creador de jugador", href: "/es/basketball-player-builder" },
+          { label: "Juego Build a Bucket", href: "/es/build-a-bucket-nba-game" },
+        ],
+      },
+      {
+        title: "Explorar",
+        links: [
+          { label: "Guías", href: "/es/guides" },
+          { label: "Guías de build", href: "/es/builds" },
+          { label: "Arquetipos", href: "/es/archetypes" },
+          { label: "Habilidades de leyenda", href: "/es/legends" },
+          { label: "Blog", href: "/es/blog" },
+        ],
+      },
+      {
+        title: "Legal",
+        links: [
+          { label: "Política de privacidad", href: "/es/privacy" },
+          { label: "Condiciones de uso", href: "/es/terms" },
+          { label: "Acerca de", href: "/es/about" },
+        ],
+      },
+    ],
+    disclaimer: "HooperVault es un proyecto independiente de baloncesto hecho por fans, no afiliado, respaldado ni conectado con la NBA, la NBPA, 2K, Take-Two Interactive ni ninguna organización de baloncesto. Los nombres de los jugadores y las referencias de habilidades se utilizan solo con fines de entretenimiento e información.",
+    copyright: "Todos los derechos reservados.",
   },
 };
 

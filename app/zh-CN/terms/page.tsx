@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: "HooperVault 使用条款。查看使用我们篮球构建模拟器平台的规则和指南。",
   alternates: {
     canonical: "/zh-CN/terms",
-    languages: { en: "/en/terms", "zh-CN": "/zh-CN/terms", fr: "/fr/terms", de: "/de/terms", "x-default": "/en/terms" },
+    languages: { en: "/en/terms", "zh-CN": "/zh-CN/terms", fr: "/fr/terms", de: "/de/terms", es: "/es/terms", "x-default": "/en/terms" },
   },
   robots: { index: true, follow: true },
 };

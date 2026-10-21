@@ -185,7 +185,7 @@ test.describe("german locale (de mirror)", () => {
     expect(res?.status()).toBe(200);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/de$/);
     const langs = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((els) => els.map((e) => e.getAttribute("hreflang")));
-    expect(langs).toEqual(["en", "zh-CN", "fr", "de", "x-default"]);
+    expect(langs).toEqual(["en", "zh-CN", "fr", "de", "es", "x-default"]);
     await expect(page.locator("h1")).toContainText(/NBA/i);
   });
   test("builder flow in de: position picker, team draft, canonical noindex", async ({ page }) => {
@@ -206,6 +206,36 @@ test.describe("german locale (de mirror)", () => {
   test("header lang switcher offers DE", async ({ page }) => {
     await page.goto("/de");
     await expect(page.getByRole("button", { name: /DE|Deutsch/i })).toBeVisible();
+  });
+});
+
+test.describe("spanish locale (es mirror)", () => {
+  test("home: Spanish content, self canonical, 6-slot hreflang", async ({ page }) => {
+    const res = await page.goto("/es");
+    expect(res?.status()).toBe(200);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/es$/);
+    const langs = await page.locator('link[rel="alternate"][hreflang]').evaluateAll((els) => els.map((e) => e.getAttribute("hreflang")));
+    expect(langs).toEqual(["en", "zh-CN", "fr", "de", "es", "x-default"]);
+    await expect(page.locator("h1")).toContainText(/NBA/i);
+  });
+  test("builder flow in es: position picker, team draft, canonical noindex", async ({ page }) => {
+    await page.goto("/es/build/mode");
+    const pickerLink = page.locator('a[href*="/es/build/position"]').first();
+    await expect(pickerLink).toBeVisible();
+    await page.goto("/es/build/team?mode=classic&position=PG");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/es\/build\/team$/);
+  });
+  test("es app routes stay noindex", async ({ page }) => {
+    for (const p of ["/es/build/team", "/es/build/position"]) {
+      const res = await page.goto(p);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${p}$`));
+    }
+  });
+  test("header lang switcher offers ES", async ({ page }) => {
+    await page.goto("/es");
+    await expect(page.locator("header").getByText("ES", { exact: true }).first()).toBeVisible();
   });
 });
 

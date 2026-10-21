@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: "Nutzungsbedingungen von HooperVault. Lies die Regeln und Richtlinien für die Nutzung unserer Basketball-Build-Simulator-Plattform.",
   alternates: {
     canonical: "/de/terms",
-    languages: { en: "/en/terms", "zh-CN": "/zh-CN/terms", fr: "/fr/terms", de: "/de/terms", "x-default": "/en/terms" },
+    languages: { en: "/en/terms", "zh-CN": "/zh-CN/terms", fr: "/fr/terms", de: "/de/terms", es: "/es/terms", "x-default": "/en/terms" },
   },
   robots: { index: false, follow: true },
 };

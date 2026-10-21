@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   keywords: ["basketball player builder guide", "hoopervault guide", "NBA build strategie", "basketball simulator tipps"],
   alternates: {
     canonical: "/de/blog",
-    languages: { en: "/en/blog", "zh-CN": "/zh-CN/blog", fr: "/fr/blog", de: "/de/blog", "x-default": "/en/blog" },
+    languages: { en: "/en/blog", "zh-CN": "/zh-CN/blog", fr: "/fr/blog", de: "/de/blog", es: "/es/blog", "x-default": "/en/blog" },
   },
   openGraph: {
     type: "website",

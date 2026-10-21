@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   keywords: ["篮球球员构建器", "创建篮球球员", "自定义篮球球员", "NBA 球员构建器"],
   alternates: {
     canonical: "/zh-CN/basketball-player-builder",
-    languages: { en: "/en/basketball-player-builder", "zh-CN": "/zh-CN/basketball-player-builder", fr: "/fr/basketball-player-builder", de: "/de/basketball-player-builder", "x-default": "/en/basketball-player-builder" },
+    languages: { en: "/en/basketball-player-builder", "zh-CN": "/zh-CN/basketball-player-builder", fr: "/fr/basketball-player-builder", de: "/de/basketball-player-builder", es: "/es/basketball-player-builder", "x-default": "/en/basketball-player-builder" },
   },
   robots: { index: false, follow: true },
 };

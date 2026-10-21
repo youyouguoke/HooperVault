@@ -64,18 +64,18 @@ function getDisplayName(h: Hooper): string {
   return h.slug.split("-")[0].toUpperCase() + " Builder";
 }
 
-function getTier(overall: number, lang: "en" | "zh-CN" | "fr" | "de"): { label: string; color: string } {
-  if (overall >= 95) return { label: lang === "zh-CN" ? "传奇" : lang === "fr" ? "Légendaire" : lang === "de" ? "Legendär" : "Legendary", color: "#F2CA50" };
-  if (overall >= 90) return { label: lang === "zh-CN" ? "精英" : lang === "fr" ? "Élite" : lang === "de" ? "Elite" : "Elite", color: "#6CB9FF" };
+function getTier(overall: number, lang: "en" | "zh-CN" | "fr" | "de" | "es"): { label: string; color: string } {
+  if (overall >= 95) return { label: lang === "zh-CN" ? "传奇" : lang === "fr" ? "Légendaire" : lang === "de" ? "Legendär" : lang === "es" ? "Legendario" : "Legendary", color: "#F2CA50" };
+  if (overall >= 90) return { label: lang === "zh-CN" ? "精英" : lang === "fr" ? "Élite" : lang === "de" ? "Elite" : lang === "es" ? "Élite" : "Elite", color: "#6CB9FF" };
   if (overall >= 80) return { label: lang === "zh-CN" ? "球星" : lang === "fr" ? "Star" : lang === "de" ? "Star" : "Star", color: "#FF5E07" };
-  return { label: lang === "zh-CN" ? "潜力新星" : lang === "fr" ? "En ascension" : lang === "de" ? "Aufsteigend" : "Rising", color: "#A8A8B3" };
+  return { label: lang === "zh-CN" ? "潜力新星" : lang === "fr" ? "En ascension" : lang === "de" ? "Aufsteigend" : lang === "es" ? "En ascenso" : "Rising", color: "#A8A8B3" };
 }
 
 const UI = {
-  viewLeaderboard: { en: "View Leaderboard", "zh-CN": "查看排行榜", fr: "Voir le classement", de: "Rangliste ansehen" },
+  viewLeaderboard: { en: "View Leaderboard", "zh-CN": "查看排行榜", fr: "Voir le classement", de: "Rangliste ansehen", es: "Ver clasificación" },
 } as const;
 
-export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" | "de" }) {
+export function FeaturedHoopers({ lang = "en" }: { lang?: "en" | "zh-CN" | "fr" | "de" | "es" }) {
   const [hoopers, setHoopers] = useState<Hooper[]>([]);
 
   useEffect(() => {

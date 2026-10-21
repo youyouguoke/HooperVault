@@ -15,6 +15,7 @@ export const metadata: Metadata = {
       "zh-CN": "/zh-CN/leaderboard",
       fr: "/fr/leaderboard",
       de: "/de/leaderboard",
+      es: "/es/leaderboard",
       "x-default": "/en/leaderboard",
     },
   },

@@ -103,9 +103,32 @@ const COPY = {
       C: "Rim-Protector. Blocks und reine Kraft.",
     },
   },
+  es: {
+    back: "Volver a los modos",
+    eyebrow: "Paso 2 de 2",
+    title: "Elige tu posición",
+    subtitle:
+      "Tu posición define la identidad de tu Hooper: los bonus de atributos se aplican al build final e influyen en los nombres generados.",
+    note: "Los bonus se añaden después de robar las 13 habilidades.",
+    start: "Empezar draft",
+    names: {
+      PG: "Base",
+      SG: "Escolta",
+      SF: "Alero",
+      PF: "Ala-Pívot",
+      C: "Pívot",
+    },
+    blurbs: {
+      PG: "Director de juego. Pases y bote de élite.",
+      SG: "Anotador perimetral. Tiro y velocidad.",
+      SF: "Ala de dos bandas. Finalización y defensa.",
+      PF: "Fuerza interior. Rebotes y potencia.",
+      C: "Ancla del aro. Tapones y pura potencia.",
+    },
+  },
 } as const;
 
-type Lang = "en" | "zh-CN" | "fr" | "de";
+type Lang = "en" | "zh-CN" | "fr" | "de" | "es";
 
 function bonusLine(position: string, lang: Lang): string {
   const mods = POSITION_MODIFIERS[position] || {};
