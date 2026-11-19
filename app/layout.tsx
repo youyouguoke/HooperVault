@@ -114,6 +114,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://plausible.shipsolo.io" />
         <link rel="preconnect" href="https://feedback-hub.youyouguoke.workers.dev" />
+        {/* Adsterra popunder — right before </head> per dashboard instructions; native tag so it lands in exported HTML */}
+        {process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_SRC ? (
+          <script
+            data-cfasync="false"
+            src={process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_SRC}
+          ></script>
+        ) : null}
       </head>
       <body className="min-h-full flex flex-col bg-[#0B0B12] text-white">
         <AuthProvider>
@@ -144,6 +151,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-1">{children}</main>
         <Footer />
         </AuthProvider>
+        {/* Adsterra social bar — right above </body> per dashboard instructions */}
+        {process.env.NEXT_PUBLIC_ADSTERRA_SOCIAL_SRC ? (
+          <script
+            data-cfasync="false"
+            src={process.env.NEXT_PUBLIC_ADSTERRA_SOCIAL_SRC}
+          ></script>
+        ) : null}
       </body>
     </html>
   );
