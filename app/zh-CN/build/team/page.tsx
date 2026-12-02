@@ -504,7 +504,7 @@ function TeamPageInner() {
       <div className="flex-1 grid lg:grid-cols-[1fr_540px] min-h-0">
         {/* LEFT GAMEPLAY AREA */}
         <section className="relative p-4 lg:p-10 overflow-hidden flex flex-col min-h-0">
-          <div className="flex-1 lg:h-full flex flex-col min-h-0 overflow-y-auto lg:overflow-visible">
+          <div className="flex-1 lg:h-full flex flex-col min-h-0 overflow-y-auto">
           {/* STATE 01: DRAW TEAM */}
           {state === "draw" && (
             <div className="h-full flex flex-col">
