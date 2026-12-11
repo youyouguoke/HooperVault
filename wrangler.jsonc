@@ -1,6 +1,6 @@
 {
   "name": "hoopervault",
-  "compatibility_date": "2026-08-05",
+  "compatibility_date": "2026-08-01",
   "pages_build_output_dir": "dist",
   "d1_databases": [
     {
