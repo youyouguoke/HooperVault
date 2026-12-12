@@ -1,32 +1,10 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Anton, Space_Grotesk, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { JsonLd, buildWebSiteSchema } from "@/components/seo/JsonLd";
-
-const anton = Anton({
-  variable: "--font-anton",
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "optional",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  display: "optional",
-});
-
-const hankenGrotesk = Hanken_Grotesk({
-  variable: "--font-hanken-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  display: "optional",
-});
 
 const siteUrl = "https://hoopervault.com";
 const ogImage = `${siteUrl}/images/og-default.jpg`;
@@ -107,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${spaceGrotesk.variable} ${hankenGrotesk.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <head>
         <JsonLd data={websiteJsonLd} />
