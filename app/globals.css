@@ -24,6 +24,10 @@
 }
 
 :root {
+  /* Font stacks — replaces next/font/google (build env cannot resolve those modules). */
+  --font-anton: "Anton", "Arial Narrow", Impact, sans-serif;
+  --font-space-grotesk: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-hanken-grotesk: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
   --background: #111317;
   --foreground: #e2e2e8;
   --gold: #f2ca50;
