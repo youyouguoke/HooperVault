@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { ChevronRight, RotateCcw, Share2, Wand2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ShareModal } from "@/components/ui/ShareModal";
-import { trackEvent } from "@/lib/analytics";
 import {
   ATTRIBUTES,
   LEGENDS,
@@ -210,7 +209,6 @@ export function HomeBuilderTool() {
     };
     setResult(sim);
     setShareOpen(true);
-    trackEvent("home_builder_simulate", { position, archetype, ovr });
   };
 
   return (
