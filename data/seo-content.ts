@@ -1342,6 +1342,59 @@ export const ARCHETYPES_INDEX_GUIDE: ArchetypeIndexSection[] = [
   },
 ];
 
+// --- /en/build-a-bucket-nba-game 扩写内容（七个章节，按顺序渲染） ---
+export const BUILD_A_BUCKET_GUIDE: ArchetypeIndexSection[] = [
+  {
+    title: "什么叫一个 bucket（得分手）建法",
+    paragraphs: [
+      "bucket 在篮球黑话里就是得分手：一个被场上依赖去拿分的人。想 build a bucket nba 风格的球员，就要把技能点集中在投篮、中距离和终结这三条得分主线上，让球队的半场进攻围绕他展开。",
+      "在这类 build a bucket nba 建法里，防守和组织只点到够用即可——你的价值体现在记分牌上，而不是数据表的其他栏位。",
+    ],
+  },
+  {
+    title: "得分手优先点的技能：投篮、中距离、终结",
+    paragraphs: [
+      "第一优先级是投篮（3PT）：现代得分手的基本盘，决定防守要在离你多远的地方开始施压。第二优先级是中距离（Mid）：在换防和关键回合里最稳定的取分手段。第三优先级是终结（Finishing）：突破到篮下把机会换成分数。",
+      "点满 13 项技能时，把剩下的点数适当分给 clutch 和 speed，让得分手在末节和转换进攻里也能接到球就出分。",
+    ],
+  },
+  {
+    title: "位置与原型：得分后卫走向 Splash Legend 或 Legendary Slasher",
+    paragraphs: [
+      "得分手最自然的位置是得分后卫（SG）。如果你把点数压在投篮和中距离上，原型会判定为 Splash Legend（水花传奇）；如果你把点数压在终结和冲击篮筐上，原型会判定为 Legendary Slasher（传奇突破手）。",
+      "两条路线都是合格的 bucket 建法：Splash Legend 在三分线外解决战斗，Legendary Slasher 在篮筐之上完成进攻，按自己喜欢的得分方式选即可。",
+    ],
+  },
+  {
+    title: "一套完整的得分手预设示例",
+    paragraphs: [
+      "可以直接照抄的一套预设：位置选 SG；技能优先级为 3PT > Mid > Finishing > Clutch > Speed；13 项技能全部点满后，原型判定会落在 Splash Legend 或 Legendary Slasher。",
+      "如果你想要更偏外线的版本，多压 3PT 和 Mid；想要更偏冲击的版本，多压 Finishing 和速度。两套预设都能在组人工具里一键验证。",
+    ],
+  },
+  {
+    title: "在 82 场模拟里看得分表现",
+    paragraphs: [
+      "建完之后跑一个 82 场赛季模拟，重点看场均得分、命中率和球队战绩：一个合格的 bucket 应该是队内场均得分最高的球员，并且能带队打出胜多负少的战绩。",
+      "如果场均得分不理想，通常说明投篮或终结的点数不够集中——回组人工具微调两三项技能再跑一次模拟即可。",
+    ],
+  },
+  {
+    title: "常见问题",
+    paragraphs: [
+      "问：得分手要不要点防守？答：点到不拖后腿即可，点数仍应集中在三条得分主线上。",
+      "问：Splash Legend 和 Legendary Slasher 哪个得分更高？答：取决于模拟对位，外线建法场均三分产量更高，突破建法罚球和篮下产量更高，建议两套都跑一遍 82 场模拟对比。",
+    ],
+  },
+  {
+    title: "用上面的预设直接开建",
+    paragraphs: [
+      "组人工具的流程很简单：按得分手预设点技能、选原型、模拟赛季看场均得分——照抄上面的预设，把 13 项技能点满，跑完 82 场模拟就知道这个 bucket 的成色。",
+      "现在就去 /en/basketball-player-builder 开始建人：选 SG、按预设点满技能、确认原型判定，然后直接进入赛季模拟。",
+    ],
+  },
+];
+
 export function getBuildBySlug(slug: string): BuildTarget | undefined {
   return BUILDS.find((b) => b.slug === slug);
 }
