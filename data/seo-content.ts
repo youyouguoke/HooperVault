@@ -1272,6 +1272,76 @@ export const LEGEND_SKILL_PAGES: LegendSkillPage[] = [
   },
 ];
 
+// --- /en/archetypes 扩写内容（八个章节，按顺序渲染） ---
+export type ArchetypeIndexSection = {
+  title: string;
+  paragraphs: string[];
+};
+
+export const ARCHETYPES_INDEX_GUIDE: ArchetypeIndexSection[] = [
+  {
+    title: "六个原型一句话定位",
+    paragraphs: [
+      "Splash Legend（水花传奇）：靠超远射程和快速出手拉开空间的外线威胁。",
+      "Floor General（球场指挥官）：用传球、视野和控球掌控节奏的组织核心。",
+      "Legendary Slasher（传奇突破手）：以终结、扣篮和速度冲击篮筐的攻击手。",
+      "Rim Protector（禁区守护者）：用盖帽、篮板和内线存在感镇守禁区的防守锚点。",
+      "Two-Way Superstar（攻防一体巨星）：进攻端高效得分、防守端锁死对手最强球员。",
+      "Versatile Wing（全能侧翼）：没有短板的全能型侧翼，能填补场上任何角色。",
+    ],
+  },
+  {
+    title: "Splash Legend：技能点法与位置",
+    paragraphs: [
+      "推荐位置：得分后卫（SG），也可以打控球后卫走超远射程路线。技能点法优先把 shooting 和 mid_range 拉高，再补 speed 和 clutch：先把三分推到最高，用中距离保持稳定输出，最后用关键球属性接管末节。",
+      "在组人工具里选 SG、按这个顺序点满 13 项技能，原型判定就会落到 Splash Legend。",
+    ],
+  },
+  {
+    title: "Floor General：技能点法与位置",
+    paragraphs: [
+      "推荐位置：控球后卫（PG）。技能点法以 passing 和 ball_handle 为核心，辅以 speed 和 clutch：传球与控球拉满后，用速度撕裂防线，用关键球属性做最后时刻的决策。",
+      "这个原型的代价是个人得分量下降，适合喜欢让队友变好的玩家。",
+    ],
+  },
+  {
+    title: "Legendary Slasher：技能点法与位置",
+    paragraphs: [
+      "推荐位置：得分后卫（SG）或小前锋（SF）。技能点法优先 finishing、dunk 和 speed，再补少量 ball_handle：把终结和扣篮推高，用速度冲击换防和快攻，在篮筐之上完成进攻。",
+      "外线投射是它的短板，点技能时不必为三分浪费点数。",
+    ],
+  },
+  {
+    title: "Rim Protector：技能点法与位置",
+    paragraphs: [
+      "推荐位置：中锋（C）。技能点法把 block、interior_defense 和 rebound 拉满，再补 strength：盖帽和内线防守决定禁区的威慑力，篮板保证球权，力量对抗低位背打。",
+      "如果队伍需要一个能抹掉队友失误的防守核心，选这个原型。",
+    ],
+  },
+  {
+    title: "Two-Way Superstar 与 Versatile Wing：技能点法与位置",
+    paragraphs: [
+      "Two-Way Superstar 推荐位置：小前锋（SF）。点法上平衡 shooting 和 perimeter_defense，再补 finishing 与 speed——需要时得分，防守时接管对手最强的外线球员。",
+      "Versatile Wing 同样推荐 SF，点法思路是把每项属性都保持在 80 以上：均衡就是它最大的优势，能根据对位随时切换角色。两者都需要较高的总评投入，但回报是攻防两端都不吃亏。",
+    ],
+  },
+  {
+    title: "按打法选原型：对号入座",
+    paragraphs: [
+      "喜欢在三分线外解决战斗：选 Splash Legend。喜欢持球组织、喂饼队友：选 Floor General。喜欢冲击篮筐、扣篮终结：选 Legendary Slasher。",
+      "喜欢镇守禁区、盖帽篮板一把抓：选 Rim Protector。想攻防两端都接管比赛：选 Two-Way Superstar。想要一个什么都能做的万金油：选 Versatile Wing。",
+    ],
+  },
+  {
+    title: "常见问题与回到组人工具",
+    paragraphs: [
+      "常见问题：原型不是手动选择的，而是由你的技能点法决定的——选好位置、把 13 项技能点满之后，系统会根据你的点法判定原型。判定结果不满意时，微调两三项技能的侧重通常就能切换到相邻原型。",
+      "想验证构建强度，可以在组人工具里模拟一个 82 场赛季，看场均数据和球队战绩；表现达标的球员还能生成传奇卡留作纪念。",
+      "现在就回到组人工具开始建人：打开 /en/basketball-player-builder，选位置、点满 13 项技能、看出原型、模拟 82 场赛季、生成传奇卡，整个流程一气呵成。",
+    ],
+  },
+];
+
 export function getBuildBySlug(slug: string): BuildTarget | undefined {
   return BUILDS.find((b) => b.slug === slug);
 }
