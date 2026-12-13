@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
+import { AnalyticsTags } from "@/components/analytics/AnalyticsTags";
 import { Footer } from "@/components/layout/Footer";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { JsonLd, buildWebSiteSchema } from "@/components/seo/JsonLd";
@@ -102,24 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-full flex flex-col bg-[#0B0B12] text-white">
         <AuthProvider>
-          {/* Plausible Analytics */}
-          <Script
-          defer
-          data-domain="hoopervault.com"
-          src="https://plausible.shipsolo.io/js/script.js"
-          strategy="afterInteractive"
-        />
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-YCFDTDKMTQ"
-          strategy="afterInteractive"
-        />
-        <Script id="ga4" strategy="afterInteractive">{`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-YCFDTDKMTQ');
-        `}</Script>
+          <AnalyticsTags />
         <Script
           src="https://feedback-hub.youyouguoke.workers.dev/widget.js"
           data-site-id="hoopervault"
