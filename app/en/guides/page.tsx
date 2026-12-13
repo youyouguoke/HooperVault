@@ -72,7 +72,7 @@ export default function GuidesPage() {
       <Section>
         <Container>
           <div className="max-w-4xl mx-auto grid gap-10">
-            <GuideItem number="01" title="How the Draft Works" body="You get 13 picks. Each pick is one legendary skill that adds points to a specific attribute. The order and combination of skills determine your Hooper's final ratings, archetype, and story." />
+            <GuideItem number="01" title="How the Draft Works" body={<>You get 13 picks. Each pick is one legendary skill that adds points to a specific attribute. The order and combination of skills determine your Hooper's final ratings, archetype, and story. Ready to try it? <Link href="/en/basketball-player-builder" className="text-[#F2CA50] hover:underline">Build a NBA player</Link> right in your browser.</>} />
             <GuideItem number="02" title="Pick a Mode" body="Classic mode gives you a balanced draft with full visibility. Blind mode hides ratings, forcing you to trust names and instincts. Both modes unlock the same archetypes — the challenge is how you get there." />
             <GuideItem number="03" title="Read the Archetype" body="After 13 picks you receive an archetype like Two-Way Superstar, Splash Legend, or Floor General. This is your build identity and determines which badges you can unlock." />
             <GuideItem number="04" title="Simulate the Season" body="An 82-game schedule tests your build against generated opponents. Wins, rival matchups, and streaks all add to your Hooper's legend. Make the playoffs and battle through four rounds to win the championship." />
@@ -110,7 +110,7 @@ function ExploreCard({ href, title, body }: { href: string; title: string; body:
   );
 }
 
-function GuideItem({ number, title, body }: { number: string; title: string; body: string }) {
+function GuideItem({ number, title, body }: { number: string; title: string; body: React.ReactNode }) {
   return (
     <div className="glass-card rounded-xl p-6 md:p-8">
       <div className="flex items-start gap-5">
