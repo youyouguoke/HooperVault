@@ -2,11 +2,12 @@
 
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent } from "@/lib/site-events";
 
 /**
- * Hero CTA button with click tracking. Client wrapper so server pages
- * (home en/zh) can attach onClick analytics without becoming client components.
+ * Hero CTA button with click tracking, through the single site-events
+ * helper. Client wrapper so server pages (home en/zh) can attach onClick
+ * analytics without becoming client components.
  */
 export function HeroCta({
   href,
