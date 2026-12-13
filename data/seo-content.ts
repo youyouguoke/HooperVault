@@ -1272,6 +1272,129 @@ export const LEGEND_SKILL_PAGES: LegendSkillPage[] = [
   },
 ];
 
+// --- /en/archetypes 扩写内容（八个章节，按顺序渲染） ---
+export type ArchetypeIndexSection = {
+  title: string;
+  paragraphs: string[];
+};
+
+export const ARCHETYPES_INDEX_GUIDE: ArchetypeIndexSection[] = [
+  {
+    title: "六个原型一句话定位",
+    paragraphs: [
+      "Splash Legend（水花传奇）：靠超远射程和快速出手拉开空间的外线威胁。",
+      "Floor General（球场指挥官）：用传球、视野和控球掌控节奏的组织核心。",
+      "Legendary Slasher（传奇突破手）：以终结、扣篮和速度冲击篮筐的攻击手。",
+      "Rim Protector（禁区守护者）：用盖帽、篮板和内线存在感镇守禁区的防守锚点。",
+      "Two-Way Superstar（攻防一体巨星）：进攻端高效得分、防守端锁死对手最强球员。",
+      "Versatile Wing（全能侧翼）：没有短板的全能型侧翼，能填补场上任何角色。",
+    ],
+  },
+  {
+    title: "Splash Legend：技能点法与位置",
+    paragraphs: [
+      "推荐位置：得分后卫（SG），也可以打控球后卫走超远射程路线。技能点法优先把 shooting 和 mid_range 拉高，再补 speed 和 clutch：先把三分推到最高，用中距离保持稳定输出，最后用关键球属性接管末节。",
+      "在组人工具里选 SG、按这个顺序点满 13 项技能，原型判定就会落到 Splash Legend。",
+    ],
+  },
+  {
+    title: "Floor General：技能点法与位置",
+    paragraphs: [
+      "推荐位置：控球后卫（PG）。技能点法以 passing 和 ball_handle 为核心，辅以 speed 和 clutch：传球与控球拉满后，用速度撕裂防线，用关键球属性做最后时刻的决策。",
+      "这个原型的代价是个人得分量下降，适合喜欢让队友变好的玩家。",
+    ],
+  },
+  {
+    title: "Legendary Slasher：技能点法与位置",
+    paragraphs: [
+      "推荐位置：得分后卫（SG）或小前锋（SF）。技能点法优先 finishing、dunk 和 speed，再补少量 ball_handle：把终结和扣篮推高，用速度冲击换防和快攻，在篮筐之上完成进攻。",
+      "外线投射是它的短板，点技能时不必为三分浪费点数。",
+    ],
+  },
+  {
+    title: "Rim Protector：技能点法与位置",
+    paragraphs: [
+      "推荐位置：中锋（C）。技能点法把 block、interior_defense 和 rebound 拉满，再补 strength：盖帽和内线防守决定禁区的威慑力，篮板保证球权，力量对抗低位背打。",
+      "如果队伍需要一个能抹掉队友失误的防守核心，选这个原型。",
+    ],
+  },
+  {
+    title: "Two-Way Superstar 与 Versatile Wing：技能点法与位置",
+    paragraphs: [
+      "Two-Way Superstar 推荐位置：小前锋（SF）。点法上平衡 shooting 和 perimeter_defense，再补 finishing 与 speed——需要时得分，防守时接管对手最强的外线球员。",
+      "Versatile Wing 同样推荐 SF，点法思路是把每项属性都保持在 80 以上：均衡就是它最大的优势，能根据对位随时切换角色。两者都需要较高的总评投入，但回报是攻防两端都不吃亏。",
+    ],
+  },
+  {
+    title: "按打法选原型：对号入座",
+    paragraphs: [
+      "喜欢在三分线外解决战斗：选 Splash Legend。喜欢持球组织、喂饼队友：选 Floor General。喜欢冲击篮筐、扣篮终结：选 Legendary Slasher。",
+      "喜欢镇守禁区、盖帽篮板一把抓：选 Rim Protector。想攻防两端都接管比赛：选 Two-Way Superstar。想要一个什么都能做的万金油：选 Versatile Wing。",
+    ],
+  },
+  {
+    title: "常见问题与回到组人工具",
+    paragraphs: [
+      "常见问题：原型不是手动选择的，而是由你的技能点法决定的——选好位置、把 13 项技能点满之后，系统会根据你的点法判定原型。判定结果不满意时，微调两三项技能的侧重通常就能切换到相邻原型。",
+      "想验证构建强度，可以在组人工具里模拟一个 82 场赛季，看场均数据和球队战绩；表现达标的球员还能生成传奇卡留作纪念。",
+      "现在就回到组人工具开始建人：打开 /en/basketball-player-builder，选位置、点满 13 项技能、看出原型、模拟 82 场赛季、生成传奇卡，整个流程一气呵成。",
+    ],
+  },
+];
+
+// --- /en/build-a-bucket-nba-game 扩写内容（七个章节，按顺序渲染） ---
+export const BUILD_A_BUCKET_GUIDE: ArchetypeIndexSection[] = [
+  {
+    title: "什么叫一个 bucket（得分手）建法",
+    paragraphs: [
+      "bucket 在篮球黑话里就是得分手：一个被场上依赖去拿分的人。想 build a bucket nba 风格的球员，就要把技能点集中在投篮、中距离和终结这三条得分主线上，让球队的半场进攻围绕他展开。",
+      "在这类 build a bucket nba 建法里，防守和组织只点到够用即可——你的价值体现在记分牌上，而不是数据表的其他栏位。",
+    ],
+  },
+  {
+    title: "得分手优先点的技能：投篮、中距离、终结",
+    paragraphs: [
+      "第一优先级是投篮（3PT）：现代得分手的基本盘，决定防守要在离你多远的地方开始施压。第二优先级是中距离（Mid）：在换防和关键回合里最稳定的取分手段。第三优先级是终结（Finishing）：突破到篮下把机会换成分数。",
+      "点满 13 项技能时，把剩下的点数适当分给 clutch 和 speed，让得分手在末节和转换进攻里也能接到球就出分。",
+    ],
+  },
+  {
+    title: "位置与原型：得分后卫走向 Splash Legend 或 Legendary Slasher",
+    paragraphs: [
+      "得分手最自然的位置是得分后卫（SG）。如果你把点数压在投篮和中距离上，原型会判定为 Splash Legend（水花传奇）；如果你把点数压在终结和冲击篮筐上，原型会判定为 Legendary Slasher（传奇突破手）。",
+      "两条路线都是合格的 bucket 建法：Splash Legend 在三分线外解决战斗，Legendary Slasher 在篮筐之上完成进攻，按自己喜欢的得分方式选即可。",
+    ],
+  },
+  {
+    title: "一套完整的得分手预设示例",
+    paragraphs: [
+      "可以直接照抄的一套预设：位置选 SG；技能优先级为 3PT > Mid > Finishing > Clutch > Speed；13 项技能全部点满后，原型判定会落在 Splash Legend 或 Legendary Slasher。",
+      "如果你想要更偏外线的版本，多压 3PT 和 Mid；想要更偏冲击的版本，多压 Finishing 和速度。两套预设都能在组人工具里一键验证。",
+    ],
+  },
+  {
+    title: "在 82 场模拟里看得分表现",
+    paragraphs: [
+      "建完之后跑一个 82 场赛季模拟，重点看场均得分、命中率和球队战绩：一个合格的 bucket 应该是队内场均得分最高的球员，并且能带队打出胜多负少的战绩。",
+      "如果场均得分不理想，通常说明投篮或终结的点数不够集中——回组人工具微调两三项技能再跑一次模拟即可。",
+    ],
+  },
+  {
+    title: "常见问题",
+    paragraphs: [
+      "问：得分手要不要点防守？答：点到不拖后腿即可，点数仍应集中在三条得分主线上。",
+      "问：Splash Legend 和 Legendary Slasher 哪个得分更高？答：取决于模拟对位，外线建法场均三分产量更高，突破建法罚球和篮下产量更高，建议两套都跑一遍 82 场模拟对比。",
+    ],
+  },
+  {
+    title: "用上面的预设直接开建",
+    paragraphs: [
+      "组人工具的流程很简单：按得分手预设点技能、选原型、模拟赛季看场均得分——照抄上面的预设，把 13 项技能点满，跑完 82 场模拟就知道这个 bucket 的成色。",
+      "现在就去 /en/basketball-player-builder 开始建人：选 SG、按预设点满技能、确认原型判定，然后直接进入赛季模拟。",
+    ],
+  },
+];
+
 export function getBuildBySlug(slug: string): BuildTarget | undefined {
   return BUILDS.find((b) => b.slug === slug);
 }
