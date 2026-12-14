@@ -16,6 +16,11 @@ const ogImageMeta = {
   alt: "HooperVault - Build your dream basketball player with legendary skills",
 };
 
+const ADSTERRA_POPUNDER_SRC =
+  "https://abscloud.org/1/55b49396768c36c621d7a1ff38e7fe73";
+const ADSTERRA_SOCIAL_SRC =
+  "https://bauval.org/14/8fe6de0904b3f055b08576d55beec041";
+
 export const metadata: Metadata = {
   title: {
     default: "HooperVault - Build Your Ultimate Hooper",
@@ -94,12 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://plausible.shipsolo.io" />
         <link rel="preconnect" href="https://feedback-hub.youyouguoke.workers.dev" />
         {/* Adsterra popunder — right before </head> per dashboard instructions; native tag so it lands in exported HTML */}
-        {process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_SRC ? (
-          <script
-            data-cfasync="false"
-            src={process.env.NEXT_PUBLIC_ADSTERRA_POPUNDER_SRC}
-          ></script>
-        ) : null}
+        <script data-cfasync="false" src={ADSTERRA_POPUNDER_SRC}></script>
       </head>
       <body className="min-h-full flex flex-col bg-[#0B0B12] text-white">
         <AuthProvider>
@@ -114,12 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         </AuthProvider>
         {/* Adsterra social bar — right above </body> per dashboard instructions */}
-        {process.env.NEXT_PUBLIC_ADSTERRA_SOCIAL_SRC ? (
-          <script
-            data-cfasync="false"
-            src={process.env.NEXT_PUBLIC_ADSTERRA_SOCIAL_SRC}
-          ></script>
-        ) : null}
+        <script data-cfasync="false" src={ADSTERRA_SOCIAL_SRC}></script>
       </body>
     </html>
   );
