@@ -42,6 +42,121 @@ const UI = {
   disclaimer: { en: "Player names and skill references are used for entertainment and informational purposes only.", "zh-CN": "球员名称及技能参考仅用于娱乐和信息展示。", fr: "Les noms de joueurs et les références de compétences sont utilisés uniquement à des fins de divertissement et d'information.", de: "Spielernamen und Skill-Referenzen werden nur zu Unterhaltungs- und Informationszwecken verwendet.", es: "Los nombres de los jugadores y las referencias de habilidades se utilizan únicamente con fines de entretenimiento e información." },
 };
 
+const DEFENSIVE_SKILL_PICKS: { attr: string; pick: string; why: string }[] = [
+  { attr: "Shooting", pick: "Lowest available tier", why: "a center rim protector build barely shoots threes; save the points." },
+  { attr: "Mid-Range", pick: "Low tier", why: "enough to punish open looks, nothing more." },
+  { attr: "Finishing", pick: "Mid tier", why: "lets the big finish dump-offs around the rim." },
+  { attr: "Dunk", pick: "Low tier", why: "not the job of a defensive anchor." },
+  { attr: "Passing", pick: "Low tier", why: "short rolls and outlet passes only need a baseline." },
+  { attr: "Ball Handling", pick: "Lowest available tier", why: "a center never brings the ball up." },
+  { attr: "Perimeter Defense", pick: "Mid tier", why: "adds switch versatility on the perimeter." },
+  { attr: "Interior Defense", pick: "Top tier", why: "the defensive core of this build." },
+  { attr: "Block", pick: "Top tier", why: "the signature stat of a rim protector build." },
+  { attr: "Rebound", pick: "High tier", why: "finishes the defensive possession and wins the glass." },
+  { attr: "Speed", pick: "Low tier", why: "a defensive center can afford to be slow." },
+  { attr: "Strength", pick: "High tier", why: "holds position against post-ups and box-outs." },
+  { attr: "Clutch", pick: "Low tier", why: "free up points for the defensive core." },
+];
+
+function DefensiveBuildSections() {
+  return (
+    <>
+      <div className="mt-8 glass-card rounded-2xl p-6 md:p-8">
+        <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">
+          Why a defensive build wins games in the 82-game sim
+        </h2>
+        <p className="text-[#A8A8B3] leading-relaxed mb-4">
+          HooperVault&apos;s archetype pages define the Rim Protector by four attributes: block, interior defense, rebound and strength.
+          Those four form the defensive core of any best defensive build, and the season simulator rewards them — rebounding and interior
+          defense feed directly into your per-game rebound line, while a higher overall lifts your win probability across the 82-game schedule.
+        </p>
+        <p className="text-[#A8A8B3] leading-relaxed">
+          A defensive build is also a consistent build: it does not depend on hot shooting nights. If you want one rim protector build to
+          grind out a full season, this is the template to copy.
+        </p>
+      </div>
+
+      <div className="mt-8 glass-card rounded-2xl p-6 md:p-8">
+        <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">
+          Step by step: the 13 skill picks for this build
+        </h2>
+        <ul className="space-y-3">
+          {DEFENSIVE_SKILL_PICKS.map((p) => (
+            <li key={p.attr} className="flex items-start gap-3 bg-[#1a1c20]/50 p-3 rounded-lg border border-white/5 text-sm">
+              <ArrowRight className="h-4 w-4 text-[#F2CA50] mt-0.5 shrink-0" />
+              <span className="text-white">
+                <span className="font-bold">{p.attr}:</span> {p.pick} — <span className="text-[#A8A8B3]">{p.why}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-8 glass-card rounded-2xl p-6 md:p-8">
+        <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">
+          Rim Protector or Two-Way Superstar: where this build can end up
+        </h2>
+        <p className="text-[#A8A8B3] leading-relaxed mb-4">
+          HooperVault judges archetypes from your final attributes. Keep block at the top with interior defense and rebound close behind,
+          and this defensive build lands as a Rim Protector — the pure anchor version.
+        </p>
+        <p className="text-[#A8A8B3] leading-relaxed">
+          Push shooting, finishing or perimeter defense over the threshold while keeping a defensive attribute elite, and the same point
+          spread can flip to Two-Way Superstar. Both are valid endpoints for the best defensive build; pick the anchor if you love blocks,
+          the two-way star if you want to score too.
+        </p>
+      </div>
+
+      <div className="mt-8 glass-card rounded-2xl p-6 md:p-8">
+        <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">
+          A second look: the lockdown defender version
+        </h2>
+        <p className="text-[#A8A8B3] leading-relaxed">
+          Prefer clamping guards to protecting the paint? See the{" "}
+          <Link href="/en/builds/lockdown-defender-build" className="text-[#F2CA50] underline underline-offset-2 hover:text-[#F2CA50]/80">
+            lockdown defender build
+          </Link>{" "}
+          — the perimeter-first sibling of this defensive build, built around perimeter defense and speed instead of block and interior defense.
+        </p>
+      </div>
+
+      <div className="mt-8 glass-card rounded-2xl p-6 md:p-8">
+        <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">
+          FAQ: does defense matter in the season sim
+        </h2>
+        <div className="space-y-5">
+          <div>
+            <h3 className="text-white font-bold mb-1">Does defense change my record in the 82-game sim?</h3>
+            <p className="text-[#A8A8B3] text-sm leading-relaxed">Yes. Your overall rating, driven by all 13 skill picks including block and interior defense, feeds directly into your team&apos;s win probability each game.</p>
+          </div>
+          <div>
+            <h3 className="text-white font-bold mb-1">Which stats show up for a rim protector build?</h3>
+            <p className="text-[#A8A8B3] text-sm leading-relaxed">Rebound, strength and interior defense drive your per-game rebounding line, so a defensive build shows up on the glass night after night.</p>
+          </div>
+          <div>
+            <h3 className="text-white font-bold mb-1">Can a defensive build win a title?</h3>
+            <p className="text-[#A8A8B3] text-sm leading-relaxed">Playoff win probability scales with overall, so a maxed-out rim protector build competes like any other high-rated build — qualify with 38+ wins and battle through the bracket.</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-8 glass-card rounded-2xl p-6 md:p-8 text-center">
+        <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-3">
+          Build it now
+        </h2>
+        <p className="text-[#A8A8B3] mb-6">
+          Copy the 13 skill picks above into the player builder and simulate a full 82-game season with your own rim protector build.
+        </p>
+        <Button asChild href="/en/basketball-player-builder" variant="primary" size="lg">
+          <span className="flex items-center justify-center gap-2">
+            build a nba player <ChevronRight className="h-5 w-5" />
+          </span>
+        </Button>
+      </div>
+    </>
+  );
+}
+
 function t(key: keyof typeof UI, lang: "en" | "zh-CN" | "fr" | "de" | "es"): string {
   return UI[key][lang];
 }
@@ -174,6 +289,8 @@ export function BuildGuidePage({ build, lang }: { build: BuildTarget; lang: "en"
             </Button>
           </div>
         </div>
+
+        {build.slug === "best-defensive-build" && lang === "en" && <DefensiveBuildSections />}
 
         <div className="mt-8 glass-card rounded-2xl p-6 md:p-8 text-center">
           <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-3">
