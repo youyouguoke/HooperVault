@@ -36,13 +36,13 @@ const faqs = [
 ];
 
 // Archetype ranking based on consistency and versatility
-const RANKINGS = [
-  { rank: 1, id: "two-way-superstar", name: "Two-Way Superstar", ovr: 84, verdict: "Most consistent archetype. Balances scoring with defense, which means fewer blowout losses and closer games decided by clutch. The safest pick for players who want a reliable season record.", bestMode: "Classic & Blind" },
+const RANKINGS: { rank: number; id: string; name: string; ovr: number; verdict: string; bestMode: string; buildLink?: string }[] = [
+  { rank: 1, id: "two-way-superstar", name: "Two-Way Superstar", ovr: 84, verdict: "Most consistent archetype. Balances scoring with defense, which means fewer blowout losses and closer games decided by clutch. The safest pick for players who want a reliable season record.", bestMode: "Classic & Blind", buildLink: "/en/builds/best-defensive-build" },
   { rank: 2, id: "versatile-wing", name: "Versatile Wing", ovr: 86, verdict: "Highest potential Overall with no weaknesses. The jack-of-all-trades archetype. Excels in Chaos mode where adaptability matters more than specialization.", bestMode: "Chaos" },
   { rank: 3, id: "splash-legend", name: "Splash Legend", ovr: 84, verdict: "The premier scoring archetype. Dominates from three-point range with deep range and quick release. Best in Classic mode where you can stack shooting attributes precisely.", bestMode: "Classic" },
   { rank: 4, id: "floor-general", name: "Floor General", ovr: 82, verdict: "Elite playmaker who makes every teammate better. Underrated in the season simulation because the engine values assists and court vision. A Floor General with strong clutch produces surprising win totals.", bestMode: "Blind" },
   { rank: 5, id: "legendary-slasher", name: "Legendary Slasher", ovr: 80, verdict: "Unstoppable at the rim with elite finishing, dunk, and speed. The most fun archetype to play but needs clutch investment to survive close games. Pairs well with one shooting skill for floor spacing.", bestMode: "Classic & Chaos" },
-  { rank: 6, id: "rim-protector", name: "Rim Protector", ovr: 80, verdict: "The defensive anchor. Does not score much but shuts down opponents. In the season simulation, defense wins championships — a Rim Protector with even modest scoring can produce deep playoff runs.", bestMode: "Blind" },
+  { rank: 6, id: "rim-protector", name: "Rim Protector", ovr: 80, verdict: "The defensive anchor. Does not score much but shuts down opponents. In the season simulation, defense wins championships — a Rim Protector with even modest scoring can produce deep playoff runs.", bestMode: "Blind", buildLink: "/en/builds/best-defensive-build" },
 ];
 
 export default function BestArchetypesRankedPage() {
@@ -107,6 +107,11 @@ export default function BestArchetypesRankedPage() {
                     </div>
                   </div>
                   <p className="text-[#A8A8B3] leading-relaxed mb-4">{item.verdict}</p>
+                  {item.buildLink && (
+                    <p className="text-[#A8A8B3] leading-relaxed mb-4">
+                      See the full <Link href={item.buildLink} className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">best defensive build</Link> skill guide.
+                    </p>
+                  )}
                   <Link href={`/en/archetypes/${item.id}`} className="inline-flex items-center gap-1 text-sm text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">
                     View full archetype breakdown <ChevronRight className="h-4 w-4" />
                   </Link>
@@ -189,6 +194,14 @@ export default function BestArchetypesRankedPage() {
               <Button asChild href="/en/build/mode" variant="primary" size="lg">
                 <span className="flex items-center justify-center gap-2">Start Drafting <ChevronRight className="h-5 w-5" /></span>
               </Button>
+            </div>
+
+            {/* Build the archetype you picked */}
+            <div className="mt-12">
+              <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">Build the Archetype You Picked</h2>
+              <p className="text-[#A8A8B3] leading-relaxed">
+                Ready to turn a ranking into a player? Open the <Link href="/en/basketball-player-builder" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">build a nba player</Link> tool and draft your 13 skills, or compare every identity on the <Link href="/en/archetypes" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">archetypes</Link> overview first.
+              </p>
             </div>
           </article>
         </Container>
