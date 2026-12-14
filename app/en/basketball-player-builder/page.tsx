@@ -172,6 +172,18 @@ export default function BasketballPlayerBuilderPage() {
                 <p className="text-[#A8A8B3] leading-relaxed mt-4">The jump from "before" to "after" is entirely your 13 picks. Every skill either reinforces your identity or dilutes it — that is the whole strategy of the player builder.</p>
               </div>
 
+              {/* 3.5 Position vs attributes */}
+              <div>
+                <h3 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide mb-4">Position and Attributes: The Trade-offs</h3>
+                <p className="text-[#A8A8B3] leading-relaxed mb-4">Your position applies small modifiers to every attribute, so the same 13 picks rate differently depending on where you play. When you create NBA player builds, keep these trade-offs in mind:</p>
+                <ul className="space-y-2 text-sm text-[#A8A8B3]">
+                  <li className="flex items-start gap-2"><ArrowRight className="h-4 w-4 text-[#F2CA50] mt-0.5 flex-shrink-0" /><span><strong className="text-white">PG / SG:</strong> speed, shooting, and ball handle get the biggest boost; block and interior defense lose value. If you make a basketball player at guard, do not spend elite picks on interior skills.</span></li>
+                  <li className="flex items-start gap-2"><ArrowRight className="h-4 w-4 text-[#F2CA50] mt-0.5 flex-shrink-0" /><span><strong className="text-white">SF:</strong> the most balanced modifiers — a good home for Versatile Wing and Two-Way Superstar builds where no single attribute defines you.</span></li>
+                  <li className="flex items-start gap-2"><ArrowRight className="h-4 w-4 text-[#F2CA50] mt-0.5 flex-shrink-0" /><span><strong className="text-white">PF / C:</strong> strength, rebound, block, and interior defense scale up; three-point shooting scales down. A Splash Legend built at center wastes part of the shooting bonus.</span></li>
+                </ul>
+                <p className="text-[#A8A8B3] leading-relaxed mt-4">Rule of thumb: match your position to the two attributes you plan to max. If your top skills disagree with your position modifiers, either switch position or swap the outlier picks — internal consistency beats raw ratings every time.</p>
+              </div>
+
               {/* 4. FAQ */}
               <div>
                 <h3 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide mb-4">Build, Make, or Create — Common Questions</h3>
@@ -192,6 +204,15 @@ export default function BasketballPlayerBuilderPage() {
                     </summary>
                     <div className="px-5 pb-5">
                       <p className="text-[#A8A8B3] text-sm leading-relaxed">When you build a NBA player in the full builder, the result page is a permanent URL you can bookmark or share. The quick tool on this page shows an instant summary — use the share button to copy your result, then open the full builder when you want a saved legacy card.</p>
+                    </div>
+                  </details>
+                  <details className="group glass-card rounded-xl overflow-hidden">
+                    <summary className="flex items-center justify-between p-5 cursor-pointer font-[family-name:var(--font-space-grotesk)] text-white font-semibold text-sm list-none">
+                      How do I start over and build another player?
+                      <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-open:rotate-90 transition-transform flex-shrink-0 ml-3" />
+                    </summary>
+                    <div className="px-5 pb-5">
+                      <p className="text-[#A8A8B3] text-sm leading-relaxed">Hit the reset button in the builder at the top of this page and all 13 skill slots clear instantly, so you can redraft from a blank slate. Your previous result stays shareable until you simulate a new career — save or share it first, then reset and try a different position or archetype.</p>
                     </div>
                   </details>
                   <details className="group glass-card rounded-xl overflow-hidden">
