@@ -129,6 +129,82 @@ export default function BestArchetypesRankedPage() {
                 </p>
               </div>
 
+              {/* How we evaluate */}
+              <div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">How We Evaluate: Roles and Trade-Offs</h2>
+                <p className="text-[#A8A8B3] leading-relaxed mb-4">This is not a raw attribute ranking. Every archetype is judged by the on-court role it was designed for and the trade-offs you accept to play that role. A Splash Legend gives up interior defense for elite shooting; a Rim Protector gives up perimeter scoring for paint control. The best archetypes are the ones whose trade-offs hurt you the least across an 82-game season.</p>
+                <p className="text-[#A8A8B3] leading-relaxed">That is why this archetype tier list ranks by consistency in the season simulation rather than peak Overall. When all six are ranked this way, the best archetypes ranked at the top are the ones whose identity survives bad matchups, close games, and different draft modes.</p>
+              </div>
+
+              {/* Strengths and weaknesses by archetype */}
+              <div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">Playmaking, Scoring, and Defense: Where Each Archetype Wins and Struggles</h2>
+                <ul className="space-y-3 text-[#A8A8B3] leading-relaxed">
+                  <li><strong className="text-white">Floor General (playmaking):</strong> wins with passing, ball handling, and court vision; struggles when teammates cannot finish the chances he creates. Strong in Blind mode where vision matters more than stat-chasing.</li>
+                  <li><strong className="text-white">Splash Legend (scoring):</strong> wins from three-point range with a quick release; struggles against physical matchups and when asked to defend the interior. The top pure-scoring archetype in Classic mode.</li>
+                  <li><strong className="text-white">Legendary Slasher (scoring):</strong> wins at the rim with finishing, dunk, and speed; struggles when defenders sag off and dare him to shoot. Add one shooting skill to keep defenders honest.</li>
+                  <li><strong className="text-white">Rim Protector (defense):</strong> wins with block, interior defense, and rebound; struggles with speed on the perimeter and contributing enough scoring to carry a flat offensive night.</li>
+                  <li><strong className="text-white">Two-Way Superstar (balanced):</strong> wins on both ends with scoring plus perimeter defense; the trade-off is needing a high Overall investment to unlock both sides at once.</li>
+                  <li><strong className="text-white">Versatile Wing (balanced):</strong> wins with no weaknesses and the highest potential Overall; the trade-off is never being elite at any single skill, which can cost you in specialized matchups.</li>
+                </ul>
+              </div>
+
+              {/* Three archetypes for beginners */}
+              <div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">Three Archetypes Beginners Should Try First</h2>
+                <ol className="space-y-3 text-[#A8A8B3] leading-relaxed list-decimal pl-5">
+                  <li><strong className="text-white">Splash Legend</strong> — the easiest identity to draft: pour picks into shooting and mid-range and the archetype locks in. Instant feedback in the season simulation makes it the best learning build.</li>
+                  <li><strong className="text-white">Rim Protector</strong> — teaches the value of defense. Block, rebound, interior defense, and strength picks reinforce each other, so even a beginner draft stays internally consistent.</li>
+                  <li><strong className="text-white">Two-Way Superstar</strong> — the first balanced build worth attempting. Balancing shooting with perimeter defense teaches you how trades-offs work before you try the harder archetypes.</li>
+                </ol>
+              </div>
+
+              {/* Worked example */}
+              <div className="glass-card rounded-xl p-6 md:p-8 border-l-4 border-[#F2CA50]">
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-3">Example: A Complete Shooting Guard Build, Start to Finish</h2>
+                <p className="text-[#A8A8B3] leading-relaxed mb-4">Here is one full draft that lands a Splash Legend shooting guard, the archetype ranked #3 on this list:</p>
+                <ul className="space-y-2 text-[#A8A8B3] leading-relaxed">
+                  <li><strong className="text-white">Position:</strong> SG.</li>
+                  <li><strong className="text-white">Core picks:</strong> elite three-point shooting and mid-range skills first — these two decide the archetype.</li>
+                  <li><strong className="text-white">Support picks:</strong> speed and clutch to get open late, plus perimeter defense so the build does not become one-dimensional.</li>
+                  <li><strong className="text-white">Fill the rest:</strong> cheap finishing, dunk, passing, interior defense, block, rebound, and strength picks — enough to stay functional, all points saved for shooting.</li>
+                  <li><strong className="text-white">Result:</strong> a high-70s to low-80s Overall Splash Legend that spaces the floor and wins close games with clutch shooting. Run the 82-game simulation, check the record, then adjust one or two support picks on the next draft.</li>
+                </ul>
+              </div>
+
+              {/* Extended FAQ */}
+              <div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">More Questions About the Tier List</h2>
+                <div className="space-y-4">
+                  <details className="group glass-card rounded-xl overflow-hidden">
+                    <summary className="flex items-center justify-between p-5 cursor-pointer font-[family-name:var(--font-space-grotesk)] text-white font-semibold text-sm list-none">
+                      Is this archetype tier list the same as a power ranking?
+                      <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-open:rotate-90 transition-transform flex-shrink-0 ml-3" />
+                    </summary>
+                    <div className="px-5 pb-5">
+                      <p className="text-[#A8A8B3] text-sm leading-relaxed">Close, but not identical. A power ranking rewards peak strength; this tier list rewards consistency across draft modes and skill combinations. Versatile Wing has the highest potential Overall but ranks #2 because Two-Way Superstar wins more reliably.</p>
+                    </div>
+                  </details>
+                  <details className="group glass-card rounded-xl overflow-hidden">
+                    <summary className="flex items-center justify-between p-5 cursor-pointer font-[family-name:var(--font-space-grotesk)] text-white font-semibold text-sm list-none">
+                      Do the best archetypes change between Classic, Blind, and Chaos mode?
+                      <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-open:rotate-90 transition-transform flex-shrink-0 ml-3" />
+                    </summary>
+                    <div className="px-5 pb-5">
+                      <p className="text-[#A8A8B3] text-sm leading-relaxed">Yes. Splash Legend and Two-Way Superstar shine in Classic where you can optimize precisely. Floor General and Rim Protector are safer in Blind mode. Versatile Wing is the strongest pick in Chaos mode because adaptability beats specialization when the draft is unpredictable.</p>
+                    </div>
+                  </details>
+                </div>
+              </div>
+
+              {/* Try it in the builder */}
+              <div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">Try This Archetype in the Builder</h2>
+                <p className="text-[#A8A8B3] leading-relaxed">
+                  Reading about the best archetypes only gets you so far. Open the <Link href="/en/basketball-player-builder?archetype=splash-legend" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">basketball player builder with the Splash Legend archetype preset</Link>, draft your 13 skills, and see where your player lands in the season simulation. Swap the preset to <Link href="/en/basketball-player-builder?archetype=two-way-superstar" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">two-way-superstar</Link> or <Link href="/en/basketball-player-builder?archetype=rim-protector" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">rim-protector</Link> to compare the rest of the tier list for yourself.
+                </p>
+              </div>
+
               {/* Quick Links to all archetypes */}
               <div>
                 <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">All Archetypes</h2>

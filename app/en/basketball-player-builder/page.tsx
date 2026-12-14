@@ -4,6 +4,7 @@ import { ChevronRight, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
+import { HomeBuilderTool } from "@/components/home/HomeBuilderTool";
 import { JsonLd, buildBreadcrumbList, buildFAQSchema, buildArticleSchema } from "@/components/seo/JsonLd";
 import { BUILDS, ARCHETYPES } from "@/data/seo-content";
 
@@ -79,6 +80,10 @@ export default function BasketballPlayerBuilderPage() {
                 <span className="flex items-center gap-2">How It Works <ArrowRight className="h-5 w-5" /></span>
               </Button>
             </div>
+            <div className="mt-10 text-left">
+              <HomeBuilderTool />
+            </div>
+            <p className="mt-4 text-sm text-[#A8A8B3]">This is the live player builder — draft skills, see your archetype, and simulate a career right here. For the full 82-game season experience with modes and legacy cards, <Link href="/en/build/mode" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">open the complete builder</Link>.</p>
             <div className="flex flex-wrap items-center justify-center gap-6 mt-8 text-sm text-[#A8A8B3]">
               <span>13 Skill Picks</span>
               <span>·</span>
@@ -87,6 +92,128 @@ export default function BasketballPlayerBuilderPage() {
               <span>82-Game Season</span>
               <span>·</span>
               <span>Free to Play</span>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* Build a Player: Expanded Guide */}
+      <Section id="build-a-player-guide">
+        <Container>
+          <div className="max-w-3xl mx-auto">
+            <h2 className="font-[family-name:var(--font-anton)] text-3xl md:text-4xl text-white uppercase tracking-wide mb-8 text-center">Build an NBA Player: The Complete Walkthrough</h2>
+
+            <div className="space-y-10">
+              {/* 1. Four steps */}
+              <div>
+                <h3 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide mb-4">Four Steps to Build a NBA Player</h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="glass-card rounded-xl p-5">
+                    <p className="font-[family-name:var(--font-anton)] text-2xl text-[#F2CA50]/40 mb-2">01</p>
+                    <p className="text-white font-semibold mb-1">Pick a position</p>
+                    <p className="text-sm text-[#A8A8B3] leading-relaxed">Choose PG, SG, SF, PF, or C. The position applies small modifiers to every attribute, so decide your role before drafting skills.</p>
+                  </div>
+                  <div className="glass-card rounded-xl p-5">
+                    <p className="font-[family-name:var(--font-anton)] text-2xl text-[#F2CA50]/40 mb-2">02</p>
+                    <p className="text-white font-semibold mb-1">Draft 13 legendary skills</p>
+                    <p className="text-sm text-[#A8A8B3] leading-relaxed">One skill per attribute, each inspired by a real NBA legend. Elite picks add bigger bonuses but appear in the draft with trade-offs.</p>
+                  </div>
+                  <div className="glass-card rounded-xl p-5">
+                    <p className="font-[family-name:var(--font-anton)] text-2xl text-[#F2CA50]/40 mb-2">03</p>
+                    <p className="text-white font-semibold mb-1">Confirm your archetype</p>
+                    <p className="text-sm text-[#A8A8B3] leading-relaxed">Your top attributes decide whether you make a Splash Legend, Floor General, Legendary Slasher, Rim Protector, Two-Way Superstar, or Versatile Wing.</p>
+                  </div>
+                  <div className="glass-card rounded-xl p-5">
+                    <p className="font-[family-name:var(--font-anton)] text-2xl text-[#F2CA50]/40 mb-2">04</p>
+                    <p className="text-white font-semibold mb-1">Simulate and review</p>
+                    <p className="text-sm text-[#A8A8B3] leading-relaxed">Run the 82-game season plus playoffs, then study the legacy card: wins, stats, awards, and which attributes actually drove results.</p>
+                  </div>
+                </div>
+                <p className="text-[#A8A8B3] leading-relaxed mt-4">That is the whole loop. Anyone can build an NBA player in about two minutes — the depth comes from how the 13 picks interact.</p>
+              </div>
+
+              {/* 2. Worked example */}
+              <div className="glass-card rounded-xl p-6 md:p-8 border-l-4 border-[#F2CA50]">
+                <h3 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide mb-3">Example: A Shooting Guard From Archetype to Finished Ratings</h3>
+                <p className="text-[#A8A8B3] leading-relaxed mb-4">Here is a full walk-through if you want to create an NBA player at SG with a Splash Legend identity:</p>
+                <ol className="space-y-3 text-sm text-[#A8A8B3]">
+                  <li><strong className="text-white">Start from the archetype:</strong> Splash Legend means shooting and mid-range first. Target 3PT in the 90s, Mid in the 80s.</li>
+                  <li><strong className="text-white">Core picks:</strong> Stephen Curry 16 three-point shooting, Ray Allen 08 mid-range, and Klay Thompson 15 perimeter defense so you are not a defensive liability.</li>
+                  <li><strong className="text-white">Support picks:</strong> Tony Parker 14 speed, Chris Paul-style passing, and a clutch pick such as Reggie Miller 05 to close tight games.</li>
+                  <li><strong className="text-white">Fill the rest:</strong> cheap but consistent finishing, rebound, block, and strength picks — do not scatter points into dunk if you never attack the rim.</li>
+                  <li><strong className="text-white">Finished attribute table:</strong> roughly 3PT 94, MID 86, PDEF 82, SPD 80, CLU 78, PAS 76, with the remaining attributes in the low-to-mid 70s. Overall lands around 80–84 with the archetype locked in.</li>
+                </ol>
+                <p className="text-[#A8A8B3] leading-relaxed mt-4">Copy these priorities into the tool at the top of this page and you will land on the same archetype.</p>
+              </div>
+
+              {/* 3. Before and after */}
+              <div>
+                <h3 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide mb-4">Before and After You Make a NBA Player</h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="glass-card rounded-xl p-5">
+                    <p className="text-white font-semibold mb-2">Before: the blank slate</p>
+                    <ul className="space-y-1 text-sm text-[#A8A8B3]">
+                      <li>· 13 empty skill slots</li>
+                      <li>· Flat baseline ratings across every attribute</li>
+                      <li>· No archetype, no identity</li>
+                      <li>· No season history or legacy card</li>
+                    </ul>
+                  </div>
+                  <div className="glass-card rounded-xl p-5 border border-[#F2CA50]/30">
+                    <p className="text-[#F2CA50] font-semibold mb-2">After: your finished player</p>
+                    <ul className="space-y-1 text-sm text-[#A8A8B3]">
+                      <li>· 13 legendary skills drafted</li>
+                      <li>· A real attribute table with strengths and weaknesses</li>
+                      <li>· A confirmed archetype (for example Splash Legend)</li>
+                      <li>· An 82-game record, playoff run, awards, and a shareable legacy card</li>
+                    </ul>
+                  </div>
+                </div>
+                <p className="text-[#A8A8B3] leading-relaxed mt-4">The jump from "before" to "after" is entirely your 13 picks. Every skill either reinforces your identity or dilutes it — that is the whole strategy of the player builder.</p>
+              </div>
+
+              {/* 4. FAQ */}
+              <div>
+                <h3 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide mb-4">Build, Make, or Create — Common Questions</h3>
+                <div className="space-y-4">
+                  <details className="group glass-card rounded-xl overflow-hidden">
+                    <summary className="flex items-center justify-between p-5 cursor-pointer font-[family-name:var(--font-space-grotesk)] text-white font-semibold text-sm list-none">
+                      Is "build an NBA player" different from "make" or "create" one?
+                      <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-open:rotate-90 transition-transform flex-shrink-0 ml-3" />
+                    </summary>
+                    <div className="px-5 pb-5">
+                      <p className="text-[#A8A8B3] text-sm leading-relaxed">No. Build an NBA player, make an NBA player, and create an NBA player all describe the same process here: pick a position, draft 13 skills, confirm your archetype, and simulate a season. Use whichever phrase you prefer — the tool works the same way.</p>
+                    </div>
+                  </details>
+                  <details className="group glass-card rounded-xl overflow-hidden">
+                    <summary className="flex items-center justify-between p-5 cursor-pointer font-[family-name:var(--font-space-grotesk)] text-white font-semibold text-sm list-none">
+                      How do I save the player I built?
+                      <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-open:rotate-90 transition-transform flex-shrink-0 ml-3" />
+                    </summary>
+                    <div className="px-5 pb-5">
+                      <p className="text-[#A8A8B3] text-sm leading-relaxed">When you build a NBA player in the full builder, the result page is a permanent URL you can bookmark or share. The quick tool on this page shows an instant summary — use the share button to copy your result, then open the full builder when you want a saved legacy card.</p>
+                    </div>
+                  </details>
+                  <details className="group glass-card rounded-xl overflow-hidden">
+                    <summary className="flex items-center justify-between p-5 cursor-pointer font-[family-name:var(--font-space-grotesk)] text-white font-semibold text-sm list-none">
+                      Can I make your own NBA player without any basketball knowledge?
+                      <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-open:rotate-90 transition-transform flex-shrink-0 ml-3" />
+                    </summary>
+                    <div className="px-5 pb-5">
+                      <p className="text-[#A8A8B3] text-sm leading-relaxed">Yes. The skill names tell you what each pick does, and the auto-fill button drafts a complete player for you. Start there, read the resulting archetype, and swap a few skills to see how the identity shifts.</p>
+                    </div>
+                  </details>
+                </div>
+              </div>
+
+              {/* 5. Back to the tool */}
+              <div className="glass-card rounded-xl p-6 md:p-8 text-center">
+                <h3 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide mb-3">Back to the Tool: Build Another One</h3>
+                <p className="text-[#A8A8B3] leading-relaxed mb-6">One player is never enough. Scroll back to the builder at the top of this page, hit reset, and try a different archetype — a Rim Protector center plays nothing like the Splash Legend you just made. Or jump into the full builder for the complete season experience.</p>
+                <Button asChild href="/en/build/mode" variant="primary" size="lg">
+                  <span className="flex items-center gap-2">Open the Full Builder <ChevronRight className="h-5 w-5" /></span>
+                </Button>
+              </div>
             </div>
           </div>
         </Container>
