@@ -142,6 +142,133 @@ export default function HowToGet99OverallPage() {
                 </div>
               </div>
 
+              {/* Expanded: six ordered sections for the 99 overall guide */}
+              <div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">What 99 Overall Is: How Overall and Attribute Points Relate</h2>
+                <p className="text-[#A8A8B3] leading-relaxed">
+                  Overall is not a separate stat you can raise directly. It is a derived number: every one of your 13 skill picks adds a bonus to one attribute, and the sum of those bonuses sets your Overall through the formula above. A 99 overall build is therefore simply a build where every pick landed on a top-tier bonus — averaging 12+ bonus per attribute across all 13 picks.
+                </p>
+                <p className="text-[#A8A8B3] leading-relaxed mt-4">
+                  This is why searching for how to get 99 overall nba 2k style builds does not translate directly: in HooperVault there are no cap breakers or grindable badges. The number comes entirely from your draft decisions, which means you can plan the whole thing on paper before you ever open the tool.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">A Worked Example: One 99 Overall Point Guard Attribute Distribution</h2>
+                <p className="text-[#A8A8B3] leading-relaxed mb-4">
+                  Here is a concrete attribute allocation you can copy. Position: PG. The goal is to take a legendary-tier bonus on every single attribute so the total reaches the 156 needed for 99.
+                </p>
+                <div className="glass-card rounded-xl p-5">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Passing</span><span className="text-white font-bold">+16</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Ball Handle</span><span className="text-white font-bold">+16</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Speed</span><span className="text-white font-bold">+15</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">3PT</span><span className="text-white font-bold">+14</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Mid-Range</span><span className="text-white font-bold">+14</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Clutch</span><span className="text-white font-bold">+14</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Finishing</span><span className="text-white font-bold">+12</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Perimeter D</span><span className="text-white font-bold">+12</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Steal/Defense IQ</span><span className="text-white font-bold">+12</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Rebound</span><span className="text-white font-bold">+11</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Strength</span><span className="text-white font-bold">+10</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Interior D</span><span className="text-white font-bold">+10</span></div>
+                    <div className="flex justify-between"><span className="text-[#A8A8B3]">Block</span><span className="text-white font-bold">+10</span></div>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-white/8 text-sm text-[#A8A8B3]">
+                    Total bonus: <span className="text-[#F2CA50] font-bold">156</span> → Overall: <span className="text-[#F2CA50] font-bold">99</span>
+                  </div>
+                </div>
+                <p className="text-[#A8A8B3] leading-relaxed mt-4">
+                  Notice the shape: the heaviest bonuses sit on passing, handle, speed and shooting, so the build still plays like a real point guard in the season simulation. A true 99 overall build is not 13 random legendary picks — it is 13 elite picks that also reinforce one identity.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">Build This Player in 5 Steps with the Player Builder</h2>
+                <p className="text-[#A8A8B3] leading-relaxed mb-4">
+                  Stop reading and start building. Here is the exact path from this page to a finished, shareable player:
+                </p>
+                <div className="space-y-4">
+                  <div className="glass-card rounded-xl p-5">
+                    <h3 className="font-[family-name:var(--font-anton)] text-lg text-[#F2CA50] uppercase tracking-wide mb-2">Step 1: Open the builder and pick PG</h3>
+                    <p className="text-sm text-[#A8A8B3]">Go to the <Link href="/en/basketball-player-builder" className="text-[#F2CA50] underline underline-offset-2 hover:text-[#F2CA50]/80 transition-colors">basketball player builder</Link>, choose an archetype direction, and select point guard so the position modifiers match the example above.</p>
+                  </div>
+                  <div className="glass-card rounded-xl p-5">
+                    <h3 className="font-[family-name:var(--font-anton)] text-lg text-[#F2CA50] uppercase tracking-wide mb-2">Step 2: Allocate attribute points in the example order</h3>
+                    <p className="text-sm text-[#A8A8B3]">Draft passing, ball handle and speed first, then the three shooting/clutch picks, then fill defense and physicals. Taking elite bonuses early keeps your total on pace for 156.</p>
+                  </div>
+                  <div className="glass-card rounded-xl p-5">
+                    <h3 className="font-[family-name:var(--font-anton)] text-lg text-[#F2CA50] uppercase tracking-wide mb-2">Step 3: Check your Overall as you go</h3>
+                    <p className="text-sm text-[#A8A8B3]">After each pick, glance at the running Overall. If it dips below the pace you need, your last pick was too cheap — undo it and take the higher-bonus option instead.</p>
+                  </div>
+                  <div className="glass-card rounded-xl p-5">
+                    <h3 className="font-[family-name:var(--font-anton)] text-lg text-[#F2CA50] uppercase tracking-wide mb-2">Step 4: Confirm the archetype</h3>
+                    <p className="text-sm text-[#A8A8B3]">With this allocation the archetype should land on Floor General. If it flips to Splash Legend, shift one shooting pick toward passing or handle and re-check.</p>
+                  </div>
+                  <div className="glass-card rounded-xl p-5">
+                    <h3 className="font-[family-name:var(--font-anton)] text-lg text-[#F2CA50] uppercase tracking-wide mb-2">Step 5: Generate your shareable player card</h3>
+                    <p className="text-sm text-[#A8A8B3]">Lock in the build and generate the player card. You get a shareable result with your final attributes — post it, compare it with friends, or refine it and go again.</p>
+                  </div>
+                </div>
+                <div className="mt-6">
+                  <Button asChild href="/en/basketball-player-builder" variant="primary" size="lg">
+                    <span className="flex items-center justify-center gap-2">Open the Player Builder <ChevronRight className="h-5 w-5" /></span>
+                  </Button>
+                </div>
+              </div>
+
+              <div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">What to Trade Off When Attribute Points Run Short</h2>
+                <p className="text-[#A8A8B3] leading-relaxed">
+                  Most drafts will not offer a legendary option every round, so at some point you will be a few points short of 99. When that happens, sacrifice in this order:
+                </p>
+                <ul className="mt-4 space-y-2 text-sm text-[#A8A8B3]">
+                  <li className="flex items-start gap-2"><span className="text-[#F2CA50]">1.</span><span><strong className="text-white">Interior skills on a guard.</strong> Block and interior defense barely show up in a point guard&rsquo;s stat line — take the cheap pick there first.</span></li>
+                  <li className="flex items-start gap-2"><span className="text-[#F2CA50]">2.</span><span><strong className="text-white">Strength.</strong> Useful but rarely decisive for perimeter players; a mid-tier pick is enough.</span></li>
+                  <li className="flex items-start gap-2"><span className="text-[#F2CA50]">3.</span><span><strong className="text-white">Off-identity scoring.</strong> If you are a passer, dunk points are wasted points. Keep the elite bonuses on your identity attributes.</span></li>
+                </ul>
+                <p className="text-[#A8A8B3] leading-relaxed mt-4">
+                  Never trade down your top two identity attributes — a 95 Overall Floor General that actually plays like a Floor General beats a 99 Overall build that does everything adequately and nothing well.
+                </p>
+              </div>
+
+              <div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">FAQ: Building Toward 99</h2>
+                <div className="space-y-4">
+                  <details className="group glass-card rounded-xl overflow-hidden">
+                    <summary className="flex items-center justify-between p-5 cursor-pointer font-[family-name:var(--font-space-grotesk)] text-white font-semibold text-sm list-none">
+                      Is the example allocation the only way to reach 99 Overall?
+                      <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-open:rotate-90 transition-transform flex-shrink-0 ml-3" />
+                    </summary>
+                    <div className="px-5 pb-5"><p className="text-[#A8A8B3] text-sm leading-relaxed">No. Any allocation that totals 156 bonus reaches 99. The example is built around a point guard identity, but the same total works at any position — just shift which attributes carry the heaviest bonuses.</p></div>
+                  </details>
+                  <details className="group glass-card rounded-xl overflow-hidden">
+                    <summary className="flex items-center justify-between p-5 cursor-pointer font-[family-name:var(--font-space-grotesk)] text-white font-semibold text-sm list-none">
+                      Should I chase 99 Overall on my first build?
+                      <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-open:rotate-90 transition-transform flex-shrink-0 ml-3" />
+                    </summary>
+                    <div className="px-5 pb-5"><p className="text-[#A8A8B3] text-sm leading-relaxed">Not necessarily. A first build that lands in the 80s with a coherent identity usually wins more simulated games than a scattered 90s build. Use 99 as a long-term target, not a first-draft requirement.</p></div>
+                  </details>
+                  <details className="group glass-card rounded-xl overflow-hidden">
+                    <summary className="flex items-center justify-between p-5 cursor-pointer font-[family-name:var(--font-space-grotesk)] text-white font-semibold text-sm list-none">
+                      Can I use the player builder to test the example before committing?
+                      <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-open:rotate-90 transition-transform flex-shrink-0 ml-3" />
+                    </summary>
+                    <div className="px-5 pb-5"><p className="text-[#A8A8B3] text-sm leading-relaxed">Yes. The builder is free and requires no sign-up. Draft the example allocation, check the Overall, adjust a pick or two, and regenerate the shareable card as many times as you like.</p></div>
+                  </details>
+                </div>
+              </div>
+
+              <div className="glass-card rounded-2xl p-6 md:p-8 text-center border border-[#F2CA50]/20">
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-3">Build Your 99 Overall Player Now</h2>
+                <p className="text-[#A8A8B3] leading-relaxed mb-6">
+                  You have the formula, a copyable attribute allocation, and the five steps. The only thing left is to make the player: open the builder, pick your archetype, allocate the points, and generate a card you can share.
+                </p>
+                <Button asChild href="/en/basketball-player-builder" variant="primary" size="lg">
+                  <span className="flex items-center justify-center gap-2">Start Your 99 Overall Build <ChevronRight className="h-5 w-5" /></span>
+                </Button>
+              </div>
+
               <div>
                 <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">The 99 Overall Trap</h2>
                 <p className="text-[#A8A8B3] leading-relaxed">
