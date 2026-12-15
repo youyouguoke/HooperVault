@@ -19,6 +19,27 @@ const ogImageMeta = {
 const ADSTERRA_SOCIAL_SRC =
   "https://bauval.org/14/8fe6de0904b3f055b08576d55beec041";
 
+// Each banner defines its own atOptions inside an IIFE so they never share
+// the global atOptions variable.
+const buildBannerScript = (key: string, width: number, height: number) =>
+  `(function () {
+    var atOptions = {
+      key: "${key}",
+      format: "iframe",
+      height: ${height},
+      width: ${width},
+      params: {},
+    };
+    var s = document.createElement("script");
+    s.src = "https://bauval.org/22/" + atOptions.key + "/invoke.js";
+    document.write("");
+    document.currentScript.parentElement.appendChild(s);
+  })();`;
+
+const BANNER_728X90 = buildBannerScript("7fa807a8a9ca55f58cf6f53e2c870de9", 728, 90);
+const BANNER_320X50 = buildBannerScript("bafe0202529cccda001d52a8ea8449f0", 320, 50);
+const BANNER_300X250 = buildBannerScript("4491a8b591f091213e3bc24036bab1b0", 300, 250);
+
 export const metadata: Metadata = {
   title: {
     default: "HooperVault - Build Your Ultimate Hooper",
@@ -108,57 +129,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {/* 728x90 banner (desktop) / 320x50 banner (mobile) — each with its own atOptions via IIFE */}
         <div className="ad-slot ad-slot-728x90" aria-hidden="true">
-          <script data-cfasync="false"{""}
-            (function () {
-              var atOptions = {
-                key: "7fa807a8a9ca55f58cf6f53e2c870de9",
-                format: "iframe",
-                height: 90,
-                width: 728,
-                params: {},
-              };
-              var s = document.createElement("script");
-              s.src = "https://bauval.org/22/" + atOptions.key + "/invoke.js";
-              document.write("");
-              document.currentScript.parentElement.appendChild(s);
-            })();
-          {""}</script>
+          <script
+            data-cfasync="false"
+            dangerouslySetInnerHTML={{ __html: BANNER_728X90 }}
+          />
         </div>
         <div className="ad-slot ad-slot-320x50" aria-hidden="true">
-          <script data-cfasync="false"{""}
-            (function () {
-              var atOptions = {
-                key: "bafe0202529cccda001d52a8ea8449f0",
-                format: "iframe",
-                height: 50,
-                width: 320,
-                params: {},
-              };
-              var s = document.createElement("script");
-              s.src = "https://bauval.org/22/" + atOptions.key + "/invoke.js";
-              document.write("");
-              document.currentScript.parentElement.appendChild(s);
-            })();
-          {""}</script>
+          <script
+            data-cfasync="false"
+            dangerouslySetInnerHTML={{ __html: BANNER_320X50 }}
+          />
         </div>
         <main className="flex-1">{children}</main>
         {/* 300x250 banner + Native Banner at the end of the content area */}
         <div className="ad-slot ad-slot-300x250" aria-hidden="true">
-          <script data-cfasync="false"{""}
-            (function () {
-              var atOptions = {
-                key: "4491a8b591f091213e3bc24036bab1b0",
-                format: "iframe",
-                height: 250,
-                width: 300,
-                params: {},
-              };
-              var s = document.createElement("script");
-              s.src = "https://bauval.org/22/" + atOptions.key + "/invoke.js";
-              document.write("");
-              document.currentScript.parentElement.appendChild(s);
-            })();
-          {""}</script>
+          <script
+            data-cfasync="false"
+            dangerouslySetInnerHTML={{ __html: BANNER_300X250 }}
+          />
         </div>
         <div className="ad-slot ad-slot-native" aria-hidden="true">
           <div id="container-ec544894c3d421c5e5259ac71f3328af"></div>
