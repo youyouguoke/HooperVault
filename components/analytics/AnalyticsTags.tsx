@@ -74,10 +74,11 @@ function loadAnalyticsTags(tags: AnalyticsTagsConfig) {
   }
 
   if (tags.plausible?.src) {
-    appendScript(
-      tags.plausible.src,
-      tags.plausible.domain ? { "data-domain": tags.plausible.domain } : undefined
-    );
+    const script = document.createElement("script");
+    script.defer = true;
+    script.src = tags.plausible.src;
+    if (tags.plausible.domain) script.setAttribute("data-domain", tags.plausible.domain);
+    document.head.appendChild(script);
   }
 }
 
