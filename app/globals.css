@@ -114,6 +114,26 @@ h1, h2, h3, h4, .font-display {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+/* Ad slots */
+.ad-slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  padding: 8px 0;
+  overflow: hidden;
+}
+.ad-slot-728x50 { min-height: 90px; }
+.ad-slot-728x90 { min-height: 90px; }
+.ad-slot-320x50 { min-height: 50px; }
+.ad-slot-300x250 { min-height: 250px; }
+
+.ad-slot-320x50 { display: none; }
+@media (max-width: 767px) {
+  .ad-slot-728x90 { display: none; }
+  .ad-slot-320x50 { display: flex; }
+}
+
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
