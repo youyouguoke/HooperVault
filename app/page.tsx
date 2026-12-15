@@ -43,7 +43,7 @@ export default function HomePage() {
       <JsonLd data={buildBreadcrumbList([{ name: "Home", href: "/en" }])} />
 
       {/* 1. First screen: start building right here */}
-      <section id="build" className="relative overflow-hidden pt-12 pb-20 md:pt-16 md:pb-24">
+      <section id="build" className="relative overflow-hidden pt-12 pb-20 md:pt-16 md:pb-24 hero-basketball-bg">
         <div className="stadium-glow" />
         <Container>
           <div className="relative z-10 text-center max-w-3xl mx-auto mb-10">
