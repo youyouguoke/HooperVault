@@ -143,3 +143,12 @@ h1, h2, h3, h4, .font-display {
   background-size: cover;
   background-position: center;
 }
+
+.hero-basketball-bg {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url('/images/basketball-test3.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}

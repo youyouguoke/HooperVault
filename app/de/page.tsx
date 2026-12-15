@@ -67,7 +67,7 @@ export default function HomePage() {
     <>
       <PageEvent event="homepage_view" data={{ lang: "de" }} />
       <JsonLd data={buildBreadcrumbList([{ name: "Startseite", href: "/de" }])} />
-      <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32">
+      <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32 hero-basketball-bg">
         <div className="stadium-glow" />
         <Container>
           <div className="flex flex-col md:flex-row items-center justify-between gap-12 min-h-[600px]">
