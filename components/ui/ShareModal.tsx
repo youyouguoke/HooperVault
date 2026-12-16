@@ -801,9 +801,9 @@ export function ShareModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setOpen(false)}>
-      <div className="glass-card rounded-2xl p-6 max-w-md w-full border border-white/10" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between mb-6">
+    <div className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setOpen(false)}>
+      <div className="glass-card rounded-2xl p-6 max-w-md w-full border border-white/10 max-h-[calc(100dvh-2rem)] flex flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between mb-6 flex-shrink-0">
           <h3 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide">
             {t("title", lang)}
           </h3>
@@ -812,6 +812,8 @@ export function ShareModal({
           </button>
         </div>
 
+        {/* Scrollable body: keeps Reddit/WeChat guides inside the panel */}
+        <div className="min-h-0 overflow-y-auto">
         {/* Share preview text */}
         <div className="bg-[#1a1c20] rounded-xl p-4 mb-6 border border-white/5">
           <p className="text-sm text-[#A8A8B3] leading-relaxed">{shareText}</p>
@@ -986,6 +988,7 @@ export function ShareModal({
             </ol>
           </div>
         )}
+        </div>
       </div>
     </div>
   );
