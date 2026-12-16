@@ -42,6 +42,18 @@ type EventName =
 
 type EventData = Record<string, string | number | boolean | undefined>;
 
+/** Local declaration of the Microsoft Clarity stub the page loads in production. */
+// Must match the declaration in components/analytics/AnalyticsTags.tsx exactly:
+// both files merge into the same Window interface, and mismatched property
+// types fail the build.
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] };
+
+declare global {
+  interface Window {
+    clarity?: ClarityFn;
+  }
+}
+
 /**
  * Track a gameplay or engagement event.
  * Sends to both GA4 and Plausible in parallel.
@@ -109,6 +121,15 @@ function flushQueue(): void {
 
 export function trackEvent(name: EventName, data?: EventData): void {
   if (typeof window === "undefined") return;
+
+  // Clarity: the event, then the funnel step it belongs to, so the owner can
+  // open the recordings of one step.
+  try {
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
+  } catch {
+    // swallow
+  }
 
   const item: PendingItem = { name, data, gtagSent: false, plausibleSent: false };
   deliver(item);

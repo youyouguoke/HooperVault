@@ -13,7 +13,9 @@ type AnalyticsTagsConfig = {
   };
 };
 
-type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
+// Must match the declaration in lib/analytics.ts exactly: both files merge
+// into the same Window interface, and mismatched property types fail the build.
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] };
 
 declare global {
   interface Window {
@@ -44,7 +46,8 @@ function loadAnalyticsTags(tags: AnalyticsTagsConfig) {
   if (tags.ga4) {
     window.dataLayer = window.dataLayer || [];
     const gtag = function () {
-      if (window.dataLayer) window.dataLayer.push(arguments);
+      const dataLayer = window.dataLayer;
+      if (dataLayer) dataLayer.push(arguments);
     } as (...args: unknown[]) => void;
     window.gtag = gtag;
     gtag("js", new Date());
@@ -56,7 +59,7 @@ function loadAnalyticsTags(tags: AnalyticsTagsConfig) {
     window.clarity =
       window.clarity ||
       function () {
-        (window.clarity!.q = window.clarity!.q || []).push(arguments);
+        (window.clarity!.q = window.clarity!.q || []).push(Array.from(arguments) as unknown[]);
       };
     appendScript(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
   }
