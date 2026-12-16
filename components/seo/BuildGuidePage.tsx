@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { ChevronRight, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -7,7 +8,9 @@ import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { SeoPageHeader, SeoSection, RelatedLinks } from "@/components/seo/SeoPage";
 import type { BuildTarget } from "@/data/seo-content";
-import { ARCHETYPES, LEGEND_SKILL_PAGES } from "@/data/seo-content";
+import { ARCHETYPES, LEGEND_SKILL_PAGES, BEST_DEFENSIVE_BUILD_GUIDE, getBuildBySlug } from "@/data/seo-content";
+import { getPresetBySlug } from "@/data/build-presets";
+import { HISTORIC_TEAMS, getSkillById, type PlayerSkill, type LegendaryPlayer, type HistoricTeam } from "@/data/teams";
 import { ATTRIBUTES, type Attribute } from "@/data/legends";
 import { trackEvent } from "@/lib/analytics";
 
@@ -57,6 +60,123 @@ const DEFENSIVE_SKILL_PICKS: { attr: string; pick: string; why: string }[] = [
   { attr: "Strength", pick: "High tier", why: "holds position against post-ups and box-outs." },
   { attr: "Clutch", pick: "Low tier", why: "free up points for the defensive core." },
 ];
+
+type PresetPoolSkill = PlayerSkill & { player: LegendaryPlayer; team: HistoricTeam };
+
+// Draftable skills per attribute, same source as the in-site preset builder (data/teams.ts).
+const PRESET_POOL_BY_ATTR: Record<Attribute, PresetPoolSkill[]> = (() => {
+  const map = {} as Record<Attribute, PresetPoolSkill[]>;
+  for (const attr of ATTRIBUTES) map[attr] = [];
+  for (const team of HISTORIC_TEAMS) {
+    for (const player of team.players) {
+      for (const skill of player.skills) {
+        map[skill.attribute].push({ ...skill, player, team });
+      }
+    }
+  }
+  for (const attr of ATTRIBUTES) {
+    map[attr].sort((a, b) => b.bonus - a.bonus || a.player.fullName.localeCompare(b.player.fullName));
+  }
+  return map;
+})();
+
+function DefensivePresetPanel() {
+  const preset = getPresetBySlug("best-defensive-build");
+  const build = getBuildBySlug("best-defensive-build");
+  const initialSlots = () => {
+    const init: Partial<Record<Attribute, string>> = {};
+    if (preset) {
+      for (const id of preset.skillIds) {
+        const skill = getSkillById(id);
+        if (skill) init[skill.attribute] = id;
+      }
+    }
+    return init;
+  };
+  const [slots, setSlots] = useState<Partial<Record<Attribute, string>>>(initialSlots);
+  if (!preset || !build) return null;
+
+  const toolHref = "/en/build/preset?preset=best-defensive-build";
+  const modified = preset.skillIds.filter((id) => {
+    const skill = getSkillById(id);
+    return skill && slots[skill.attribute] !== id;
+  }).length;
+
+  return (
+    <div className="mb-12 glass-card rounded-2xl p-6 md:p-8">
+      <p className="font-[family-name:var(--font-space-grotesk)] text-xs uppercase tracking-widest text-[#F2CA50] font-bold mb-2">
+        Pre-filled defensive build preset — fully editable
+      </p>
+      <h2 className="font-[family-name:var(--font-anton)] text-2xl md:text-3xl text-white uppercase tracking-wide mb-3">
+        Start here: this best defensive build, ready to tweak
+      </h2>
+      <p className="text-[#A8A8B3] leading-relaxed mb-6">
+        Position C · Archetype Rim Protector. Every skill below is pre-filled from the site&apos;s own preset data —
+        change any pick, then take it into the builder to simulate a career and save your own player.
+      </p>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        {ATTRIBUTES.map((attr) => (
+          <div key={attr} className="rounded-xl border border-white/8 bg-white/[0.03] p-3">
+            <div className="text-[10px] uppercase tracking-widest text-[#A8A8B3] mb-2">{ATTRIBUTE_LABELS[attr]}</div>
+            <select
+              value={slots[attr] ?? ""}
+              onChange={(e) => setSlots((s) => ({ ...s, [attr]: e.target.value }))}
+              className="w-full bg-[#1a1c20] border border-white/10 rounded-lg px-2 py-2 text-sm text-white focus:outline-none focus:border-[#F2CA50]/60"
+            >
+              {PRESET_POOL_BY_ATTR[attr].map((sk) => (
+                <option key={sk.id} value={sk.id}>
+                  {sk.player.fullName} · {sk.team.teamShortName} {sk.team.season} (+{sk.bonus})
+                </option>
+              ))}
+            </select>
+          </div>
+        ))}
+      </div>
+      <p className="text-sm text-[#A8A8B3] mt-4">
+        Core attributes from the preset data: Block {build.targetAttrs.block}, Interior Defense {build.targetAttrs.interior_defense},
+        Rebound {build.targetAttrs.rebound}, Perimeter Defense {build.targetAttrs.perimeter_defense}
+        {modified > 0 && <span className="ml-2 text-[#F2CA50] font-bold">· {modified} pick{modified > 1 ? "s" : ""} modified</span>}
+      </p>
+      <div className="mt-6 flex flex-wrap items-center gap-4">
+        <Button asChild href={toolHref} variant="primary" size="lg">
+          <span
+            className="flex items-center justify-center gap-2"
+            onClick={() => trackEvent("build_use_click", { build_id: "best-defensive-build", source: "build-guide", position: "preset-panel", lang: "en" })}
+          >
+            Open in the builder with this preset <ChevronRight className="h-5 w-5" />
+          </span>
+        </Button>
+        <button
+          onClick={() => setSlots(initialSlots())}
+          className="text-xs uppercase tracking-wider text-[#A8A8B3] hover:text-white underline underline-offset-2"
+        >
+          Reset to preset
+        </button>
+      </div>
+      <p className="text-xs text-[#A8A8B3]/70 mt-3">
+        The builder opens with the best defensive build preset loaded — fine-tune any skill there, simulate an 82-game career,
+        and save your player. No sign-up gate, no payment.
+      </p>
+    </div>
+  );
+}
+
+function DefensiveGuideSections() {
+  return (
+    <>
+      {BEST_DEFENSIVE_BUILD_GUIDE.map((section) => (
+        <div key={section.title} className="mt-8 glass-card rounded-2xl p-6 md:p-8">
+          <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">
+            {section.title}
+          </h2>
+          {section.paragraphs.map((p, j) => (
+            <p key={j} className="text-[#A8A8B3] leading-relaxed mb-3 last:mb-0">{p}</p>
+          ))}
+        </div>
+      ))}
+    </>
+  );
+}
 
 function DefensiveBuildSections() {
   return (
@@ -202,6 +322,12 @@ export function BuildGuidePage({ build, lang }: { build: BuildTarget; lang: "en"
       />
 
       <SeoSection>
+        {build.slug === "best-defensive-build" && lang === "en" && (
+          <>
+            <DefensivePresetPanel />
+            <DefensiveGuideSections />
+          </>
+        )}
         <div className="grid md:grid-cols-3 gap-6 mb-12">
           <div className="glass-card rounded-2xl p-6 text-center">
             <div className="text-[10px] uppercase tracking-widest text-[#A8A8B3] mb-2">{t("position", lang)}</div>
