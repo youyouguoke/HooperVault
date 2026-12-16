@@ -1395,6 +1395,61 @@ export const BUILD_A_BUCKET_GUIDE: ArchetypeIndexSection[] = [
   },
 ];
 
+// --- /en/builds/best-defensive-build 扩写内容（七个章节，按顺序渲染） ---
+// 数值来源：data/seo-content.ts 中 best-defensive-build 的 targetAttrs，
+// 技能来源：data/build-presets.ts 中 best-defensive-build 预设的 13 个技能 ID。
+export const BEST_DEFENSIVE_BUILD_GUIDE: ArchetypeIndexSection[] = [
+  {
+    title: "Start here: a pre-filled defensive build preset",
+    paragraphs: [
+      "This best defensive build comes as a ready-made preset: position C (center), archetype Rim Protector, with all 13 skills pre-filled from the in-site build tool. You do not have to start from scratch — open the builder with this defensive build nba preset loaded and every attribute already matches the numbers on this page.",
+      "The preset is fully editable. Change position, swap skills, or tweak attributes, then simulate a career and save your own player. Use the ‘Use This Build’ entry on this page to jump straight into the tool with the defensive preset applied.",
+    ],
+  },
+  {
+    title: "Why this allocation holds up: the attribute and skill trade-offs",
+    paragraphs: [
+      "The core of this defense build is the interior: Block at 92 and Interior Defense at 88 make the paint a no-fly zone, while Rebound at 85 finishes every defensive possession. Perimeter Defense sits at 75 — high enough to survive a switch onto a wing without spending points that the rim needs.",
+      "On the skill side, the preset anchors Interior Defense and Block with Dikembe Mutombo '01, Rebound with Chris Webber '02, and Strength with Dennis Rodman '96. Offensive skills (Shooting, Mid-Range, Dunk, Ball Handling) take the lowest available tiers on purpose — a defensive build nba center saves those points for the defensive core.",
+    ],
+  },
+  {
+    title: "Build it in three steps (with verified numbers)",
+    paragraphs: [
+      "Step 1 — pick position C and load the best defensive build preset. Step 2 — confirm the attribute profile matches the checked values on this page: Block 92, Interior Defense 88, Rebound 85, Perimeter Defense 75. Step 3 — verify the 13 skill picks: kawhi-leonard-14 (Shooting), lebron-james-12 (Mid-Range), draymond-green-15 (Finishing), draymond-green-15 (Dunk), tony-parker-14 (Passing), lebron-james-12 (Ball Handling), shane-battier-08 (Perimeter Defense), dikembe-mutombo-01 (Interior Defense), dikembe-mutombo-01 (Block), chris-webber-02 (Rebound), shane-battier-08 (Speed), dennis-rodman-96 (Strength), rasheed-wallace-00 (Clutch).",
+      "All of these numbers and skills are copied directly from the site's own build preset data — nothing here is invented. If your builder screen shows the same 13 skills and the same four core attributes, your defensive build is set up exactly like this guide.",
+    ],
+  },
+  {
+    title: "Common failure: chasing blocks and losing lateral mobility",
+    paragraphs: [
+      "The most common way to break this best defensive build is dumping every spare point into Block. Block decides how often you erase shots at the rim, but it does nothing when your man faces you up fifteen feet from the basket — that is where Interior Defense, Perimeter Defense and Strength do the quiet work.",
+      "Keep Block at 92 as the preset specifies and resist pushing it higher by gutting the support attributes. A defense build that only blocks shots gets played off the floor in pick-and-roll; a balanced interior presence stays on it.",
+    ],
+  },
+  {
+    title: "Make it your player: position swaps and fine-tuning",
+    paragraphs: [
+      "If you would rather clamp wings than protect the paint, shift the same defensive concept to SF and raise Perimeter Defense and Speed — the preset is editable, so swap the low-tier offensive skills for Shane Battier '08 Perimeter Defense and keep the defensive identity intact. At PF you can keep the interior core and add a little Strength for switching onto bigger forwards.",
+      "Fine-tuning rule of thumb for any defensive build nba roster spot: never let two of the four defensive attributes (Block, Interior Defense, Perimeter Defense, Rebound) drop below their preset values at the same time. One compromise is flexibility; two is a different build.",
+    ],
+  },
+  {
+    title: "FAQ",
+    paragraphs: [
+      "Q: Is this the best defensive build in the simulator? A: It is the strongest interior-focused template in the site's preset data — a Rim Protector center with Block 92 and Interior Defense 88. Perimeter-first players may prefer the lockdown defender build instead.",
+      "Q: Can I edit the preset and still call it this build? A: Yes. The preset is a starting point; tweak attributes and skills, then simulate a season to see how your version performs. Q: Where do the numbers come from? A: Every attribute and skill listed here is copied from the site's own build preset and build guide data, so the page and the tool always agree.",
+    ],
+  },
+  {
+    title: "Back to the tool: start from this preset",
+    paragraphs: [
+      "Everything above is reproducible in the build tool: hit ‘Use This Build’ on this page and the best defensive build preset loads pre-filled — C position, Rim Protector archetype, all 13 skills in place. Adjust what you want, simulate an 82-game career, and save the player when you are happy with the results.",
+      "No sign-up gate and no paid tier stand between you and the simulator: load the defensive build nba preset, tweak, simulate, and save — the same flow shown on this page, start to finish.",
+    ],
+  },
+];
+
 export function getBuildBySlug(slug: string): BuildTarget | undefined {
   return BUILDS.find((b) => b.slug === slug);
 }
