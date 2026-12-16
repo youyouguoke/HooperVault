@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { JsonLd, buildBreadcrumbList, buildFAQSchema, buildHowToSchema } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Vault Playbook — How to Build a Hooper",
@@ -95,6 +96,16 @@ export default function GuidesPage() {
               <GuideItem number="06" title="Common Mistakes: A Self-Check List" body={<>Run this checklist before you commit to any hooper build: (1) Did you leave shooting or finishing below 70? One-dimensional builds lose in the sim. (2) Did you take more than 2 rare skills? Their bonuses are small — prefer epic and legendary options. (3) Did you forget a defensive skill entirely? You'll bleed points all season. (4) In Blind mode, are you picking by name recognition instead of attribute mapping? That's the classic Blind trap. (5) Did you check which archetype your 13 picks actually produce before simulating? If any answer is a problem, back out two rounds and re-pick — a small fix now beats a wasted 82-game run.</>} />
               <GuideItem number="07" title="Build Your Hooper Now: Hand Off to the Builder" body={<>You now know exactly how to build a hooper: copy the 13-pick opening, pick Classic for your first run, balance the five categories, read your archetype and badges, then simulate 82 games and share your legend card. Everything above happens inside the free in-site builder — no sign-up, no download. <Link href="/en/basketball-player-builder" className="text-[#F2CA50] hover:underline font-semibold">Open the Hooper Builder and start your 13 picks →</Link></>} />
             </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="border-t border-white/8">
+        <Container>
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="font-[family-name:var(--font-anton)] text-3xl text-white uppercase tracking-wide mb-3">Ready to Build a Hooper?</h2>
+            <p className="text-[#A8A8B3] mb-8 max-w-2xl mx-auto">Open the in-site builder to draft your 13 legendary skills, choose Classic or Blind mode, read your archetype, simulate an 82-game season, and generate a shareable legend card.</p>
+            <Button asChild href="/en/basketball-player-builder" variant="primary" size="xl">Start Your Hooper Build</Button>
           </div>
         </Container>
       </Section>
