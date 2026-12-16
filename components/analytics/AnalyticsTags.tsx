@@ -58,7 +58,7 @@ function loadAnalyticsTags(tags: AnalyticsTagsConfig) {
     window.clarity =
       window.clarity ||
       function () {
-        (window.clarity!.q = window.clarity!.q || []).push(arguments);
+        (window.clarity!.q = window.clarity!.q || []).push(arguments as unknown);
       };
     appendScript(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`);
   }

@@ -43,12 +43,14 @@ type EventName =
 type EventData = Record<string, string | number | boolean | undefined>;
 
 /** Local declaration of the Microsoft Clarity stub the page loads in production. */
+// Must match the declaration in components/analytics/AnalyticsTags.tsx exactly:
+// both files merge into the same Window interface, and mismatched property
+// types fail the build.
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] };
+
 declare global {
   interface Window {
-    clarity?: {
-      (...args: unknown[]): void;
-      q?: unknown[][];
-    };
+    clarity?: ClarityFn;
   }
 }
 
