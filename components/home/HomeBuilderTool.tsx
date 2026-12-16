@@ -208,7 +208,6 @@ export function HomeBuilderTool() {
       champion,
     };
     setResult(sim);
-    setShareOpen(true);
   };
 
   return (
