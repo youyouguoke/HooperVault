@@ -13,7 +13,9 @@ type AnalyticsTagsConfig = {
   };
 };
 
-type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] };
+// Must match the declaration in lib/analytics.ts exactly: both files merge
+// into the same Window interface, and mismatched property types fail the build.
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] };
 
 declare global {
   interface Window {
