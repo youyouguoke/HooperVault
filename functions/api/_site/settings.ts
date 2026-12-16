@@ -1,10 +1,15 @@
+import type { Env as SiteEnv } from "../../_shared/env";
+
 interface Env {
-  DB?: D1Database;
+  DB?: SiteEnv["DB"];
 }
 
+// No caching anywhere: not in the browser and not at the Cloudflare edge,
+// so a changed analyticsTags row is returned on the next request.
 const jsonHeaders = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
+  "CDN-Cache-Control": "no-store",
 };
 
 function emptySettings(): Response {
