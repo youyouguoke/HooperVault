@@ -14,4 +14,4 @@ INSERT INTO site_settings (key, value) VALUES (
   'analyticsTags',
   '{"ga4":"G-YCFDTDKMTQ","clarity":"zrc7lh4bm0","cloudflare":"1d7a053de4a4483b8bc0045bb96e11e0","gtm":"GTM-5JQ7RFGQ","plausible":{"src":"https://plausible.shipsolo.io/js/script.js","domain":"hoopervault.com"}}'
 )
-ON CONFLICT(key) DO UPDATE SET value = excluded.value;
+ON CONFLICT(key) DO NOTHING;
