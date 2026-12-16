@@ -46,7 +46,8 @@ function loadAnalyticsTags(tags: AnalyticsTagsConfig) {
   if (tags.ga4) {
     window.dataLayer = window.dataLayer || [];
     const gtag = function () {
-      if (window.dataLayer) window.dataLayer.push(arguments);
+      const dataLayer = window.dataLayer;
+      if (dataLayer) dataLayer.push(arguments);
     } as (...args: unknown[]) => void;
     window.gtag = gtag;
     gtag("js", new Date());
