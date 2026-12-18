@@ -207,6 +207,10 @@ export default function HomePage() {
               <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">Spiel-Guide</span>
               <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
             </Link>
+            <Link href="/de/archetypes" className="group flex items-center justify-between glass-card rounded-xl p-4 hover:bg-white/5 transition-all">
+              <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">Basketball Archetypen</span>
+              <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
+            </Link>
           </div>
         </Container>
       </Section>
