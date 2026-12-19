@@ -1,4 +1,8 @@
+"use client";
+
 import type { Metadata } from "next";
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -67,6 +71,52 @@ export function RelatedLinks({ links, lang }: { links: { href: string; label: st
       ))}
     </div>
   );
+}
+
+const POST_H1_HINTS: Record<string, { text: string; href: string }> = {
+  en: {
+    text: "Pick a position, steal 13 legendary skills and build your shareable player card in the 组人工具 builder →",
+    href: "/en/build/mode",
+  },
+  "zh-CN": {
+    text: "组人工具：选位置、选13个传奇技能，属性表自动定型六种原型并生成可分享球员卡 →",
+    href: "/zh-CN/build/mode",
+  },
+  fr: {
+    text: "Choisis un poste, vole 13 skills légendaires et crée ta carte de joueur partageable avec l'outil 组人工具 →",
+    href: "/fr/build/mode",
+  },
+  de: {
+    text: "Wähle eine Position, stiehl 13 Legendenskills und baue deine teilbare Spielerkarte mit dem 组人工具-Builder →",
+    href: "/de/build/mode",
+  },
+  es: {
+    text: "Elige posición, roba 13 skills legendarios y genera tu carta de jugador compartible en la 组人工具 de HooperVault →",
+    href: "/es/build/mode",
+  },
+};
+
+export function PostH1Hint() {
+  const pathname = usePathname() || "/";
+  useEffect(() => {
+    const firstSegment = pathname.split("/")[1];
+    const hint = POST_H1_HINTS[firstSegment] ?? POST_H1_HINTS.en;
+    const main = document.querySelector("main");
+    const h1 = main?.querySelector("h1");
+    if (!h1 || document.getElementById("post-h1-hint")) return;
+    const p = document.createElement("p");
+    p.id = "post-h1-hint";
+    p.className = "post-h1-hint";
+    const a = document.createElement("a");
+    a.href = hint.href;
+    a.textContent = hint.text;
+    p.appendChild(a);
+    h1.insertAdjacentElement("afterend", p);
+    return () => {
+      p.remove();
+    };
+  }, [pathname]);
+  return null;
 }
 
 export function CtaBanner({ title, href, label }: { title: string; href: string; label: string }) {
