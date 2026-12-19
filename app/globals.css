@@ -111,6 +111,29 @@ h1, h2, h3, h4, .font-display {
   pointer-events: none;
 }
 
+/* Single short hint shown immediately after the H1 on tool and home pages */
+.post-h1-hint {
+  margin: -4px auto 10px;
+  max-width: 40rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: #a8a8b3;
+}
+.post-h1-hint a {
+  color: #f2ca50;
+  font-weight: 600;
+}
+.post-h1-hint a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .post-h1-hint {
+    margin: 2px 12px 8px;
+    font-size: 0.75rem;
+  }
+}
+
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }

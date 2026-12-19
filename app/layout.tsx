@@ -6,6 +6,7 @@ import { AnalyticsTags } from "@/components/analytics/AnalyticsTags";
 import { Footer } from "@/components/layout/Footer";
 import { AuthProvider } from "@/components/providers/AuthProvider";
 import { JsonLd, buildWebSiteSchema } from "@/components/seo/JsonLd";
+import { PostH1Hint } from "@/components/seo/SeoPage";
 
 const siteUrl = "https://hoopervault.com";
 const ogImage = `${siteUrl}/images/og-default.jpg`;
@@ -140,7 +141,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             dangerouslySetInnerHTML={{ __html: BANNER_320X50 }}
           />
         </div>
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          <PostH1Hint />
+          {children}
+        </main>
         {/* 300x250 banner + Native Banner at the end of the content area */}
         <div className="ad-slot ad-slot-300x250" aria-hidden="true">
           <script

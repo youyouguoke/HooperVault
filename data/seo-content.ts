@@ -1342,6 +1342,70 @@ export const ARCHETYPES_INDEX_GUIDE: ArchetypeIndexSection[] = [
   },
 ];
 
+// --- /es/archetypes 扩写内容（七个章节，按顺序渲染） ---
+export const ARCHETYPES_INDEX_GUIDE_ES: ArchetypeIndexSection[] = [
+  {
+    title: "Cómo el arquetipo emerge de tu build en la herramienta",
+    paragraphs: [
+      "Los arquetipos de baloncesto en HooperVault no se eligen de una lista: emergen de tu build. Eliges una posición, repartes los 13 skills legendarios y la tabla de atributos se forma sola; el estilo de juego que mejor encaja con esa tabla es el arquetipo que se te asigna.",
+      "Un reparto cargado de tiro exterior desemboca en la Leyenda Splash, mientras que uno centrado en pase y visión de juego desemboca en el General de Pista. La herramienta hace el juicio por ti; tú solo decides qué estilo de juego quieres reforzar.",
+    ],
+  },
+  {
+    title: "Qué gana y qué cede cada arquetipo",
+    paragraphs: [
+      "Leyenda Splash: gana rango de tres puntos, tiro rápido y gravedad sin balón; cede defensa interior y duelos físicos.",
+      "General de Pista: gana pase de élite, control del bote y organización del equipo; cede volumen anotador propio.",
+      "Slasher Legendario: gana finalización, mates y velocidad para atacar el aro; cede un tiro exterior fiable.",
+      "Protector del Aro: gana tapones, rebote y presencia interior; cede velocidad y anotación perimetral.",
+      "Alero Versátil: gana la capacidad de ocupar cualquier rol en la pista; cede el punto de élite en una sola habilidad.",
+      "Superestrella de los Dos Lados: gana impacto en ambos lados de la pista; cede margen para especializarse al máximo en una sola faceta.",
+    ],
+  },
+  {
+    title: "Intercambio de atributos y habilidades por arquetipo",
+    paragraphs: [
+      "Leyenda Splash: prioriza tiro de tres, media distancia, velocidad y clutch; deja en el mínimo la defensa interior y la fuerza.",
+      "General de Pista: prioriza pase, manejo de balón y visión; reserva algo de clutch para el final, pero no inviertas en mates ni tapones.",
+      "Slasher Legendario: prioriza finalización, mate, velocidad y algo de bote; el triple no merece inversión aquí.",
+      "Protector del Aro: prioriza tapón, defensa interior, rebote y fuerza; la velocidad se mantiene justa para las rotaciones defensivas.",
+      "Alero Versátil: reparte los puntos para mantener todos los atributos por encima de 80; el equilibrio es su ventaja.",
+      "Superestrella de los Dos Lados: equilibra tiro y defensa perimetral, y añade finalización y velocidad sin sacrificar ninguno de los dos lados.",
+    ],
+  },
+  {
+    title: "Ejemplo de jugador que puedes reproducir en la herramienta",
+    paragraphs: [
+      "Ejemplo reproducible: un escolta (SG) con los 13 skills orientados al tiro exterior — Deep Range, Clutch Shooter y Off-Ball Gravity entre ellos — y atributos de tiro por encima de 90. En la herramienta ese jugador se consolida como una Leyenda Splash con OVR potencial de 84+.",
+      "Abre el perfil en la herramienta, compara la tabla de atributos con la de este ejemplo y ajusta dos o tres skills hasta que la tuya coincida; el resto del proceso — simular la temporada y generar la carta — sigue igual.",
+    ],
+  },
+  {
+    title: "Cómo se contrarrestan los arquetipos",
+    paragraphs: [
+      "Contra la Leyenda Splash: presión física en el perímetro y cierres rápidos al receptor; si no puede crear su propio tiro, su rango deja de importar.",
+      "Contra el General de Pista: negarle el bote con defensa física y forzarle a anotar; su bajo volumen ofensivo propio es su punto débil.",
+      "Contra el Slasher Legendario: un Protector del Aro esperando en la pintura convierte cada penetración en una mala decisión.",
+      "Contra el Protector del Aro: sacarle de la zona con un interior espaciador o un Alero Versátil que le obligue a defender en el perímetro.",
+      "En general, los estilos de juego se contrarrestan por especialización frente a equilibrio: el arquetipo especializado gana su duelo, el versátil nunca queda fuera de la jugada.",
+    ],
+  },
+  {
+    title: "Lleva estos intercambios a la herramienta",
+    paragraphs: [
+      "Todo lo anterior se reproduce en la herramienta: elige posición, reparte los 13 skills y observa cómo la tabla de atributos define tu arquetipo entre los seis disponibles. Ajusta los intercambios de las secciones anteriores hasta que el build sea el tuyo.",
+    ],
+  },
+  {
+    title: "Preguntas frecuentes",
+    paragraphs: [
+      "¿Puedo elegir el arquetipo directamente? No: se deriva de tus elecciones de posición y skills. Si el resultado no te convence, ajustar dos o tres skills suele bastar para moverte al arquetipo vecino.",
+      "¿Puedo cambiar de arquetipo después de simular? Sí: edita el build, aplica los intercambios de la sección anterior y vuelve a simular; la tabla de atributos se vuelve a formar automáticamente.",
+      "¿Cuántos arquetipos hay? Seis: Leyenda Splash, General de Pista, Slasher Legendario, Protector del Aro, Alero Versátil y Superestrella de los Dos Lados.",
+    ],
+  },
+];
+
 // --- /en/build-a-bucket-nba-game 扩写内容（七个章节，按顺序渲染） ---
 export const BUILD_A_BUCKET_GUIDE: ArchetypeIndexSection[] = [
   {
