@@ -148,7 +148,7 @@ export default function BestArchetypesRankedPage() {
                   The best archetype is the one where you can most easily achieve internal consistency — where every skill pick reinforces the same identity. Two-Way Superstar ranks #1 because its identity (score + defend) naturally uses skills from multiple categories that complement each other. Splash Legend ranks #3 because pure shooting builds can become one-dimensional if you do not invest in creation and clutch.
                 </p>
                 <p className="text-[#A8A8B3] leading-relaxed mt-4">
-                  There is no single best build in HooperVault. The best build is the one where your 13 picks tell a coherent story. Choose your archetype first, then draft every skill to serve that identity.
+                  There is no single best build in HooperVault. The best build is the one where your 13 picks tell a coherent story. For a step-by-step example, read our guide to a <Link href="/en/build-a-bucket-nba-game" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">build a bucket nba game</Link>. Choose your archetype first, then draft every skill to serve that identity.
                 </p>
               </div>
 

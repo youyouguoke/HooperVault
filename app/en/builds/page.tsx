@@ -178,7 +178,7 @@ export default function BuildGuidesIndexPage() {
                 <span className="text-white font-semibold">Playmaking</span> costs you volume. A floor general raises everyone else's numbers while accepting a quieter scoring line — the assist replaces the bucket as your currency.
               </p>
               <p>
-                There is no build that maxes two of these at once without paying elsewhere. Pick the currency you enjoy most — stops, buckets or assists — build toward it, and simulate a season to see what the trade actually looks like. When you are ready, open the <Link href="/en/basketball-player-builder" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">build a nba player</Link> tool, draft your 13 skills and watch the overall rating settle.
+                There is no build that maxes two of these at once without paying elsewhere. Pick the currency you enjoy most — stops, buckets or assists — build toward it, and simulate a season to see what the trade actually looks like. When you are ready, open the <Link href="/en/basketball-player-builder" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">build a nba player</Link> tool, draft your 13 skills and watch the overall rating settle. For more context, read our <Link href="/en/build-a-bucket-nba-game" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">build a bucket nba game</Link> guide.
               </p>
             </div>
           </div>
