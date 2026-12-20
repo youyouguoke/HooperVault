@@ -17,9 +17,6 @@ const ogImageMeta = {
   alt: "HooperVault - Build your dream basketball player with legendary skills",
 };
 
-const ADSTERRA_SOCIAL_SRC =
-  "https://bauval.org/14/8fe6de0904b3f055b08576d55beec041";
-
 // Each banner defines its own atOptions inside an IIFE so they never share
 // the global atOptions variable.
 const buildBannerScript = (key: string, width: number, height: number) =>
@@ -169,8 +166,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <Footer />
         </AuthProvider>
-        {/* Adsterra social bar — right above </body> per dashboard instructions */}
-        <script data-cfasync="false" src={ADSTERRA_SOCIAL_SRC}></script>
       </body>
     </html>
   );
