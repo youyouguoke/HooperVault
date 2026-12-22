@@ -97,6 +97,54 @@ export default function BasketballPlayerBuilderPage() {
         </Container>
       </Section>
 
+      {/* Direct Answer: build a nba player */}
+      <Section id="build-a-nba-player-answer">
+        <Container>
+          <div className="max-w-3xl mx-auto">
+            <h2 className="font-[family-name:var(--font-anton)] text-3xl md:text-4xl text-white uppercase tracking-wide mb-6">Build a NBA Player: The Direct Answer</h2>
+            <p className="text-[#A8A8B3] leading-relaxed mb-4">
+              <strong className="text-white">Build a NBA player</strong> means choosing a position (PG, SG, SF, PF, or C), drafting exactly 13 legendary skills — one per attribute across shooting, finishing, playmaking, defense, and mental — and letting that combination set your attribute table, your archetype, and how your player performs across a full 82-game season simulation. On HooperVault it takes about two minutes, it is free, and it needs no sign-up.
+            </p>
+            <p className="text-[#A8A8B3] leading-relaxed mb-8">
+              The short version: pick a position first, then draft 13 skills that all reinforce one identity. The archetype is never chosen directly — it is read off your top attributes once the draft is complete.
+            </p>
+
+            <div className="glass-card rounded-xl p-6 md:p-8 border-l-4 border-[#F2CA50] mb-8">
+              <h3 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide mb-3">Worked Example: Build a NBA Player at SG, Splash Legend</h3>
+              <p className="text-[#A8A8B3] leading-relaxed mb-4">One complete, reproducible build you can copy pick-for-pick into the builder at the top of this page:</p>
+              <p className="text-sm text-[#A8A8B3] mb-3"><strong className="text-white">Position:</strong> SG (shooting guard)</p>
+              <ul className="space-y-1.5 text-sm text-[#A8A8B3] mb-5">
+                <li>· <strong className="text-white">Shooting 94</strong> — Stephen Curry 16 three-point shooting</li>
+                <li>· <strong className="text-white">Mid-Range 86</strong> — Ray Allen 08 mid-range</li>
+                <li>· <strong className="text-white">Finishing 71</strong> — Tony Parker 14 finishing</li>
+                <li>· <strong className="text-white">Dunk 64</strong> — Dennis Rodman 96 dunk (cheap tier; this player never attacks the rim)</li>
+                <li>· <strong className="text-white">Passing 76</strong> — Scottie Pippen 00 passing</li>
+                <li>· <strong className="text-white">Handle 78</strong> — Stephen Curry 16 ball handling</li>
+                <li>· <strong className="text-white">Perimeter D 82</strong> — Klay Thompson 15 perimeter defense</li>
+                <li>· <strong className="text-white">Interior D 59</strong> — Rasheed Wallace 00 interior defense</li>
+                <li>· <strong className="text-white">Block 58</strong> — Zydrunas Ilgauskas 09 block</li>
+                <li>· <strong className="text-white">Rebound 68</strong> — Dirk Nowitzki 07 rebound</li>
+                <li>· <strong className="text-white">Speed 80</strong> — Tony Parker 14 speed</li>
+                <li>· <strong className="text-white">Strength 66</strong> — Shane Battier 08 strength</li>
+                <li>· <strong className="text-white">Clutch 81</strong> — Reggie Miller 05 clutch</li>
+              </ul>
+              <p className="text-[#A8A8B3] leading-relaxed mb-3">
+                <strong className="text-white">Resulting archetype:</strong> Splash Legend. Shooting (94), Mid-Range (86), Perimeter D (82), and Clutch (81) all clear the 80 strength threshold, so the result page lists them as elite tools, while Interior D (59) and Block (58) fall below 60 and show up as the two exploitable holes — exactly how the builder reads any attribute table.
+              </p>
+              <p className="text-[#A8A8B3] leading-relaxed">
+                <strong className="text-white">Season outcome:</strong> an overall in the low 80s, a Splash Legend who leads the team in scoring with high-volume three-point shooting, a winning record across the 82-game schedule, and a playoff run that ends where the profile predicts: close games stay winnable thanks to Clutch 81, but a rim-protector opponent attacks Interior D 59 and Block 58. That trade is intentional — every skill here reinforces the same shooting identity.
+              </p>
+            </div>
+
+            <h3 className="font-[family-name:var(--font-anton)] text-xl text-white uppercase tracking-wide mb-4">Build Your Own NBA Player in the Tool</h3>
+            <p className="text-[#A8A8B3] leading-relaxed mb-6">Every number above comes from the same rules the live builder applies to your draft: the same 13 attributes, the same strength and weakness thresholds, and the same archetype readout. Open the builder at the top of this page or jump into the full experience below, draft your 13 skills, and simulate the season to see your own outcome.</p>
+            <Button asChild href="/en/build/mode" variant="primary" size="lg">
+              <span className="flex items-center gap-2">Build Your NBA Player <ChevronRight className="h-5 w-5" /></span>
+            </Button>
+          </div>
+        </Container>
+      </Section>
+
       {/* Build a Player: Expanded Guide */}
       <Section id="build-a-player-guide">
         <Container>
