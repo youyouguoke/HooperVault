@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/Button";
 import { JsonLd, buildBreadcrumbList, buildFAQSchema, buildArticleSchema, buildHowToSchema } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Build a Bucket NBA Game | HooperVault",
+  title: "Build a Bucket NBA Game – Build Your Player Free | HooperVault",
   description:
-    "Play a free build a bucket NBA game. Draft basketball legends, steal their skills, build your custom player, and simulate an 82-game season.",
+    "Build a bucket NBA-style for free: draft basketball legends, steal skills across 13 rounds, and test your custom player in a full 82-game season.",
   keywords: [
     "build a bucket NBA game",
     "build a bucket game",
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "HooperVault",
-    title: "Build a Bucket NBA Game | HooperVault",
+    title: "Build a Bucket NBA Game – Build Your Player Free | HooperVault",
     description:
-      "Play a free build a bucket NBA game. Draft basketball legends, steal their skills, build your custom player, and simulate an 82-game season.",
+      "Build a bucket NBA-style for free: draft basketball legends, steal skills across 13 rounds, and test your custom player in a full 82-game season.",
     url: "/en/build-a-bucket-nba-game",
     images: [{ url: "/images/og-default.jpg", width: 1200, height: 630 }],
     locale: "en_US",
