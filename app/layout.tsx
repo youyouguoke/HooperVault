@@ -37,6 +37,7 @@ const buildBannerScript = (key: string, width: number, height: number) =>
 const BANNER_728X90 = buildBannerScript("7fa807a8a9ca55f58cf6f53e2c870de9", 728, 90);
 const BANNER_320X50 = buildBannerScript("bafe0202529cccda001d52a8ea8449f0", 320, 50);
 const BANNER_300X250 = buildBannerScript("4491a8b591f091213e3bc24036bab1b0", 300, 250);
+const ADSTERRA_SOCIAL_SRC = 'https://bauval.org/14/8fe6de0904b3f055b08576d55beec041';
 
 export const metadata: Metadata = {
   title: {
@@ -166,6 +167,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <Footer />
         </AuthProvider>
+        <script data-cfasync="false" src={ADSTERRA_SOCIAL_SRC}></script>
       </body>
     </html>
   );
