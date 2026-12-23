@@ -258,6 +258,10 @@ export default function HomePage() {
             <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide">Learn More</h2>
           </div>
           <div className="grid gap-3 md:grid-cols-4 max-w-5xl mx-auto">
+            <Link href="/en/build-a-hooper" className="group flex items-center justify-between glass-card rounded-xl p-4 hover:bg-white/5 transition-all">
+              <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">Build a Hooper</span>
+              <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
+            </Link>
             <Link href="/en/build-a-bucket-nba-game" className="group flex items-center justify-between glass-card rounded-xl p-4 hover:bg-white/5 transition-all">
               <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">Build a Bucket NBA Game</span>
               <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
