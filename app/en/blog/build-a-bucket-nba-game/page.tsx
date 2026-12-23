@@ -191,6 +191,10 @@ export default function BuildABucketNBAGamePage() {
             <div className="mt-12 pt-8 border-t border-white/8">
               <h3 className="font-[family-name:var(--font-anton)] text-lg text-white uppercase tracking-wide mb-4">Next Reads</h3>
               <div className="grid gap-3 md:grid-cols-2">
+                <Link href="/en/build-a-hooper" className="group flex items-center justify-between glass-card rounded-xl p-4 hover:bg-white/5 transition-all">
+                  <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">Build a Hooper — Free Player Builder</span>
+                  <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
+                </Link>
                 <Link href="/en/blog/how-to-get-99-overall" className="group flex items-center justify-between glass-card rounded-xl p-4 hover:bg-white/5 transition-all">
                   <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">How to Get a 99 Overall Hooper</span>
                   <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
