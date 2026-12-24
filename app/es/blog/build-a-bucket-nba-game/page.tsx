@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/Button";
 import { JsonLd, buildBreadcrumbList, buildFAQSchema, buildArticleSchema, buildHowToSchema } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Build a Bucket NBA Game: cómo draftear un anotador que aguante 82 partidos",
-  description: "Perseguir el mejor rating de tiro no te convierte en anotador. Aprende a draftear en el Basketball Player Builder HooperVault un jugador con Shot Creation, Finishing y Clutch.",
+  title: "Build a Bucket NBA Game: la guía definitiva para draftear un anotador en 2025",
+  description: "El mejor rating de tiro no construye un Bucket. Domina el draft de Skills del Basketball Player Builder de HooperVault: orden de picks, Scoring, Creation y Clutch para 82 partidos.",
   keywords: ["build a bucket NBA game", "NBA scorer build", "basketball player builder", "mejor build de tirador", "build de anotador", "simulador de temporada de baloncesto"],
   alternates: {
     canonical: "/es/blog/build-a-bucket-nba-game",
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "article",
     siteName: "HooperVault",
-    title: "Build a Bucket NBA Game: cómo draftear un anotador que aguante 82 partidos",
-    description: "Perseguir el mejor rating de tiro no te convierte en anotador. Aprende a draftear un jugador con Shot Creation, Finishing y Clutch.",
+    title: "Build a Bucket NBA Game: la guía definitiva para draftear un anotador en 2025",
+    description: "El mejor rating de tiro no construye un Bucket. Aprende a draftear un anotador con Scoring, Creation y Clutch en el builder de HooperVault.",
     url: "/es/blog/build-a-bucket-nba-game",
     images: [{ url: "/images/og-default.jpg", width: 1200, height: 630 }],
     locale: "es_ES",
@@ -43,8 +43,8 @@ export default function BuildABucketNBAGameEsPage() {
         { name: "Build a Bucket NBA Game", href: "/es/blog/build-a-bucket-nba-game" },
       ])} />
       <JsonLd data={buildArticleSchema({
-        title: "Build a Bucket NBA Game: cómo draftear un anotador que aguante 82 partidos",
-        description: "Perseguir el mejor rating de tiro no te convierte en anotador. Aprende a draftear un jugador con Shot Creation, Finishing y Clutch.",
+        title: "Build a Bucket NBA Game: la guía definitiva para draftear un anotador en 2025",
+        description: "El mejor rating de tiro no construye un Bucket. Aprende a draftear un anotador con Scoring, Creation y Clutch en el builder de HooperVault.",
         url: "/es/blog/build-a-bucket-nba-game",
       })} />
       <JsonLd data={buildFAQSchema(faqs)} />
@@ -72,10 +72,10 @@ export default function BuildABucketNBAGameEsPage() {
               <span className="text-xs uppercase tracking-wider text-[#A8A8B3] font-[family-name:var(--font-space-grotesk)]">Estrategia de Draft</span>
             </div>
             <h1 className="font-[family-name:var(--font-anton)] text-4xl md:text-5xl text-white uppercase tracking-wide mb-6">
-              Build a Bucket NBA Game
+              Build a Bucket NBA Game: draftea a tu anotador
             </h1>
             <p className="text-[#A8A8B3] text-lg leading-relaxed">
-              Perseguir el mejor rating de tiro no te convierte en anotador. Un verdadero anotador necesita Shot Creation, Finishing y Clutch para aguantar 82 partidos. Así lo drafteas.
+              El mejor rating de tiro no construye un Bucket. Un verdadero anotador necesita Creation, Finishing y Clutch para aguantar 82 partidos. Esta es la guía definitiva para draftearlo en HooperVault.
             </p>
           </div>
         </Container>
@@ -175,7 +175,32 @@ export default function BuildABucketNBAGameEsPage() {
                 </ul>
               </div>
 
-              {/* Section 5 */}
+              {/* Section 5: orden de draft */}
+              <div>
+                <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">Errores comunes y orden de draft ideal</h2>
+                <p className="text-[#A8A8B3] leading-relaxed">
+                  Incluso drafteando los grupos correctos, muchos Builds fracasan por el orden de las elecciones. Estos son los tres errores que más aparecen en la simulación de temporada:
+                </p>
+                <ul className="space-y-3 mt-4">
+                  <li className="flex items-start gap-2 text-[#A8A8B3]">
+                    <ArrowRight className="h-4 w-4 text-[#F2CA50] mt-1 flex-shrink-0" />
+                    <span><strong className="text-white">Picks de lujo antes que pilares</strong> — elegir Dunk o Athleticism antes de asegurar 3PT y media distancia deja un Build sin identidad clara durante ocho rondas.</span>
+                  </li>
+                  <li className="flex items-start gap-2 text-[#A8A8B3]">
+                    <ArrowRight className="h-4 w-4 text-[#F2CA50] mt-1 flex-shrink-0" />
+                    <span><strong className="text-white">Dejar el Clutch para la última ronda</strong> — si el tablero se agota, no habrá Skills mentales disponibles. Bloquea tu pick de Clutch entre las rondas 9 y 11.</span>
+                  </li>
+                  <li className="flex items-start gap-2 text-[#A8A8B3]">
+                    <ArrowRight className="h-4 w-4 text-[#F2CA50] mt-1 flex-shrink-0" />
+                    <span><strong className="text-white">Perseguir el OVR en vez de la coherencia</strong> — un 95 en un atributo aislado produce menos victorias que cuatro atributos de 85 que se refuerzan entre sí.</span>
+                  </li>
+                </ul>
+                <p className="text-[#A8A8B3] leading-relaxed mt-4">
+                  El orden ideal para un anotador: tiro primero (rondas 1-5), Creation después (rondas 6-8), Clutch a continuación (rondas 9-11) y defensa para cerrar (rondas 12-13). Puedes probar este plan de draft ahora mismo en la <Link href="/es/build-a-bucket-nba-game" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">herramienta de construcción de jugadores de HooperVault</Link>.
+                </p>
+              </div>
+
+              {/* Section 6 */}
               <div>
                 <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-4">No existe un único mejor Build</h2>
                 <p className="text-[#A8A8B3] leading-relaxed">
