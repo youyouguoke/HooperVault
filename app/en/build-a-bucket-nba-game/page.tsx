@@ -773,6 +773,7 @@ export default function BuildABucketNBAGamePage() {
               </h3>
               <div className="grid gap-3 md:grid-cols-2">
                 {[
+                  { href: "/en/build-a-bucket", label: "Build a Bucket" },
                   { href: "/en/basketball-player-builder", label: "Basketball Player Builder" },
                   { href: "/en/guides", label: "HooperVault Draft Guide" },
                   { href: "/en/blog/build-a-bucket-nba-game", label: "Build a Bucket Strategy Guide" },
