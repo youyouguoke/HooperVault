@@ -25,6 +25,18 @@ declare global {
   }
 }
 
+/** Supplied production ids, used when the settings API is unavailable. */
+const DEFAULT_ANALYTICS_TAGS: AnalyticsTagsConfig = {
+  ga4: "G-YCFDTDKMTQ",
+  clarity: "zrc7lh4bm0",
+  cloudflare: "1d7a053de4a4483b8bc0045bb96e11e0",
+  gtm: "GTM-5JQ7RFGQ",
+  plausible: {
+    src: "https://plausible.shipsolo.io/js/script.js",
+    domain: "hoopervault.com",
+  },
+};
+
 let loaded = false;
 
 function appendScript(src: string, attributes?: Record<string, string>) {
@@ -43,7 +55,7 @@ function loadAnalyticsTags(tags: AnalyticsTagsConfig) {
   if (loaded) return;
   loaded = true;
 
-  if (tags.ga4) {
+  if (tags.ga4 && !window.gtag) {
     window.dataLayer = window.dataLayer || [];
     const gtag = function () {
       const dataLayer = window.dataLayer;
@@ -96,15 +108,17 @@ async function fetchAnalyticsTags(): Promise<AnalyticsTagsConfig | null> {
 
 export function AnalyticsTags() {
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+    const productionHost =
+      typeof window !== "undefined" && window.location.hostname === "hoopervault.com";
+    if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production" && !productionHost) return;
 
     let cancelled = false;
+    // Settings are best-effort; when unavailable the supplied production ids
+    // are used directly so loaders work independent of API/database.
     void fetchAnalyticsTags()
+      .catch(() => null)
       .then((tags) => {
-        if (!cancelled && tags) loadAnalyticsTags(tags);
-      })
-      .catch(() => {
-        // Analytics are best-effort; never break the page when settings are unavailable.
+        if (!cancelled) loadAnalyticsTags(tags ?? DEFAULT_ANALYTICS_TAGS);
       });
 
     return () => {
