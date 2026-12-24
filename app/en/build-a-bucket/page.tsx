@@ -315,6 +315,45 @@ export default function BuildABucketPage() {
         </Container>
       </Section>
 
+      {/* ==================== RELATED READING ==================== */}
+      <Section className="border-t border-white/8">
+        <Container>
+          <div className="max-w-3xl mx-auto">
+            <h2 className="font-[family-name:var(--font-anton)] text-2xl text-white uppercase tracking-wide mb-6">
+              Related Reading
+            </h2>
+            <div className="grid gap-3 md:grid-cols-2">
+              <Link
+                href="/en/buildabucket"
+                className="group flex items-center justify-between glass-card rounded-xl p-4 hover:bg-white/5 transition-all"
+              >
+                <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">
+                  Buildabucket — Build Your Own Bucket Game
+                </span>
+                <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
+              </Link>
+              <Link
+                href="/en/build-a-bucket-nba-game"
+                className="group flex items-center justify-between glass-card rounded-xl p-4 hover:bg-white/5 transition-all"
+              >
+                <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">
+                  Build a Bucket NBA Game Guide
+                </span>
+                <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
+              </Link>
+            </div>
+            <p className="mt-4 text-sm text-[#A8A8B3] leading-relaxed">
+              This guide covers the scorer-construction angle: what a bucket is and how to build
+              one that lasts 82 games. The{" "}
+              <Link href="/en/buildabucket" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">
+                buildabucket page
+              </Link>{" "}
+              takes a different angle — building your own bucket tool or game from scratch.
+            </p>
+          </div>
+        </Container>
+      </Section>
+
       {/* ==================== FINAL CTA ==================== */}
       <Section>
         <Container>
