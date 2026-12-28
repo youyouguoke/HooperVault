@@ -121,6 +121,7 @@ export default function GuidesPage() {
               <ExploreCard href="/en/basketball-player-builder" title="Basketball Player Builder" body="Create your custom player with the free browser-based builder." />
               <ExploreCard href="/en/blog" title="Strategy Blog" body="Draft strategy guides, build breakdowns, and season tips." />
               <ExploreCard href="/en/blog/build-a-bucket-nba-game" title="Build a Bucket" body="How to draft a scorer that lasts 82 games." />
+              <ExploreCard href="/en/nba-draft-simulator" title="NBA Draft Simulator" body="Simulate one season's draft order and career arcs." />
             </div>
           </div>
         </Container>
