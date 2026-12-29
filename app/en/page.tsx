@@ -336,6 +336,10 @@ export default function HomePage() {
               <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">How to Play Guide</span>
               <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
             </Link>
+            <Link href="/en/nba-team-builder" className="group flex items-center justify-between glass-card rounded-xl p-4 hover:bg-white/5 transition-all">
+              <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">nba team builder</span>
+              <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
+            </Link>
           </div>
         </Container>
       </Section>
