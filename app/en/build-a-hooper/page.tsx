@@ -573,6 +573,7 @@ export default function BuildAHooperPage() {
                   { href: "/en/basketball-player-builder", label: "Basketball Player Builder" },
                   { href: "/en/builds", label: "20 Optimized Build Guides" },
                   { href: "/en/archetypes", label: "All Six Archetypes" },
+                  { href: "/en/hooper-lab", label: "Hooper Lab: Tweak a Build and Re-Sim the Season" }
                 ].map((link) => (
                   <Link
                     key={link.href}
