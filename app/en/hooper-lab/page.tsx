@@ -73,7 +73,7 @@ const ATTRS: { key: string; label: string; sample: number }[] = [
 const SIM_SCRIPT = `
 (function () {
   var KEYS = ${JSON.stringify(ATTRS.map((a) => a.key))};
-  var SAMPLE = ${JSON.stringify(ATTRS.reduce((m, a) => ((m[a.key] = a.sample), m), {}))};
+  var SAMPLE = ${JSON.stringify(ATTRS.reduce<Record<string, number>>((m, a) => ((m[a.key] = a.sample), m), {}))};
 
   function readAttrs() {
     var out = {};
