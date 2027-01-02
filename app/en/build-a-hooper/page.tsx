@@ -571,6 +571,7 @@ export default function BuildAHooperPage() {
                   },
                   { href: "/en/blog/how-to-get-99-overall", label: "How to Get a 99 Overall Hooper" },
                   { href: "/en/basketball-player-builder", label: "Basketball Player Builder" },
+                  { href: "/en/build-a-player-nba", label: "Build a Player NBA: How to Create Your Own Player" },
                   { href: "/en/builds", label: "20 Optimized Build Guides" },
                   { href: "/en/archetypes", label: "All Six Archetypes" },
                   { href: "/en/hooper-lab", label: "Hooper Lab: Tweak a Build and Re-Sim the Season" }

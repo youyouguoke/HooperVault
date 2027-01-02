@@ -169,7 +169,7 @@ export default function BuildGuidesIndexPage() {
             </h2>
             <div className="space-y-4 text-[#A8A8B3] leading-relaxed">
               <p>
-                <span className="text-white font-semibold">Defense</span> costs you scoring. Every point in block, interior defense and rebound is a point not in shooting or finishing — the best defensive build wins with stops and the glass, not highlights.
+                <span className="text-white font-semibold">Defense</span> costs you scoring. Every point in block, interior defense and rebound is a point not in shooting or finishing — the <Link href="/en/builds/best-defensive-build" className="text-[#F2CA50] hover:text-[#F2CA50]/80 transition-colors">best defensive build</Link> wins with stops and the glass, not highlights.
               </p>
               <p>
                 <span className="text-white font-semibold">Shooting</span> costs you toughness. The three-point specialist build bends the floor but cannot survive physical matchups, and the best basketball shooter build still gives up finishing and playmaking to afford its range.
