@@ -299,6 +299,10 @@ export default function HowToGet99OverallPage() {
                   <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">All Build Guides</span>
                   <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
                 </Link>
+                <Link href="/en/builds/best-defensive-build" className="group flex items-center justify-between glass-card rounded-xl p-4 hover:bg-white/5 transition-all">
+                  <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">Best Defensive Build: Rim Protector Skill Picks</span>
+                  <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
+                </Link>
                 <Link href="/en/leaderboard" className="group flex items-center justify-between glass-card rounded-xl p-4 hover:bg-white/5 transition-all">
                   <span className="text-white font-medium group-hover:text-[#F2CA50] transition-colors">HooperVault Leaderboard</span>
                   <ChevronRight className="h-4 w-4 text-[#A8A8B3] group-hover:text-[#F2CA50]" />
